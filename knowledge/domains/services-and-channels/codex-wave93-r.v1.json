@@ -21,7 +21,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "乌镇入园后怎样找散落的景点",
       "title_en": "Finding sights inside Wuzhen",
@@ -67,14 +67,7 @@
         "applicability.conditions",
         "structured_facts"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in services_channels (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_r94.services_channels.wuzhen-shuttle",
@@ -93,7 +86,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "乌镇景区车站扫码后怎样等车",
       "title_en": "Calling a Wuzhen sightseeing shuttle at a stop",
@@ -139,14 +132,7 @@
         "applicability.conditions",
         "structured_facts"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in services_channels (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_r94.services_channels.zunyi-access",
@@ -165,7 +151,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "遵义会议会址推轮椅到现场找谁",
       "title_en": "Wheelchair assistance at the Zunyi Conference Site",
@@ -211,14 +197,7 @@
         "applicability.conditions",
         "structured_facts"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in services_channels (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_r94.services_channels.zunyi-volunteers",
@@ -237,7 +216,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "遵义暑期自驾途中哪里问志愿者",
       "title_en": "Where to look for summer visitor volunteers in Zunyi",
@@ -283,14 +262,7 @@
         "applicability.conditions",
         "structured_facts"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in services_channels (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_r94.services_channels.zhuhai-hotlines",
@@ -309,7 +281,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "珠海出入境咨询和涉外政务诉求怎么分",
       "title_en": "Which Zhuhai line handles immigration or public services",
@@ -358,14 +330,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in services_channels (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_r94.services_channels.zhuhai-language",
@@ -384,7 +349,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "珠海政务大厅可先问多语种协助",
       "title_en": "Asking about language support at Zhuhai service halls",
@@ -427,14 +392,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in services_channels (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_r94.services_channels.suzhou-late",
@@ -453,7 +411,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "苏州站傍晚到达后还能去哪问景点预约",
       "title_en": "Where to ask about reservations after arriving in Suzhou",
@@ -496,14 +454,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in services_channels (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_r94.services_channels.suzhou-taihu",
@@ -522,7 +473,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "苏州太湖景区购票找哪个游客中心",
       "title_en": "Where to ask about buying Taihu attraction tickets",
@@ -565,14 +516,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in services_channels (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

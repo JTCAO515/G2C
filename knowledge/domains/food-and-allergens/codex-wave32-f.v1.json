@@ -21,7 +21,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "春秋航空｜9C 改签带餐",
       "title_en": "Spring Airlines · 9C rebooking",
@@ -84,14 +84,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f33.food_and_allergens.spring-cancel",
@@ -110,7 +103,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "春秋航空｜9C 正常航班换餐",
       "title_en": "Spring Airlines · 9C meal changes",
@@ -173,14 +166,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f33.food_and_allergens.spring-delay",
@@ -199,7 +185,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "春秋航空｜9C 延误退餐",
       "title_en": "Spring Airlines · 9C delay refunds",
@@ -263,14 +249,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f33.food_and_allergens.spring-seat",
@@ -289,7 +268,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "春秋航空｜9C 座位与领餐",
       "title_en": "Spring Airlines · 9C meal delivery",
@@ -352,14 +331,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f33.food_and_allergens.ca-window",
@@ -378,7 +350,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "中国国际航空｜国航订餐日期",
       "title_en": "Air China · Air China booking dates",
@@ -442,14 +414,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f33.food_and_allergens.ca-skip",
@@ -468,7 +433,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "中国国际航空｜国航多餐航班弃餐",
       "title_en": "Air China · Skipping a meal",
@@ -532,14 +497,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f33.food_and_allergens.ca-exclusive",
@@ -558,7 +516,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "中国国际航空｜国航免费选餐与弃餐",
       "title_en": "Air China · Exclusive meal choices",
@@ -622,14 +580,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f33.food_and_allergens.hu-infant",
@@ -648,7 +599,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "海南航空｜海航婴儿餐",
       "title_en": "Hainan Airlines · Hainan infant meal",
@@ -718,14 +669,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f33.food_and_allergens.uo-preorder",
@@ -744,7 +688,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "香港快运｜香港快运预购",
       "title_en": "HK Express · HK Express pre-orders",
@@ -808,14 +752,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f33.food_and_allergens.uo-substitute",
@@ -834,7 +771,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "香港快运｜香港快运缺餐替代",
       "title_en": "HK Express · HK Express substitutes",
@@ -900,14 +837,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f33.food_and_allergens.uo-child",
@@ -926,7 +856,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "香港快运｜香港快运儿童进食",
       "title_en": "HK Express · HK Express child dining",
@@ -991,14 +921,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f33.food_and_allergens.uo-payment",
@@ -1017,7 +940,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "香港快运｜香港快运机上付款",
       "title_en": "HK Express · HK Express onboard payment",
@@ -1080,14 +1003,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

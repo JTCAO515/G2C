@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-01-28",
       "update_cadence": "monthly",
       "title_zh": "国行 iPhone 在境外删过本地 eSIM，回中国后怎样恢复",
       "title_en": "Restoring a deleted local eSIM after returning to mainland China",
@@ -64,14 +64,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in services_channels (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_r3.services_channels.pixel-purchase-variants",
@@ -84,7 +77,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-02-12",
       "update_cadence": "monthly",
       "title_zh": "Pixel 到中国要买实体卡还是 eSIM，先看销售版本",
       "title_en": "Check the Pixel variant before paying for a SIM in China",
@@ -133,14 +126,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-12",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in services_channels (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_r3.services_channels.galaxy-manual-code",
@@ -153,7 +139,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-02-12",
       "update_cadence": "monthly",
       "title_zh": "Galaxy 扫不了 eSIM 二维码，有激活码怎么装",
       "title_en": "Install a Galaxy eSIM using a carrier code when scanning fails",
@@ -201,14 +187,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-12",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in services_channels (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_r3.services_channels.iphone-qr-on-same-screen",
@@ -221,7 +200,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-02-12",
       "update_cadence": "monthly",
       "title_zh": "iPhone 上收到安装二维码，手边没有第二块屏幕",
       "title_en": "Use an eSIM QR code displayed on the same iPhone",
@@ -274,14 +253,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-12",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in services_channels (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_r3.services_channels.iphone-activation-stalled",
@@ -294,7 +266,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-02-12",
       "update_cadence": "monthly",
       "title_zh": "iPhone 已显示旅行线路，但激活卡住",
       "title_en": "The travel line appears on iPhone but activation stalls",
@@ -350,14 +322,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-12",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in services_channels (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_r3.services_channels.ios-travel-arrival-prompt",
@@ -370,7 +335,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-02-12",
       "update_cadence": "monthly",
       "title_zh": "iOS 26 落地弹出「仅旅行 eSIM」，要收原号短信怎么选",
       "title_en": "iOS 26 arrival prompt when you still need texts on your home number",
@@ -422,14 +387,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-12",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in services_channels (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_r3.services_channels.pixel-call-blocks-second-line",
@@ -442,7 +400,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-02-12",
       "update_cadence": "monthly",
       "title_zh": "Pixel 正用境外号码通话，为什么漏接了本地来电",
       "title_en": "Why a local call was missed while using the home line on Pixel",
@@ -487,14 +445,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-12",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in services_channels (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_r3.services_channels.airalo-android-call-option",
@@ -507,7 +458,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-01-28",
       "update_cadence": "monthly",
       "title_zh": "安卓能选这张 Airalo 卡打电话，为什么还是打不通",
       "title_en": "Android offers a call button for an Airalo line that cannot dial",
@@ -560,14 +511,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in services_channels (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_r3.services_channels.airalo-voice-network-check",
@@ -580,7 +524,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-01-28",
       "update_cadence": "monthly",
       "title_zh": "Airalo 套餐明确含通话，到了覆盖区仍不能拨号",
       "title_en": "Troubleshoot an Airalo voice plan inside its coverage area",
@@ -629,14 +573,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in services_channels (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_r3.services_channels.verizon-travelpass-session",
@@ -649,7 +586,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-01-28",
       "update_cadence": "monthly",
       "title_zh": "已买本地卡，Verizon 为什么仍提示 TravelPass 启动",
       "title_en": "Why Verizon TravelPass started despite having a local SIM",
@@ -704,14 +641,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in services_channels (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_r3.services_channels.iphone-roaming-no-service",
@@ -724,7 +654,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-02-12",
       "update_cadence": "monthly",
       "title_zh": "iPhone 已买中国漫游包，落地仍显示无服务",
       "title_en": "No service after landing with a China roaming plan on iPhone",
@@ -769,14 +699,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-12",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in services_channels (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_r3.services_channels.beijing-reserved-sim-pickup",
@@ -789,7 +712,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-01-28",
       "update_cadence": "monthly",
       "title_zh": "北京机场预申请的 SIM 卡，首都还是大兴领取",
       "title_en": "Which Beijing airport handles your reserved SIM pickup",
@@ -839,14 +762,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in services_channels (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_r3.services_channels.futian-group-visa-sim",
@@ -859,7 +775,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-01-28",
       "update_cadence": "monthly",
       "title_zh": "深圳福田，团签旅客去营业厅开卡带什么",
       "title_en": "Documents for a group-visa traveller getting a SIM in Futian",
@@ -913,14 +829,7 @@
         "applicability.conditions",
         "structured_facts"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in services_channels (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_r3.services_channels.futian-under-16-documents",
@@ -933,7 +842,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-01-28",
       "update_cadence": "monthly",
       "title_zh": "深圳福田，孩子未满 16 岁能自己办卡吗",
       "title_en": "Getting a SIM for a child under 16 in Futian",
@@ -984,14 +893,7 @@
         "applicability.conditions",
         "structured_facts"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in services_channels (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_r3.services_channels.beijing-mobile-replacement",
@@ -1004,7 +906,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-02-12",
       "update_cadence": "monthly",
       "title_zh": "北京移动实体卡丢失或损坏，怎样保留原号补卡",
       "title_en": "Replacing a lost or damaged Beijing Mobile SIM on the existing line",
@@ -1057,14 +959,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-12",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in services_channels (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_r3.services_channels.gd-telecom-away-replacement",
@@ -1077,7 +972,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-02-12",
       "update_cadence": "monthly",
       "title_zh": "广东电信卡在外地丢了，附近哪家能补",
       "title_en": "Lost a Guangdong Telecom SIM away from its home area",
@@ -1125,14 +1020,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-12",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in services_channels (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_r3.services_channels.beijing-mobile-balance-exit",
@@ -1145,7 +1033,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-02-12",
       "update_cadence": "monthly",
       "title_zh": "北京移动销户前，余额能不能转走",
       "title_en": "Can you transfer a Beijing Mobile balance before leaving China",
@@ -1195,14 +1083,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-12",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in services_channels (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_r3.services_channels.unicom-unbilled-exit",
@@ -1215,7 +1096,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-01-28",
       "update_cadence": "monthly",
       "title_zh": "联通离境销户，为什么还有未出账费用",
       "title_en": "Closing a China Unicom line before the final bill is ready",
@@ -1284,14 +1165,7 @@
         "applicability.conditions",
         "structured_facts.settlement"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in services_channels (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "成都天府机场地铁18、19号线和高铁换乘",
       "title_en": "Chengdu Tianfu Airport: Metro Lines 18 and 19 and railway connections",
@@ -96,14 +96,7 @@
         "structured_facts.metro_line_18.last_train_approx",
         "structured_facts.night_bus.reference_fare_shift_cny"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "transport.airport.tfu.luggage-storage-and-checkin-buffer",
@@ -116,7 +109,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "成都天府机场（TFU）行李寄存位置、地铁智能柜与值机截载缓冲时间",
       "title_en": "Chengdu Tianfu Airport (TFU): Luggage Storage, Metro Smart Lockers & Check-In Cutoff Buffers",
@@ -184,14 +177,7 @@
       "needs_recheck_fields": [
         "structured_facts.luggage_storage.official_exact_tariff_table"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "transport.airport.ctu.arrival-metro-interairport-and-storage",
@@ -204,7 +190,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "成都双流国际机场（CTU）地铁10/19号线进城、直达天府快车与 T2 官方行李寄存",
       "title_en": "Chengdu Shuangliu Airport (CTU): Metro Lines 10/19, Direct Express to TFU & Official T2 Luggage Storage",
@@ -272,14 +258,7 @@
         "structured_facts.luggage_storage.official_exact_tariff_table",
         "structured_facts.metro_hours_approx"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "transport.airport.xiy.t5-arrival-metro14-and-storage",
@@ -292,7 +271,7 @@
       "source_tier": "S2",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "西安咸阳机场T5与地铁14号线",
       "title_en": "Xi’an Xianyang Airport T5 and Metro Line 14",
@@ -366,14 +345,7 @@
         "structured_facts.airport_bus",
         "structured_facts.luggage_storage"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "transport.airport.hgh.t4-arrival-line19-and-storage",
@@ -386,7 +358,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "杭州萧山国际机场（HGH）T4 国际到达、地铁19号线机场快线末班车与官方行李寄存",
       "title_en": "Hangzhou Xiaoshan Airport (HGH): T4 International Arrivals, Metro Line 19 Express & Official Luggage Storage",
@@ -469,14 +441,7 @@
         "structured_facts.night_bus_exact_timetable",
         "structured_facts.luggage_storage.reference_tiers_cny"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "transport.airport.ckg.t3-t2-rail-night-and-storage",
@@ -489,7 +454,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "重庆江北机场T3轨道10号线、K01及轨道站寄存",
       "title_en": "Chongqing Jiangbei Airport T3: Line 10, K01 and metro station luggage storage",
@@ -582,14 +547,7 @@
         "structured_facts.airport_bus_k01.exact_fare_cny",
         "structured_facts.luggage_storage.official_exact_tariff_table"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "transport.airport.kmg.arrival-line6-bus-and-storage",
@@ -602,7 +560,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "昆明长水机场地铁6号线及空港快线",
       "title_en": "Kunming Changshui Airport: Metro Line 6 and airport buses",
@@ -678,14 +636,7 @@
         "structured_facts.airport_bus",
         "structured_facts.luggage_storage"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "transport.airport.nkg.arrival-s1-bus-and-storage",
@@ -698,7 +649,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "南京禄口机场S1线与6号线贯通及夜间接驳查询",
       "title_en": "Nanjing Lukou Airport: Metro Line S1 and Line 6 through service and late arrivals",
@@ -769,14 +720,7 @@
         "structured_facts.airport_bus_line_1",
         "structured_facts.luggage_storage"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "transport.airport.xmn.t3-t4-transit-storage-and-gulangyu",
@@ -922,7 +866,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-04-28",
       "update_cadence": "seasonal",
       "title_zh": "【社区实操避坑】成都双机场（TFU vs CTU）跨场换乘致命陷阱与航司改场应对",
       "title_en": "[Community Warning] Chengdu TFU vs CTU Airport Mix-Up: Never Book <4–5h Cross-Airport Self-Transfers",
@@ -973,14 +917,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-04-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "transport.airport.regional.security-buffer-and-hsr-alternative",
@@ -998,7 +935,7 @@
       "source_tier": "S3",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-04-28",
       "update_cadence": "seasonal",
       "title_zh": "【社区经验】区域枢纽值机安检缓冲、重庆短途过境节奏与“高铁替代国内航班”决策锚点",
       "title_en": "[Community Tips] Regional Hub Check-In Buffers, Chongqing Layover Pacing & When HSR Beats Domestic Flights",
@@ -1052,14 +989,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-04-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

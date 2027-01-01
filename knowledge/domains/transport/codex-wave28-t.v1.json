@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "大连北换长途车去哪层",
       "title_en": "Dalian North coach level",
@@ -63,14 +63,7 @@
         "大连北站",
         "长途客运站"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t29.transport.dl_taxi",
@@ -83,7 +76,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "大连北接站车和公交去哪里",
       "title_en": "Dalian North surface connections",
@@ -131,14 +124,7 @@
         "大连北站",
         "出租车"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t29.transport.dl_bus",
@@ -151,7 +137,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "大连往新生路与新生桥如何辨认",
       "title_en": "Xinsheng Road versus Xinsheng Bridge",
@@ -200,14 +186,7 @@
         "大连北站",
         "新生路"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t29.transport.hrb_west",
@@ -220,7 +199,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "哈尔滨西站去中央大街换哪条线",
       "title_en": "Harbin West to Central Street",
@@ -268,14 +247,7 @@
         "哈尔滨西站",
         "珠江路"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t29.transport.hrb_east",
@@ -288,7 +260,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "哈尔滨东站去哈尔滨北站",
       "title_en": "Harbin East to North",
@@ -336,14 +308,7 @@
         "哈尔滨东站",
         "博物馆站"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t29.transport.sy_north",
@@ -356,7 +321,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "沈阳北站两条地铁哪条去机场",
       "title_en": "Shenyang North to Taoxian",
@@ -404,14 +369,7 @@
         "沈阳北站",
         "桃仙机场"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t29.transport.sy_swap",
@@ -424,7 +382,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "沈阳站误到能否在候车室问改签",
       "title_en": "Rebooking at Shenyang Station",
@@ -478,14 +436,7 @@
         "沈阳站",
         "12306服务台"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t29.transport.lanzhou_east",
@@ -498,7 +449,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "中川机场东站对应哪座机场楼",
       "title_en": "Lanzhou airport east rail stop",
@@ -552,14 +503,7 @@
         "中川机场东站",
         "T3"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t29.transport.lanzhou_city",
@@ -572,7 +516,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "中川进城两站的公交标识",
       "title_en": "Lanzhou city station labels",
@@ -620,14 +564,7 @@
         "兰州站",
         "兰州西站"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t29.transport.lanzhou_help",
@@ -640,7 +577,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "中川机场东站带重箱找谁",
       "title_en": "Luggage help at Zhongchuan Airport East",
@@ -688,14 +625,7 @@
         "飞天馨路",
         "中川机场东站"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t29.transport.qingdao_air",
@@ -708,7 +638,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "流亭旧导航与青岛机场站",
       "title_en": "Old Liuting directions and Qingdao Airport Station",
@@ -762,14 +692,7 @@
         "青岛胶东国际机场",
         "青岛机场站"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

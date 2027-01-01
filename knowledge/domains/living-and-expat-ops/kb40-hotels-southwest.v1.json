@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "安顺百灵希尔顿逸林酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "DoubleTree by Hilton Anshun — Foreign Guest Arrival & Ops Card",
@@ -137,14 +137,7 @@
         "family_extra_bed_policy",
         "breakfast_policy"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "hotel_ops_w3.guiyang.kempinski-hotel-guiyang",
@@ -157,7 +150,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "贵阳凯宾斯基大酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "Kempinski Hotel Guiyang — Foreign Guest Arrival & Ops Card",
@@ -311,14 +304,7 @@
         "parking_policy",
         "pet_policy"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "hotel_ops_w3.guiyang.renaissance-guiyang-hotel",
@@ -331,7 +317,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "贵阳万丽酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "Renaissance Guiyang Hotel — Foreign Guest Arrival & Ops Card",
@@ -446,14 +432,7 @@
         "breakfast_policy",
         "connecting_rooms"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "hotel_ops_w3.guiyang.sheraton-guiyang-hotel",
@@ -466,7 +445,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "贵阳喜来登贵航酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "Sheraton Guiyang Hotel — Foreign Guest Arrival & Ops Card",
@@ -583,14 +562,7 @@
         "breakfast_policy",
         "connecting_rooms"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "hotel_ops_w3.kunming.green-lake-hotel-kunming",
@@ -603,7 +575,7 @@
       "source_tier": "S1",
       "confidence": "low",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "昆明中维翠湖宾馆｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "Green Lake Hotel Kunming — Foreign Guest Arrival & Ops Card",
@@ -730,14 +702,7 @@
         "pet_policy",
         "english_service_signal"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "hotel_ops_w3.shigatse.hilton-shigatse",
@@ -750,7 +715,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "日喀则希尔顿酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "Hilton Shigatse — Foreign Guest Arrival & Ops Card",
@@ -883,14 +848,7 @@
         "family_extra_bed_policy",
         "breakfast_policy"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "hotel_ops_w3.tengchong.angsana-tengchong",
@@ -903,7 +861,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "腾冲玛御谷悦椿酒店与温泉村｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "Angsana Tengchong Hot Spring Village — Foreign Guest Arrival & Ops Card",
@@ -1032,14 +990,7 @@
         "parking_policy",
         "pet_policy"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "hotel_ops_w3.tengchong.lost-stone-villas-and-spa",
@@ -1052,7 +1003,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "腾冲石头纪温泉度假酒店（凯悦臻选·隈研吾设计）｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "The Lost Stone Villas & Spa (Unbound Collection by Hyatt) — Foreign Guest Arrival & Ops Card",
@@ -1176,14 +1127,7 @@
         "executive_lounge",
         "pet_policy"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "hotel_ops_w3.zunyi.days-inn-zunyi-conference-site",
@@ -1196,7 +1140,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "戴斯精选温德姆酒店（遵义会址店）｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "Days Inn by Wyndham Zunyi Conference Site — Foreign Guest Arrival & Ops Card",
@@ -1301,14 +1245,7 @@
         "executive_lounge",
         "pet_policy"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "hotel_ops_w3.zunyi.hilton-garden-inn-guizhou-maotai-town",
@@ -1321,7 +1258,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "贵州茅台镇联裕希尔顿花园酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
       "title_en": "Hilton Garden Inn Guizhou Maotai Town — Foreign Guest Arrival & Ops Card",
@@ -1441,14 +1378,7 @@
         "breakfast_policy",
         "executive_lounge"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     }
   ]
 }

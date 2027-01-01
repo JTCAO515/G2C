@@ -230,7 +230,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "烟台崆峒胜境冬季看完瑶池秀还有船吗？",
       "title_en": "Can I assume a return ferry after the Kongtong winter show?",
@@ -290,14 +290,7 @@
         "崆峒胜境",
         "Kongtong Island"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in winter_ski_and_outdoor (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a18.winter_ski_and_outdoor.liugong-return",
@@ -310,7 +303,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "刘公岛末班船进岛和出岛看哪列？",
       "title_en": "Which way does the last Liugong Island ferry run?",
@@ -380,14 +373,7 @@
         "刘公岛",
         "Liugong Island"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in winter_ski_and_outdoor (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a18.winter_ski_and_outdoor.tung-ping-chau",
@@ -400,7 +386,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "周六下午才从马料水去东平洲，来得及环岛吗？",
       "title_en": "Is a Saturday afternoon ferry enough for the Tung Ping Chau loop?",
@@ -469,14 +455,7 @@
         "东平洲",
         "Tung Ping Chau"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in winter_ski_and_outdoor (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a18.winter_ski_and_outdoor.tung-lung",
@@ -489,7 +468,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "东龙岛离岛两班末船能互换吗？",
       "title_en": "Do the last two Tung Lung departures serve the same destination?",
@@ -554,14 +533,7 @@
         "东龙岛",
         "Tung Lung Chau"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in winter_ski_and_outdoor (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a18.winter_ski_and_outdoor.qilian-zone",
@@ -574,7 +546,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "祁连山保护区实验区等于自由徒步区吗？",
       "title_en": "Is the Qilian experimental zone open to casual hiking?",
@@ -631,14 +603,7 @@
         "甘肃祁连山国家级自然保护区",
         "Gansu Qilian Mountain National Nature Reserve"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in winter_ski_and_outdoor (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a18.winter_ski_and_outdoor.cibagou-plan",
@@ -651,7 +616,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "慈巴沟有向导就能自由活动吗？",
       "title_en": "Is hiring a guide enough for Cibagou?",
@@ -708,14 +673,7 @@
         "西藏慈巴沟国家级自然保护区",
         "Cibagou National Nature Reserve"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in winter_ski_and_outdoor (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a18.winter_ski_and_outdoor.panda-last-ride",
@@ -728,7 +686,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "成都熊猫基地冬天17:10能再买观光车票吗？",
       "title_en": "Can I buy a Chengdu Panda Base shuttle ticket at 17:10 in winter?",
@@ -788,14 +746,7 @@
         "成都大熊猫繁育研究基地",
         "Chengdu Research Base of Giant Panda Breeding"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in winter_ski_and_outdoor (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a18.winter_ski_and_outdoor.panda-direction",
@@ -808,7 +759,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "熊猫基地错过天鹅湖站，坐到终点能原车返回吗？",
       "title_en": "Can I stay on the Chengdu shuttle after missing Swan Lake?",
@@ -868,14 +819,7 @@
         "成都大熊猫繁育研究基地",
         "Chengdu Research Base of Giant Panda Breeding"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in winter_ski_and_outdoor (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a18.winter_ski_and_outdoor.luquan-bus",
@@ -964,7 +908,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "卡若拉冰川能从观景区走上冰面拍照吗？",
       "title_en": "May I walk onto the ice from the Karo La viewing area?",
@@ -1021,14 +965,7 @@
         "卡若拉冰川",
         "Karo La Glacier"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in winter_ski_and_outdoor (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "青城山六善酒店｜法定假日取消和提早离店如何收费",
       "title_en": "Six Senses Qing Cheng Mountain — Holiday cancellation and early departure",
@@ -77,14 +77,7 @@
         "guarantee_methods",
         "prepayment"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_h9.living_and_expat_ops.hk-peninsula-hong-kong-flexible-arrival",
@@ -97,7 +90,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "香港半岛酒店｜第三方订房能否直接享受半岛时间",
       "title_en": "The Peninsula Hong Kong — Checking Peninsula Time eligibility",
@@ -167,14 +160,7 @@
         "blackout_example",
         "structured_facts.blackout_example"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_h9.living_and_expat_ops.hak-hilton-haikou-shortened-stay",
@@ -187,7 +173,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "海口希尔顿酒店｜缩短住宿和延迟退房怎样分开算",
       "title_en": "Hilton Haikou — Shortening a stay versus leaving late",
@@ -239,14 +225,7 @@
         "late_after_1800_nights_charge",
         "cancellation"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_h9.living_and_expat_ops.zuh-hilton-zhuhai-early-vs-late-fees",
@@ -259,7 +238,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "珠海希尔顿酒店｜两种 50% 退房费的计费基数一样吗",
       "title_en": "Hilton Zhuhai — Comparing the two 50% checkout fees",
@@ -311,14 +290,7 @@
         "late_checkout",
         "cancellation"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_h9.living_and_expat_ops.zuh-chimelong-hengqin-bay-hotel-bag-drop-before-park",
@@ -331,7 +303,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "珠海长隆横琴湾酒店｜房间未好，能先寄箱进园吗",
       "title_en": "Chimelong Hengqin Bay Hotel — Dropping bags before visiting the park",
@@ -392,14 +364,7 @@
         "in_room_extension",
         "loan_examples"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h9.living_and_expat_ops.ys-yangshuo-mountain-retreat-cruise-meeting",
@@ -412,7 +377,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "阳朔胜地酒店｜漓江游船靠岸前多久联系司机",
       "title_en": "Yangshuo Mountain Retreat — Meeting the driver after a Li River cruise",
@@ -466,14 +431,7 @@
         "reception",
         "meeting_directions"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h9.living_and_expat_ops.jdz-hyatt-place-taoxichuan-sofa-bed",
@@ -486,7 +444,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "景德镇陶溪川凯悦嘉轩酒店｜陶溪川哪家凯悦的每间房都有折叠沙发床",
       "title_en": "Hyatt Place Jingdezhen Taoxichuan — Identifying the property with sofa beds in every room",
@@ -536,14 +494,7 @@
         "sofa_bed_in_every_room",
         "phone"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h9.living_and_expat_ops.jdz-taoxichuan-hotel-hyatt-requested-beds",
@@ -556,7 +507,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "景德镇陶溪川酒店｜陶溪川酒店订婴儿床应联系哪家",
       "title_en": "Taoxichuan Hotel, The Unbound Collection by Hyatt — Requesting a crib at the Unbound Collection property",
@@ -615,14 +566,7 @@
         "beds_on_request",
         "phone"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h9.living_and_expat_ops.dlc-four-seasons-dalian-night-desk",
@@ -635,7 +579,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "大连四季酒店｜夜间抵达能联系哪些服务",
       "title_en": "Four Seasons Hotel Dalian — Which services are staffed overnight",
@@ -687,14 +631,7 @@
         "in_room_dining_hours",
         "phone"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h9.living_and_expat_ops.lj-amandayan-visitor-access",
@@ -707,7 +644,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "丽江大研安缦酒店｜朋友到店会合需要带什么",
       "title_en": "Amandayan — Meeting a visitor at the hotel",
@@ -757,14 +694,7 @@
         "visitor_photo_id_required",
         "personal_photography"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h9.living_and_expat_ops.chongzuo-riverside-villa",
@@ -777,7 +707,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "崇左秘境丽世，五位成人能否同住一栋别墅？",
       "title_en": "LUX* Chongzuo: can five adults share one villa?",
@@ -826,14 +756,7 @@
         "date_specific_availability",
         "bed_configuration"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h9.living_and_expat_ops.wf-pullman-hotel-accessible-occupancy",
@@ -846,7 +769,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "潍坊富力铂尔曼酒店｜无障碍大床房列加床，能否自动多住一人",
       "title_en": "Pullman Weifang — Extra bedding and the accessible room limit",
@@ -902,14 +825,7 @@
         "max_guests",
         "requestable"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h9.living_and_expat_ops.kf-pullman-jianye-garden-family",
@@ -922,7 +838,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "开封建业铂尔曼酒店｜园景大床房带孩子能申请哪种床",
       "title_en": "Pullman Kaifeng Jianye — Bedding for a child in the garden-view king room",
@@ -979,14 +895,7 @@
         "child_bedding_on_request",
         "separate_bath"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h9.living_and_expat_ops.dl-hilton-resort-crib-and-care",
@@ -999,7 +908,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "大理实力希尔顿酒店｜带婴儿分订两间房能否预先确认连通",
       "title_en": "Hilton Dali Resort & Spa — Can a family confirm connecting rooms",
@@ -1053,14 +962,7 @@
         "confirmed_connecting_rooms",
         "smoking_rooms"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h9.living_and_expat_ops.tj-ritz-carlton-airport-coverage",
@@ -1073,7 +975,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "天津丽思卡尔顿酒店｜改降北京后还能沿用天津接驳吗",
       "title_en": "The Ritz-Carlton, Tianjin — Does the Tianjin shuttle cover a Beijing diversion",
@@ -1129,14 +1031,7 @@
         "reservation_required",
         "phone"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h9.living_and_expat_ops.hf-langham-group-transport",
@@ -1149,7 +1044,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "合肥柏景朗廷酒店｜五人同行选礼宾车还是七座车",
       "title_en": "The Langham, Hefei — Choosing a vehicle for five travellers",
@@ -1203,14 +1098,7 @@
         "seven_seater_one_way_cny",
         "booking"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     }
   ]
 }

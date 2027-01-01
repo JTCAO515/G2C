@@ -168,7 +168,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "seasonal",
       "title_zh": "上海国际赛车场地铁11号线直达与F1正赛散场客流分流实操",
       "title_en": "Shanghai International Circuit: Metro Line 11 Access & Post-Race Crowd Dispersal",
@@ -228,14 +228,7 @@
       "needs_recheck_fields": [
         "race_day_extra_train_schedule"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "events.f1.shanghai-prohibited-items-checklist",
@@ -248,7 +241,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "seasonal",
       "title_zh": "上海F1大奖赛与大师赛安检禁带/限带物品官方清单与观赛装备",
       "title_en": "Shanghai F1 & International Sports Events: Official Prohibited Items & Spectator Packing Checklist",
@@ -320,14 +313,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "events.tennis.rolex-shanghai-masters-guide",
@@ -340,7 +326,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "seasonal",
       "title_zh": "上海劳力士大师赛（旗忠网球中心）购票、护照入场与无直达地铁接驳实操",
       "title_en": "Rolex Shanghai Masters (Qizhong Arena): Foreign Passport Entry & Official Shuttle / Taxi Transit",
@@ -407,10 +393,10 @@
       "ttl_tier": "semi_stable",
       "ttl_governance": {
         "tier": "semi_stable",
-        "policy_days": 150,
+        "policy_days": 90,
         "original_expires_on": "2027-02-27",
         "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
+        "reason": "Operational baseline in transport (90d cadence-bounded TTL)"
       }
     },
     {
@@ -424,7 +410,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "seasonal",
       "title_zh": "中国网球公开赛（北京国家网球中心）地铁8号线直达与护照核验实操",
       "title_en": "China Open (Beijing National Tennis Center): Subway Line 8 Direct Access & Real-Name Passport Entry",
@@ -486,10 +472,10 @@
       "ttl_tier": "semi_stable",
       "ttl_governance": {
         "tier": "semi_stable",
-        "policy_days": 150,
+        "policy_days": 90,
         "original_expires_on": "2027-02-27",
         "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
+        "reason": "Operational baseline in transport (90d cadence-bounded TTL)"
       }
     },
     {
@@ -508,7 +494,7 @@
       "source_tier": "S3",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-02-27",
       "update_cadence": "monthly",
       "title_zh": "大麦（Damai）与猫眼（Maoyan）外籍护照实名抢票与观演人预填实操",
       "title_en": "Buying China Concert Tickets on Damai & Maoyan with a Foreign Passport: Setup & Pre-Fill Strategy",
@@ -574,14 +560,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-02-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "events.ticketing.manual-lane-entry-passport",
@@ -598,7 +577,7 @@
       "source_tier": "S3",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "强实名演出与大赛现场“人工通道（Manual Lane）”外籍护照核验入场流程",
       "title_en": "Entering Strong Real-Name China Events with a Foreign Passport: The Manual Verification Lane",
@@ -656,14 +635,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "events.ticketing.anti-scalper-and-refund-rules",
@@ -680,7 +652,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-02-27",
       "update_cadence": "monthly",
       "title_zh": "大型演出防黄牛红线与官方梯次退票/回流候补规则",
       "title_en": "Anti-Scalping Red Lines & Official Tiered Refund / Re-Release Windows in China",
@@ -735,14 +707,7 @@
       "needs_recheck_fields": [
         "exact_refund_fee_schedule"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in policies_safety (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "events.venues.shanghai-stadium-mbarena-dispersal",
@@ -755,7 +720,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "上海两大热门演出场馆（上海体育场 & 梅赛德斯-奔驰文化中心）地铁散场管控实操",
       "title_en": "Shanghai Major Concert Venues (Shanghai Stadium & Mercedes-Benz Arena): Metro Dispersal & Gate Controls",
@@ -823,14 +788,7 @@
       "needs_recheck_fields": [
         "event_specific_last_train_extension"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "events.venues.beijing-birdsnest-wukesong-dispersal",
@@ -843,7 +801,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "北京两大演艺地标（国家体育场鸟巢 & 华熙LIVE五棵松）地铁散场避堵实操",
       "title_en": "Beijing Major Concert Venues (Bird's Nest & Wukesong Arena): Subway Access & Post-Show Crowd Strategy",
@@ -900,14 +858,7 @@
       "needs_recheck_fields": [
         "event_specific_subway_extension"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "events.venues.shenzhen-guangzhou-arena-dispersal",
@@ -921,7 +872,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "大湾区演出热点（深圳大运中心 & 广州宝能演艺中心）地铁接驳与散场管控",
       "title_en": "GBA Major Concert Hubs (Shenzhen Universiade Sports Centre & Guangzhou Baoneng Arena): Metro Access & Crowd Control",
@@ -984,14 +935,7 @@
       "needs_recheck_fields": [
         "event_specific_shuttle_routes"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "events.venues.concert-security-banned-items",
@@ -1008,7 +952,7 @@
       "source_tier": "S3",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-04-28",
       "update_cadence": "quarterly",
       "title_zh": "中国大型演唱会安检避坑：专业相机、充电宝上限、饮水与寄存痛点",
       "title_en": "China Stadium Concert Security Pitfalls: Cameras, Power Banks, Drinks & Lack of Storage Lockers",
@@ -1064,14 +1008,7 @@
       "needs_recheck_fields": [
         "show_specific_extra_bans"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-04-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "events.ticketing.overseas-payment-failure-troubleshooting",
@@ -1087,7 +1024,7 @@
       "source_tier": "S3",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-02-27",
       "update_cadence": "monthly",
       "title_zh": "境外观众大麦/猫眼抢票扣款失败与海外手机号验证排查实操",
       "title_en": "Troubleshooting Overseas Payment Declines & Phone Verification on Damai/Maoyan Ticket Drops",
@@ -1147,14 +1084,7 @@
       "needs_recheck_fields": [
         "exact_order_lock_minutes_by_event"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-02-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Etiquette, cultural norms, and classic traveler pitfall guidance (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

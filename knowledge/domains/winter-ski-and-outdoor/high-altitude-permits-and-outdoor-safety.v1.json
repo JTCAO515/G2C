@@ -16,7 +16,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-02-27",
       "update_cadence": "monthly",
       "title_zh": "西藏进藏函（入藏旅游批准函 / Tibet Travel Permit）官方申办条件与组织旅游规定",
       "title_en": "Tibet Travel Permit (TTP) — Official Eligibility, Agency-Only Application & Organized Travel Requirements",
@@ -95,14 +95,7 @@
         "verified_official_processing_fee_cny",
         "verified_exact_2026_processing_days"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in winter_ski_and_outdoor (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "safety.permit.border-pass-and-aliens-travel-permit",
@@ -118,7 +111,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-02-27",
       "update_cadence": "monthly",
       "title_zh": "2026年电子边境管理区通行证新规与外籍人士《外国人旅行证》（新疆/西藏边境区域）实核",
       "title_en": "2026 Electronic Border Pass Reform & Foreigner Travel Permits (Aliens' Travel Permit) for Xinjiang & Tibet Border Zones",
@@ -185,14 +178,7 @@
         "verified_local_psb_office_hours_kashgar",
         "verified_permit_fee_cny"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in winter_ski_and_outdoor (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "safety.permit.restricted-areas-legal-redlines",
@@ -205,7 +191,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-27",
       "update_cadence": "monthly",
       "title_zh": "外籍人士在华限制进入与需批复区域法定红线（《出境入境管理法》第44条与240小时过境免签边界）",
       "title_en": "Restricted Areas & Legal Boundaries for Foreign Travelers in China (Exit-Entry Law Art. 44 & 240-Hour TWOV Scope)",
@@ -272,14 +258,7 @@
       "needs_recheck_fields": [
         "verified_complete_county_level_nonopen_list"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in winter_ski_and_outdoor (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "safety.altitude.itinerary-pacing-nonclinical",
@@ -466,7 +445,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "中国民航无人机实名登记（UOM系统）与《无人驾驶航空器飞行管理暂行条例》核心合规规定",
       "title_en": "China Drone Registration (CAAC UOM System) & Airspace Rules under the Interim UAV Regulations",
@@ -545,14 +524,7 @@
       "needs_recheck_fields": [
         "verified_english_uom_interface_launch_date"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in winter_ski_and_outdoor (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "safety.drone.no-fly-zones-and-2026-penalties",
@@ -565,7 +537,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "无人机管制空域、景区管理要求与违法飞行处罚",
       "title_en": "Drone airspace controls, site restrictions and penalties",
@@ -652,10 +624,10 @@
       "ttl_tier": "semi_stable",
       "ttl_governance": {
         "tier": "semi_stable",
-        "policy_days": 150,
+        "policy_days": 90,
         "original_expires_on": "2027-03-29",
         "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in winter_ski_and_outdoor (150d TTL)"
+        "reason": "Operational baseline in winter_ski_and_outdoor (90d cadence-bounded TTL)"
       }
     },
     {
@@ -669,7 +641,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "2026年《国家公园法》与新修订《自然保护区条例》（国务院令第830号）生态红线与高额处罚",
       "title_en": "China's 2026 National Park Law & Revised Nature Reserves Regulation (Decree 830) — Core Zone Bans & 100k RMB Fines",
@@ -741,14 +713,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in winter_ski_and_outdoor (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "safety.rescue.china-emergency-numbers-and-mountain-sos",

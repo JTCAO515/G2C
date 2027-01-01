@@ -16,7 +16,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "辽宁其他城市购物到沈阳先退",
       "title_en": "Liaoning purchases in Shenyang",
@@ -67,14 +67,7 @@
         "辽宁其他城市购物到沈阳先退",
         "Liaoning purchases in Shenyang"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s29.payments_tax_shopping.zhongxing-desk",
@@ -87,7 +80,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "中兴沈阳商业大厦服务台",
       "title_en": "Zhongxing Shenyang service desk",
@@ -144,14 +137,7 @@
         "中兴沈阳商业大厦服务台",
         "Zhongxing Shenyang service desk"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s29.payments_tax_shopping.liaoning-agent",
@@ -164,7 +150,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "辽宁预付金代理",
       "title_en": "Liaoning refund agent",
@@ -215,14 +201,7 @@
         "辽宁预付金代理",
         "Liaoning refund agent"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s29.payments_tax_shopping.palace-gift",
@@ -235,7 +214,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "沈阳故宫文创购物",
       "title_en": "Shenyang Palace gifts",
@@ -292,14 +271,7 @@
         "沈阳故宫文创购物",
         "Shenyang Palace gifts"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s29.payments_tax_shopping.shanghai-cap",
@@ -312,7 +284,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "上海预付金额上界",
       "title_en": "Shanghai advance purchase ceiling",
@@ -364,14 +336,7 @@
         "上海预付金额上界",
         "Shanghai advance purchase ceiling"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s29.payments_tax_shopping.shanghai-missed",
@@ -384,7 +349,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "上海协议逾期追回",
       "title_en": "Missed Shanghai departure commitment",
@@ -435,14 +400,7 @@
         "上海协议逾期追回",
         "Missed Shanghai departure commitment"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s29.payments_tax_shopping.shanghai-rejected",
@@ -455,7 +413,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "上海实物不符后的处理",
       "title_en": "Ineligible Shanghai advance",
@@ -506,14 +464,7 @@
         "上海实物不符后的处理",
         "Ineligible Shanghai advance"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s29.payments_tax_shopping.paper-request",
@@ -526,7 +477,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "无纸化后索取纸质资料",
       "title_en": "Requesting paper refund documents",
@@ -577,14 +528,7 @@
         "无纸化后索取纸质资料",
         "Requesting paper refund documents"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s29.payments_tax_shopping.agent-online",
@@ -597,7 +541,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "异地线上审核分工",
       "title_en": "Cross-region refund review",
@@ -648,14 +592,7 @@
         "异地线上审核分工",
         "Cross-region refund review"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s29.payments_tax_shopping.map-search",
@@ -668,7 +605,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "全国退税平台查点",
       "title_en": "National refund location lookup",
@@ -719,14 +656,7 @@
         "全国退税平台查点",
         "National refund location lookup"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s29.payments_tax_shopping.nanjing-departure",
@@ -739,7 +669,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "南京购物异地离境",
       "title_en": "Departing elsewhere after shopping in Nanjing",
@@ -790,14 +720,7 @@
         "南京购物异地离境",
         "Departing elsewhere after shopping in Nanjing"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s29.payments_tax_shopping.fujian-guangdong",
@@ -811,7 +734,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "福建与广东跨省办结",
       "title_en": "Fujian and Guangdong recognition",
@@ -862,14 +785,7 @@
         "福建与广东跨省办结",
         "Fujian and Guangdong recognition"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

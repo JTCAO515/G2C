@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "丹东高铁夜到要查哪两路公交",
       "title_en": "Dandong late train buses",
@@ -66,14 +66,7 @@
         "丹东高铁夜到要查哪两路公交",
         "Dandong late train buses"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s217.transport.g331-start",
@@ -86,7 +79,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "丹东站去虎山和河口自驾方向",
       "title_en": "Dandong station to Hushan and Hekou",
@@ -137,14 +130,7 @@
         "丹东站去虎山和河口自驾方向",
         "Dandong station to Hushan and Hekou"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s217.transport.station-hub",
@@ -157,7 +143,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "丹东站前旅游集散中心可问什么",
       "title_en": "Dandong tourist transport enquiries",
@@ -208,14 +194,7 @@
         "丹东站前旅游集散中心可问什么",
         "Dandong tourist transport enquiries"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

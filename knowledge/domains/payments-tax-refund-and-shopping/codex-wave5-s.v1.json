@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "无锡硕放 T1 退税物品在箱里，何时可以交运",
       "title_en": "When can I hand over my suitcase at Wuxi Shuofang T1?",
@@ -83,14 +83,7 @@
         "before_bag_drop",
         "customs_desk_number"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s6.payments_tax_shopping.hekou-nanxi-road",
@@ -103,7 +96,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "河口公路口岸出境，退税去哪一层，能收现金吗",
       "title_en": "Where is the Hekou road crossing refund desk and can it pay cash?",
@@ -159,14 +152,7 @@
         "agent_term_through",
         "cash_option_refund_cny_lte"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s6.payments_tax_shopping.east-hub-departure",
@@ -179,7 +165,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "从上海东方枢纽国际商务合作区离境，退税跟哪边的时间走",
       "title_en": "Refund hours when exiting via Shanghai’s Eastern Hub business zone",
@@ -233,14 +219,7 @@
         "hours",
         "fixed_clock_hours"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s6.payments_tax_shopping.shanghai-yantai-transfer",
@@ -254,7 +233,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "上海买的相机从烟台飞走，国内段就要退税吗",
       "title_en": "Shanghai purchase with an international departure from Yantai",
@@ -314,14 +293,7 @@
         "exit",
         "through_bag_transfer_confirmed"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s6.payments_tax_shopping.hengqin-boundary",
@@ -405,7 +377,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "解放碑预领可选现金吗，改从成都天府飞怎么办",
       "title_en": "Cash at Jiefangbei and a change to Chengdu Tianfu",
@@ -467,14 +439,7 @@
         "named_airports",
         "remote_review_from"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s6.payments_tax_shopping.beijing-tianjin-reroute",
@@ -488,7 +453,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "北京领过预付款，改飞天津滨海由谁办结",
       "title_en": "Who handles a Beijing advance after a switch to Tianjin Binhai?",
@@ -555,14 +520,7 @@
         "agent",
         "term"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s6.payments_tax_shopping.system-match-transfer",
@@ -575,7 +533,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "退税柜台系统无法比对，小额也能要求当场给现金吗",
       "title_en": "Can I insist on cash if the refund system cannot match my claim?",
@@ -623,14 +581,7 @@
         "payment_after_match",
         "fixed_posting_days"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s6.payments_tax_shopping.flight-change-after-deadline",
@@ -643,7 +594,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "上海预领后航班改到承诺期限外，扣回后还能申请吗",
       "title_en": "Flight moved past the Shanghai advance deadline",
@@ -699,14 +650,7 @@
         "reassessment",
         "automatic_extension_confirmed"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s6.payments_tax_shopping.return-trip-invoice",
@@ -719,7 +663,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "上次来华买的货，这次入境能补开退税申请单吗",
       "title_en": "Can I get a new refund form for a purchase on my previous visit?",
@@ -765,14 +709,7 @@
         "date_test",
         "latest_entry_unverifiable"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s6.payments_tax_shopping.service-code-proof",
@@ -785,7 +722,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "退税服务码里有发票，怎么确认是否已经退到钱",
       "title_en": "Does an invoice in the departure refund code mean payment is complete?",
@@ -836,14 +773,7 @@
         "query_fields",
         "paper_copies_from"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s6.payments_tax_shopping.online-order-eligibility",
@@ -856,7 +786,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "网购送到酒店，品牌实体店能退税就代表网单也行吗",
       "title_en": "Does a brand’s refund-store status cover its online orders?",
@@ -912,14 +842,7 @@
         "scope",
         "confirm"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

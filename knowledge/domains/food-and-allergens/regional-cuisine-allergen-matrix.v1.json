@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "中国食品致敏物质标示国标（GB 7718-2025）与餐厅无强制标注现实",
       "title_en": "China Food Allergen Labeling Standard (GB 7718-2025) vs. Unlabeled Restaurant Menus",
@@ -95,10 +95,10 @@
       "ttl_tier": "evergreen",
       "ttl_governance": {
         "tier": "evergreen",
-        "policy_days": 365,
+        "policy_days": 90,
         "original_expires_on": "2027-02-27",
         "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (90d cadence-bounded TTL)"
       }
     },
     {
@@ -112,7 +112,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-06-27",
       "update_cadence": "semiannual",
       "title_zh": "乳糜泻与小麦/麸质过敏在华最大隐形陷阱：酱油、豆瓣酱、陈醋、料酒与鸡精",
       "title_en": "Hidden Gluten & Wheat Traps in China: Soy Sauce, Doubanjiang, Black Vinegar, Cooking Wine & Bouillon",
@@ -185,14 +185,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-06-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "food_allergens.cuisine.sichuan",
@@ -207,7 +200,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-06-27",
       "update_cadence": "semiannual",
       "title_zh": "川菜过敏原风险图谱：菜籽/花生油、豆瓣酱麦麸大豆、担担面麻酱花生与红油掩蔽",
       "title_en": "Sichuan Cuisine Allergen Matrix: Peanut/Rapeseed Oil, Doubanjiang (Wheat/Soy), Sesame Paste & Crushed Peanuts",
@@ -276,14 +269,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-06-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "food_allergens.cuisine.cantonese",
@@ -299,7 +285,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-06-27",
       "update_cadence": "semiannual",
       "title_zh": "粤菜过敏原风险图谱：传统花生油镬气、蚝油青菜、虾米瑶柱与广式点心猪油",
       "title_en": "Cantonese Cuisine Allergen Matrix: Peanut Oil Wok Hei, Ubiquitous Oyster Sauce, Dried Shellfish & Dim Sum Lard",
@@ -374,14 +360,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-06-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "food_allergens.cuisine.beijing",
@@ -394,7 +373,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-06-27",
       "update_cadence": "semiannual",
       "title_zh": "京菜过敏原风险图谱：高频芝麻酱、甜面酱麦麸大豆、烤鸭蘸酱与传统点心猪油",
       "title_en": "Beijing Cuisine Allergen Matrix: Heavy Sesame Paste, Sweet Bean Paste (Wheat/Soy), Peking Duck Sauce & Pastry Lard",
@@ -467,14 +446,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-06-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "food_allergens.cuisine.shanghainese-benbang",
@@ -487,7 +459,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-06-27",
       "update_cadence": "semiannual",
       "title_zh": "本帮菜过敏原风险图谱：浓油赤酱麦麸大豆、传统猪油拌菜与点心、河虾蟹粉及香油",
       "title_en": "Shanghainese (Benbang) Cuisine Allergen Matrix: Heavy Soy/Wheat Glazes, Pork Lard, River Shrimp/Crab Roe & Sesame Oil",
@@ -560,14 +532,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-06-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "food_allergens.cuisine.hunan",
@@ -582,7 +547,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-06-27",
       "update_cadence": "semiannual",
       "title_zh": "湘菜过敏原风险图谱：猪油/腊肉油脂炒青菜、重油花生/菜籽底油、豆豉酱油与蚝油",
       "title_en": "Hunan Cuisine Allergen Matrix: Lard & Smoked Pork Fat in Vegetables, Peanut/Rapeseed Oil, Fermented Black Beans & Oyster Sauce",
@@ -656,14 +621,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-06-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "food_allergens.cuisine.northwest",
@@ -680,7 +638,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-06-27",
       "update_cadence": "semiannual",
       "title_zh": "西北菜过敏原风险图谱：全线小麦面食、麻酱凉皮、泼辣子芝麻与乳品坚果甜食",
       "title_en": "Northwestern Cuisine Allergen Matrix: Ubiquitous Wheat/Gluten, Sesame Paste Liangpi, Chili Oil Sesame & Dairy-Nut Sweets",
@@ -752,14 +710,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-06-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "food_allergens.cuisine.dongbei",
@@ -775,7 +726,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-06-27",
       "update_cadence": "semiannual",
       "title_zh": "东北菜过敏原风险图谱：大豆油/黄豆酱与大酱蘸菜、小麦面糊/饺子、猪油炖菜与松子",
       "title_en": "Northeastern (Dongbei) Cuisine Allergen Matrix: Soybean Oil & Fermented Soy Paste, Wheat Batters/Dumplings, Pork Fat Stews & Pine Nuts",
@@ -848,14 +799,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-06-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "food_allergens.cuisine.yunnan",
@@ -871,7 +815,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-03-30",
       "update_cadence": "seasonal",
       "title_zh": "滇菜安全与过敏原图谱：云南野生菌“见手青”煮熟炒透红线、羊奶乳饼、核桃花生与火腿猪油",
       "title_en": "Yunnan Cuisine Safety & Allergen Matrix: Wild Mushroom ('Jianshouqing') Cooking Rules, Goat Cheese (Rubing), Nuts & Ham/Lard",
@@ -952,10 +896,10 @@
       "ttl_tier": "evergreen",
       "ttl_governance": {
         "tier": "evergreen",
-        "policy_days": 365,
+        "policy_days": 90,
         "original_expires_on": "2027-03-29",
         "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
+        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (90d cadence-bounded TTL)"
       }
     },
     {
@@ -971,7 +915,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-06-27",
       "update_cadence": "semiannual",
       "title_zh": "闽菜过敏原风险图谱：沙茶面（花生+虾蟹鱼）、鱼露虾油、海蛎煎与红糟米酒",
       "title_en": "Fujian (Min) Cuisine Allergen Matrix: Satay Noodles (Peanut + Shellfish), Fish Sauce, Oyster Omelette & Red Yeast Rice",
@@ -1045,14 +989,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-06-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "food_allergens.cuisine.chaoshan",
@@ -1068,7 +1005,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-06-27",
       "update_cadence": "semiannual",
       "title_zh": "潮汕菜过敏原风险图谱：沙茶酱（干虾/比目鱼/花生）、鱼露、花生油、猪油葱油与生腌海鲜",
       "title_en": "Chaoshan (Teochew) Cuisine Allergen Matrix: Shacha Sauce (Shrimp/Fish/Peanut), Fish Sauce, Peanut Oil, Lard & Raw Marinated Seafood",
@@ -1142,14 +1079,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-06-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "food_allergens.cuisine.anhui",
@@ -1164,7 +1094,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-06-27",
       "update_cadence": "semiannual",
       "title_zh": "徽菜过敏原风险图谱：重油重色酱油麦麸、山珍猪油火腿、发酵臭鳜鱼与毛豆腐大豆",
       "title_en": "Anhui (Hui) Cuisine Allergen Matrix: Heavy Soy/Wheat Braising, Lard & Cured Ham in Mountain Greens, Fermented Mandarin Fish & Hairy Tofu",
@@ -1234,14 +1164,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-06-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "food_allergens.cuisine.shandong",
@@ -1257,7 +1180,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-06-27",
       "update_cadence": "semiannual",
       "title_zh": "鲁菜过敏原风险图谱：全国花生油主产区重度用油、胶东虾酱海鲜、甜面酱与高汤勾芡",
       "title_en": "Shandong (Lu) Cuisine Allergen Matrix: Major Peanut Oil Production Hub, Jiaodong Shrimp Paste & Seafood, Sweet Bean Paste & Glazed Broths",
@@ -1329,14 +1252,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-06-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "food_allergens.cuisine.allergy-emergency-and-safer-fallbacks",
@@ -1354,7 +1270,7 @@
       "source_tier": "S3",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-06-27",
       "update_cadence": "semiannual",
       "title_zh": "严重食物过敏赴华低风险兜底就餐策略：国际酒店厨房、可控单人锅、大型商超与应急准备",
       "title_en": "Lower-Risk Fallback Dining & Preparedness for Severe Food Allergies in China",
@@ -1421,14 +1337,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-06-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     }
   ]
 }

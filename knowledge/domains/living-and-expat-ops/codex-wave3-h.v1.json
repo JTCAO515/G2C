@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "宁波柏悦酒店｜怎样确认跨午夜整夜留房",
       "title_en": "Park Hyatt Ningbo Resort and Spa — Securing an overnight room hold",
@@ -79,14 +79,7 @@
         "concierge_storage_before_after",
         "storage_receipt_required"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h4.living_and_expat_ops.hf-grand-hyatt-midnight-notice",
@@ -99,7 +92,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "合肥君悦酒店｜夜里抵达要打哪个电话",
       "title_en": "Grand Hyatt Hefei — Where to report an arrival after midnight",
@@ -151,14 +144,7 @@
         "adult_required_for_minors",
         "storage_before_and_after_stay"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h4.living_and_expat_ops.qd-hyatt-regency-late-checkin",
@@ -171,7 +157,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "青岛鲁商凯悦酒店｜午夜后入住与清早寄存怎样区分",
       "title_en": "Hyatt Regency Qingdao — Late check-in versus early bag drop",
@@ -227,14 +213,7 @@
         "storage_before_and_after_stay",
         "airport_shuttle"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h4.living_and_expat_ops.lz-hyatt-regency-family-after-midnight",
@@ -247,7 +226,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "兰州凯悦酒店｜夜到带孩子入住，哪些用品要申请",
       "title_en": "Hyatt Regency Lanzhou — Arriving late with children and requesting baby supplies",
@@ -308,14 +287,7 @@
         "play_area",
         "guardian_supervision"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h4.living_and_expat_ops.hrb-shangri-la-airport-pickup",
@@ -328,7 +300,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "哈尔滨香格里拉｜太平机场接机至少提前几天订",
       "title_en": "Shangri-La Harbin — How early to book a Taiping Airport pickup",
@@ -385,14 +357,7 @@
         "phone",
         "extension"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h4.living_and_expat_ops.nj-shangrila-gulou-group-pickup",
@@ -405,7 +370,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "南京香格里拉｜家庭或多人接机怎样提前预约",
       "title_en": "Shangri-La Nanjing — Arranging airport transport for a group",
@@ -460,14 +425,7 @@
         "phone",
         "email"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h4.living_and_expat_ops.sy-ritz-carlton-yalong-airport-shuttle",
@@ -480,7 +438,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "金茂三亚亚龙湾丽思卡尔顿酒店｜机场班车是否和免税店班车一样免费",
       "title_en": "The Ritz-Carlton Sanya, Yalong Bay — Airport versus duty-free mall shuttle",
@@ -536,14 +494,7 @@
         "reservation_phone",
         "mall_shuttle_complimentary"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h4.living_and_expat_ops.xa-hilton-city-wall-child-breakfast",
@@ -556,7 +507,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "西安城墙希尔顿酒店｜孩子满六岁或十二岁后早餐怎样计费",
       "title_en": "Hilton Xi'an City Wall — Breakfast pricing at ages six and twelve",
@@ -612,14 +563,7 @@
         "extra_bed",
         "childcare_available"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h4.living_and_expat_ops.wh-marco-polo-deposit-release",
@@ -632,7 +576,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "武汉马哥孛罗酒店｜加床费用和退房后仍显示的预授权怎样核对",
       "title_en": "Marco Polo Wuhan — Checking extra-bed charges and a lingering card hold",
@@ -711,14 +655,7 @@
         "preauthorisation_release",
         "account_update"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h4.living_and_expat_ops.wh-fairmont-family-capacity",
@@ -731,7 +668,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "武汉泛海费尔蒙酒店｜费尔蒙无烟大床房加床后能否住四人",
       "title_en": "Fairmont Wuhan — Can an extra bed make the Fairmont King a room for four",
@@ -787,14 +724,7 @@
         "max_guests",
         "on_request"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h4.living_and_expat_ops.hk-eaton-hk-deposit-by-method",
@@ -807,7 +737,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "香港逸东酒店｜现金和信用卡押金何时退回",
       "title_en": "Eaton HK — Cash versus credit card deposit returns",
@@ -863,14 +793,7 @@
         "cash_refund_at",
         "credit_card_estimated_working_days"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h4.living_and_expat_ops.bs-park-hyatt-cbs-child-beds-and-transfer",
@@ -883,7 +806,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "长白山柏悦酒店｜儿童床怎么订，机场和西站接驳有何不同",
       "title_en": "Park Hyatt Changbaishan — Children’s beds and different airport and station pickup rules",
@@ -953,14 +876,7 @@
         "concierge_via",
         "west_station_scheduled_shuttle_reservation_required"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h4.living_and_expat_ops.sy-atlantis-sanya-child-without-extra-bed",
@@ -973,7 +889,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "三亚·亚特兰蒂斯｜未满十二岁与父母同住，哪些条件下免房费",
       "title_en": "Atlantis Sanya — When children under twelve stay free with parents",
@@ -1040,14 +956,7 @@
         "child_breakfast_venues",
         "third_adult_charge_includes_extra_bed"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h4.living_and_expat_ops.cs-grand-hyatt-late-family-departure",
@@ -1060,7 +969,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "长沙君悦酒店｜过午夜才到，旺日能否顺延退房",
       "title_en": "Grand Hyatt Changsha — Does a late arrival extend checkout on peak dates",
@@ -1123,14 +1032,7 @@
         "complimentary_on_request",
         "adult_required_for_minors"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h4.living_and_expat_ops.hk-grand-hyatt-hong-kong-guarantee-card",
@@ -1143,7 +1045,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "香港君悦酒店｜担保卡不在身边，入住前要核实什么",
       "title_en": "Grand Hyatt Hong Kong — What to check if you will not have the guarantee card",
@@ -1199,14 +1101,7 @@
         "free_concierge_storage_before_after",
         "parent_or_guardian_required_under"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h4.living_and_expat_ops.mo-venetian-macao-family-bunk-suite",
@@ -1219,7 +1114,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "澳门威尼斯人｜哪种套房自带儿童上下铺",
       "title_en": "The Venetian Macao — Which suite has a children’s bunk bed",
@@ -1277,14 +1172,7 @@
         "connecting_room_option",
         "free_luggage_storage"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     }
   ]
 }

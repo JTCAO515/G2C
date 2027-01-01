@@ -21,7 +21,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "重庆涪陵｜涪陵油醪糟",
       "title_en": "Fuling, Chongqing · Fuling oil-fried fermented rice",
@@ -87,14 +87,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f27.food_and_allergens.wansheng-miao-ciba",
@@ -113,7 +106,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "重庆万盛｜苗族糍粑",
       "title_en": "Wansheng, Chongqing · Miao ciba",
@@ -179,14 +172,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f27.food_and_allergens.kunshan-jiuniangbing",
@@ -205,7 +191,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "苏州昆山红英糕团店｜酒酿饼",
       "title_en": "Hongying, Kunshan · Kunshan fermented rice wine pastry",
@@ -271,14 +257,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f27.food_and_allergens.kashgar-cut-cake",
@@ -297,7 +276,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "喀什｜麻仁糖与切糕",
       "title_en": "Kashgar · Maren candy or qiegao",
@@ -364,14 +343,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f27.food_and_allergens.huangting-plum-cake",
@@ -390,7 +362,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "无锡皇亭旧时小吃｜梅花糕",
       "title_en": "Historic Huangting snacks, Wuxi · Plum blossom cakes",
@@ -456,14 +428,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f27.food_and_allergens.huangting-tofu-ball",
@@ -482,7 +447,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "无锡皇亭旧时小吃｜豆腐圆",
       "title_en": "Historic Huangting snacks, Wuxi · Huangting tofu balls",
@@ -548,14 +513,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f27.food_and_allergens.eight-treasure-lard",
@@ -574,7 +532,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "上海静安｜八宝饭",
       "title_en": "Jing’an, Shanghai · Eight-treasure rice",
@@ -640,14 +598,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f27.food_and_allergens.lanzhou-egg-laozao",
@@ -666,7 +617,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "兰州｜牛奶鸡蛋醪糟",
       "title_en": "Lanzhou · Milk and egg laozao",
@@ -732,14 +683,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f27.food_and_allergens.fuzhou-yuni",
@@ -758,7 +702,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "福州鼓楼｜太极芋泥与八宝芋泥",
       "title_en": "Gulou, Fuzhou · Fuzhou taro paste",
@@ -824,14 +768,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f27.food_and_allergens.cicheng-walnut",
@@ -850,7 +787,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "宁波｜慈城酒糟核桃羹",
       "title_en": "Ningbo · Cicheng walnut soup with fermented rice",
@@ -916,14 +853,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f27.food_and_allergens.ningbo-sesame-tangyuan",
@@ -942,7 +872,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "宁波｜黑芝麻汤圆",
       "title_en": "Ningbo · Ningbo sesame tangyuan",
@@ -1008,14 +938,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f27.food_and_allergens.datong-yougao",
@@ -1034,7 +957,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "大同｜大同炸油糕",
       "title_en": "Datong · Datong fried millet cakes",
@@ -1100,14 +1023,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f27.food_and_allergens.wuhan-sanxian-doupi-p4",
@@ -1126,7 +1042,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "武汉｜三鲜豆皮",
       "title_en": "Wuhan · Sanxian doupi",
@@ -1193,14 +1109,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f27.food_and_allergens.wuhan-nuomiji-p13",
@@ -1219,7 +1128,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-12-30",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "武汉｜武汉糯米鸡",
       "title_en": "Wuhan · Wuhan nuomiji",
@@ -1286,14 +1195,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

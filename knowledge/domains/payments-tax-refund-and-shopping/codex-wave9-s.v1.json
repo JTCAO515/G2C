@@ -17,7 +17,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "江苏店里买完晚几天自提，退货期从哪天算",
       "title_en": "Delayed pickup after buying in a Jiangsu shop",
@@ -69,14 +69,7 @@
         "delivery_anchor",
         "minimum_days"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s10.payments_tax_shopping.jiangsu-split-tender",
@@ -91,7 +84,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "南京实体店现金加刷卡，退货能要求全退现金吗",
       "title_en": "Can a Nanjing shop refund a split payment entirely in cash?",
@@ -143,14 +136,7 @@
         "alternative",
         "default_return_cost"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s10.payments_tax_shopping.jiangsu-gifts",
@@ -165,7 +151,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "无锡承诺店退货，已用掉的赠券怎么算",
       "title_en": "Returning a purchase after using a promotional voucher in Wuxi",
@@ -220,14 +206,7 @@
         "gift_forms",
         "unreturnable_gift"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s10.payments_tax_shopping.jiangsu-device-tax",
@@ -242,7 +221,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "江苏线下电子商品只拆盒与已激活，退货和退税有何不同",
       "title_en": "Opening versus activating electronics in a Jiangsu refund store",
@@ -300,14 +279,7 @@
         "risk",
         "invoice_reversal_before_refund"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s10.payments_tax_shopping.zhangjiajie-tour-purchase",
@@ -320,7 +292,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "张家界跟团购物想退，离店前带走什么",
       "title_en": "What to keep after shopping on a Zhangjiajie group tour",
@@ -374,14 +346,7 @@
         "return_days",
         "contact_source"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s10.payments_tax_shopping.zara-last-pickup",
@@ -394,7 +359,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "ZARA 店取赶不上，能让同行人取或改送酒店吗",
       "title_en": "Missing a ZARA China pickup window",
@@ -445,14 +410,7 @@
         "method_change_after_purchase",
         "late_refund_time"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s10.payments_tax_shopping.zara-offline-card",
@@ -465,7 +423,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "大陆 ZARA 门店买衣服，离境前原卡不可用怎么办",
       "title_en": "Returning a ZARA store purchase when the original payment method fails",
@@ -519,14 +477,7 @@
         "same_market",
         "alternative"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s10.payments_tax_shopping.zara-watch-locker",
@@ -539,7 +490,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "ZARA 网购腕表能放丰巢退货吗",
       "title_en": "Can I return an online ZARA watch using a parcel locker?",
@@ -595,14 +546,7 @@
         "request_days_from_dispatch",
         "handover_hours"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s10.payments_tax_shopping.zara-refund-stages",
@@ -615,7 +559,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "ZARA 官网寄退已签收，多久问银行",
       "title_en": "Following a ZARA online return from warehouse to bank",
@@ -661,14 +605,7 @@
         "bank_guidance_days_after_refund",
         "destination"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s10.payments_tax_shopping.hke-smart-case",
@@ -681,7 +618,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "新买带电行李箱搭香港快运，能改托运解决吗",
       "title_en": "Will checking a battery suitcase solve an HK Express refusal?",
@@ -733,14 +670,7 @@
         "fixed_lithium_battery",
         "removed_battery"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s10.payments_tax_shopping.gucci-gift-refund",
@@ -753,7 +683,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "古驰中国官网礼物退回，收礼人能拿到退款吗",
       "title_en": "Who receives the refund for a Gucci China website gift?",
@@ -802,14 +732,7 @@
         "recipient",
         "fees_excluded"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s10.payments_tax_shopping.muji-return-refusal",
@@ -822,7 +745,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "MUJI 官网退件途中损坏，无锡仓库拒签怎么办",
       "title_en": "A damaged MUJI web return refused by the warehouse",
@@ -868,14 +791,7 @@
         "damage_claim",
         "store_cross_return"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s10.payments_tax_shopping.adidas-promo-deductions",
@@ -888,7 +804,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "阿迪达斯网购部分退货，为什么可能少退钱",
       "title_en": "Why a partial adidas China refund can be smaller than expected",
@@ -942,14 +858,7 @@
         "merchant_days_after_receipt",
         "estimated_posting_workdays"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_s10.payments_tax_shopping.dior-shoes-exchange",
@@ -962,7 +871,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "迪奥中国官网鞋履收货十天，还能换尺码吗",
       "title_en": "Dior China shoes after ten days: return or exchange?",
@@ -1010,14 +919,7 @@
         "max_exchanges",
         "send_back_days_after_application"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in payments_tax_shopping (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

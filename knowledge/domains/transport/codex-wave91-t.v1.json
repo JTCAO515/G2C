@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "义乌站新站房从哪侧进站",
       "title_en": "Entering Yiwu’s new station building",
@@ -63,14 +63,7 @@
         "义乌站",
         "新站房"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t92.transport.shantou_transfer",
@@ -83,7 +76,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "汕头站下车后转另一趟火车",
       "title_en": "Changing trains at Shantou Station",
@@ -131,14 +124,7 @@
         "汕头站",
         "站内中转"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t92.transport.shantou_drop",
@@ -151,7 +137,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "汕头站打车送客与出站叫车分流",
       "title_en": "Taxi drop-off at Shantou Station",
@@ -199,14 +185,7 @@
         "汕头站",
         "落客平台"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t92.transport.shantou_pickup",
@@ -219,7 +198,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-02-28",
       "update_cadence": "monthly",
       "title_zh": "汕头站叫车后不知道司机停在哪里",
       "title_en": "Finding a booked car at Shantou Station",
@@ -273,14 +252,7 @@
         "汕头站",
         "网约车"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-28",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t92.transport.shantou_rail_future",
@@ -293,7 +265,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "汕头站二期施工期间能否换粤东城际",
       "title_en": "Shantou Station and the planned eastern Guangdong link",
@@ -341,14 +313,7 @@
         "汕头站",
         "粤东城际"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t92.transport.shantou_ferry_bus",
@@ -361,7 +326,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "礐石码头到潮博中心来回在哪等车",
       "title_en": "Ferry to Chaoshan History and Culture Centre",
@@ -411,14 +376,7 @@
         "广礐轮渡",
         "潮博专线"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t92.transport.shantou_red_eye",
@@ -431,7 +389,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "汕头站深夜到达能否照搬国庆接驳",
       "title_en": "Late trains and holiday buses at Shantou Station",
@@ -479,14 +437,7 @@
         "汕头站",
         "红眼公交"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t92.transport.dongzhi_bus",
@@ -499,7 +450,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "东至县城往胜利镇与东流镇分开选车",
       "title_en": "Choosing a bus towards Shengli or Dongliu",
@@ -547,14 +498,7 @@
         "池州东至",
         "胜利镇"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in transport (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

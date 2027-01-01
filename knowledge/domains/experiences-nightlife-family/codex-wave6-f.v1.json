@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "北京环球度假区能带玻璃瓶辅食和大人的自热饭吗？",
       "title_en": "Universal Beijing · Is a baby food jar treated like an adult self-heating meal?",
@@ -73,14 +73,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f7.experiences_nightlife_family.beijing-studios-water",
@@ -93,7 +86,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "北京环球影城的直饮水点能接热水吗？",
       "title_en": "Universal Beijing · Where should I ask for hot water?",
@@ -157,14 +150,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f7.experiences_nightlife_family.beijing-character-meal",
@@ -177,7 +163,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "北京环球酒店订了含早房，就有角色互动吗？",
       "title_en": "Universal Beijing · Does breakfast included mean a character meal?",
@@ -248,14 +234,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f7.experiences_nightlife_family.guangzhou-waterpark-food",
@@ -268,7 +247,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "广州长隆水上乐园允许自带哪些午餐？",
       "title_en": "Chimelong Water Park Guangzhou · Can we bring lunch?",
@@ -327,14 +306,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f7.experiences_nightlife_family.zhuhai-ocean-lunch",
@@ -347,7 +319,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "珠海海洋王国能照搬广州水上乐园的零食规则吗？",
       "title_en": "Zhuhai Ocean Kingdom · Can we pack the same snacks as in Guangzhou?",
@@ -412,14 +384,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f7.experiences_nightlife_family.zhuhai-ocean-reentry",
@@ -432,7 +397,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "珠海海洋王国普通当日票，可以出去吃饭再回来吗？",
       "title_en": "Ocean Kingdom Zhuhai · Can we leave for lunch and come back?",
@@ -494,14 +459,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f7.experiences_nightlife_family.hkdl-baby-kitchen",
@@ -514,7 +472,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "香港迪士尼哪里有喂食椅和微波炉？员工能代热辅食吗？",
       "title_en": "Hong Kong Disneyland · Where can I feed my baby and ask about a microwave?",
@@ -579,14 +537,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f7.experiences_nightlife_family.hkdl-jar-cooler",
@@ -599,7 +550,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "香港迪士尼能带小玻璃辅食罐，就能带冷藏餐吗？",
       "title_en": "Hong Kong Disneyland · Does a baby jar exemption cover chilled food?",
@@ -657,14 +608,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f7.experiences_nightlife_family.hkdl-return-after-lunch",
@@ -677,7 +621,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "香港迪士尼出园用餐，返场时孩子不想拍照怎么办？",
       "title_en": "Hong Kong Disneyland · How should a family plan re-entry without a photo?",
@@ -736,14 +680,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f7.experiences_nightlife_family.hkdl-dining-voucher",
@@ -756,7 +693,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "香港迪士尼的餐饮兑换券能当入园票，或饭后再补用吗？",
       "title_en": "Hong Kong Disneyland · When do I show a meal voucher?",
@@ -816,14 +753,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f7.experiences_nightlife_family.shanghai-hilton-six",
@@ -836,7 +766,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "上海城中希尔顿的孩子刚满六岁，早餐按哪档算？",
       "title_en": "Hilton Shanghai City Center · What about a child who is exactly six?",
@@ -904,14 +834,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f7.experiences_nightlife_family.hangzhou-coffee-garden",
@@ -924,7 +847,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "杭州香格里拉咖啡苑，三个未满七岁的孩子都免自助餐吗？",
       "title_en": "Shangri-La Hangzhou · Can three young children all eat free?",
@@ -993,14 +916,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f7.experiences_nightlife_family.palace-museum-warmer",
@@ -1013,7 +929,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "北京故宫参观途中，去哪里问温奶器？",
       "title_en": "Beijing Palace Museum · Where can I ask about a bottle warmer?",
@@ -1078,14 +994,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f7.experiences_nightlife_family.hongkou-shangbin",
@@ -1098,7 +1007,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "上海虹口上滨生活广场用餐前哪里能温奶？",
       "title_en": "Hongkou, Shanghai · Where was a bottle warmer listed at 上滨生活广场?",
@@ -1158,14 +1067,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f7.experiences_nightlife_family.shanghai-tavern-kids",
@@ -1178,7 +1080,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-30",
       "update_cadence": "monthly",
       "title_zh": "上海老藤树食栈11岁还能点儿童餐吗？可以选水吗？",
       "title_en": "Shanghai Disneyland · Is an 11-year-old eligible for the kids’ meal with water?",
@@ -1245,14 +1147,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in experiences_nightlife_family (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

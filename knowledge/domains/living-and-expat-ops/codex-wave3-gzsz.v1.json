@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "广州白鹅潭福朋喜来登酒店｜带两只小狗能住同一间房吗",
       "title_en": "Four Points by Sheraton Guangzhou Bai’e Tan — Pet limits and nightly cleaning charges",
@@ -69,14 +69,7 @@
         "cleaning_fee_refundable",
         "hotel_phone"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_gzsz4.living_and_expat_ops.gz-baiyun-metro-check-in",
@@ -89,7 +82,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "广州白云国际会议中心越秀万豪酒店｜白云机场到店，地铁接哪一站",
       "title_en": "Guangzhou Marriott Hotel Baiyun — Airport arrival and the metro connection",
@@ -145,14 +138,7 @@
         "minimum_check_in_age",
         "hotel_phone"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_gzsz4.living_and_expat_ops.sz-guangming-airport-scope",
@@ -165,7 +151,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "深圳光明福朋喜来登酒店｜改降香港后还有免费班车吗",
       "title_en": "Four Points by Sheraton Shenzhen Guangming — Which airport has the scheduled shuttle?",
@@ -219,14 +205,7 @@
         "can_hotel_shuttle",
         "hotel_phone"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_gzsz4.living_and_expat_ops.sz-luohu-st-regis-transfer-rates",
@@ -239,7 +218,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "深圳瑞吉酒店｜宝安与香港机场接驳如何询价预约",
       "title_en": "The St. Regis Shenzhen — Booking the Shenzhen or Hong Kong airport shuttle",
@@ -297,14 +276,7 @@
         "reservation_phone",
         "lobby_floor"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     }
   ]
 }

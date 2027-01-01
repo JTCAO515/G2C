@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "外籍租房签约前必核事项：房东产权证核验、免费合同备案（国务院令第812号）与可办住宿登记原则",
       "title_en": "Pre-Lease Verification for Expats: Landlord Title Check, Free Lease Filing (Decree 812) & Police Registration Eligibility",
@@ -79,14 +79,7 @@
       ],
       "conflicts": [],
       "needs_recheck_fields": [],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "living.housing.lease-contract-red-flags-deposit-breach",
@@ -334,7 +327,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "外籍人士实名办理中国内地手机卡：三大运营商自有/涉外营业厅与离境销户规范",
       "title_en": "Real-Name Mobile SIM Registration for Foreigners: Major Carrier Halls, Passport Rules & Cancellation",
@@ -405,14 +398,7 @@
       "needs_recheck_fields": [
         "current_monthly_plan_price_cny"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "living.housing.courier-fengchao-cainiao-pickup-ops",

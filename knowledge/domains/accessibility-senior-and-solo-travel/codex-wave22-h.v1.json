@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "深圳宝安机场｜夜间先找哪类母婴室",
       "title_en": "Shenzhen Airport after the flagship nursing room closes",
@@ -68,14 +68,7 @@
         "SZX",
         "母婴室"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_h23.accessibility_senior_solo.hkia-accessible-change",
@@ -88,7 +81,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "香港机场｜抵港后需要可如厕淋浴的更衣室",
       "title_en": "Accessible changing after landing in Hong Kong",
@@ -144,14 +137,7 @@
         "无障碍更衣室",
         "Accessible Changing Room"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h23.accessibility_senior_solo.skypier-feeding",
@@ -164,7 +150,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "海天中转大楼｜船到和船离怎样找育婴室",
       "title_en": "SkyPier nursing rooms by ferry direction",
@@ -217,14 +203,7 @@
         "SkyPier",
         "育嬰室"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h23.accessibility_senior_solo.hkia-checkin-aisles",
@@ -237,7 +216,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "香港机场｜办票前后别找错育婴室",
       "title_en": "Nursing rooms near check-in at Hong Kong Airport",
@@ -298,14 +277,7 @@
         "HKIA",
         "Nursing Rooms"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h23.accessibility_senior_solo.admiralty-family",
@@ -318,7 +290,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "金钟站｜携婴儿车进站与换片分开找",
       "title_en": "Admiralty station by lift with a baby",
@@ -382,14 +354,7 @@
         "金鐘",
         "Admiralty"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h23.accessibility_senior_solo.hung-hom-crossing",
@@ -402,7 +367,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "红磡站｜接站人不入闸也能找无障碍洗手间吗",
       "title_en": "Accessible toilets on both sides of Hung Hom gates",
@@ -461,14 +426,7 @@
         "Hung Hom",
         "红磡"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h23.accessibility_senior_solo.kai-tak-gates",
@@ -481,7 +439,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "启德与宋皇台｜换片先确认在哪边闸口",
       "title_en": "Babycare access at Kai Tak and Sung Wong Toi",
@@ -535,14 +493,7 @@
         "宋皇臺站",
         "Sung Wong Toi"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h23.accessibility_senior_solo.palace-care",
@@ -555,7 +506,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "香港故宫｜需要换护床还是独立喂哺空间",
       "title_en": "Baby care versus accessible toilets at Hong Kong Palace Museum",
@@ -613,14 +564,7 @@
         "HKPM",
         "香港故宮"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h23.accessibility_senior_solo.ho-tung-side",
@@ -633,7 +577,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "何东图书馆｜从侧门进入先找哪层",
       "title_en": "Sir Robert Ho Tung Library via the side entrance",
@@ -685,14 +629,7 @@
         "何東圖書館",
         "Ho Tung Library"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h23.accessibility_senior_solo.patane-mezzanine",
@@ -705,7 +642,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "沙梨头图书馆｜地面层助读后去哪里如厕",
       "title_en": "Patane Library from the reading area to the toilet",
@@ -760,14 +697,7 @@
         "沙梨頭圖書館",
         "Patane Library"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h23.accessibility_senior_solo.gifts-versus-art",
@@ -780,7 +710,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "回归贺礼陈列馆与澳门艺术博物馆｜无障碍厕位楼层不同",
       "title_en": "Accessible toilets in the Handover Gifts Museum and Macao Museum of Art",
@@ -839,14 +769,7 @@
         "回歸賀禮陳列館",
         "MAM"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h23.accessibility_senior_solo.xiaozhai-nursing",
@@ -859,7 +782,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "陕历博小寨本馆｜进门后找母婴室还是借车",
       "title_en": "Shaanxi History Museum main site with a baby",
@@ -927,14 +850,7 @@
         "陕西历史博物馆",
         "Shaanxi History Museum"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     }
   ]
 }

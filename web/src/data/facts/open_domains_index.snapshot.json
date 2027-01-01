@@ -3,7 +3,7 @@
   "license": "CC-BY-4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "canonical_attribution": "https://go2china.space/datasets",
-  "corpus_sha256": "124c1da6bd6f8403e533e390e61341b620c8e100cb32d75b0ab652d0162cd23d",
+  "corpus_sha256": "2a8042cf44ff78e96b69a39aa7932a082495097b5ac771e76321116a9a0832d2",
   "total_domains": 16,
   "total_packs": 443,
   "total_entries": 4698,
@@ -35,7 +35,7 @@
         "S2": 2,
         "S3": 9
       },
-      "domain_sha256": "0f1eb8c995b8552b12936bc22e469c44aa7e71f94f3f98217b752e262b001d74"
+      "domain_sha256": "e1195802326eebc9be1e6693594bf07d3cae273a63530e50812ed06950370a4a"
     },
     {
       "domain_dir": "attractions-booking-master",
@@ -55,7 +55,7 @@
         "S2": 27,
         "S3": 0
       },
-      "domain_sha256": "e5204682970c00052395829feb750cc3197cf2905fccf1cfc97f773ce8a2e31f"
+      "domain_sha256": "87a65b5742a5095ac7531cc90e2a5eaf9a96a54052d2b2f3105785c882b631d7"
     },
     {
       "domain_dir": "care-and-wellness",
@@ -75,7 +75,7 @@
         "S2": 0,
         "S3": 4
       },
-      "domain_sha256": "222928b1a2fdedbe9c4c223ef91bec50632d03db0a3517461ed2c687bd38232d",
+      "domain_sha256": "06e3a5515a46069a5193f68f5c6de40313ca0d49d2fd0e9ccfb8d429e1abe5a8",
       "scope_notice": "Non-clinical administrative information only — not medical advice, diagnosis, or treatment guidance. For medical emergencies in mainland China, call 120."
     },
     {
@@ -96,7 +96,7 @@
         "S2": 1,
         "S3": 46
       },
-      "domain_sha256": "a6cd26cdd0b83e17eef9c4cb1af0cf9a27c521935abcc5fccab8416f61765603"
+      "domain_sha256": "5de61683ad6b2588ff862ac8887a0407171b854db0a5582e08753d5f9ba96c27"
     },
     {
       "domain_dir": "corridors-and-decisions",
@@ -116,7 +116,7 @@
         "S2": 6,
         "S3": 19
       },
-      "domain_sha256": "6bc565a4f19ba8865edfb23791e672fda3525d1f76a463be087bb4d03a6268da"
+      "domain_sha256": "dc8f0fe71c6ad9969172dd28086f01962cad7fd9fcdd550b2ec14fef66c0a2b8"
     },
     {
       "domain_dir": "events-cruise-gba",
@@ -136,7 +136,7 @@
         "S2": 3,
         "S3": 10
       },
-      "domain_sha256": "cd3a0f0f5d43c621240d9864c0859c249577f18ca0283a6660e0cc5cb17da8d4"
+      "domain_sha256": "d978cddc82d76d3debeec71ba39e5e9ffaf60a3cb3cae0b5b78f39ebde139f15"
     },
     {
       "domain_dir": "experiences-nightlife-family",
@@ -156,7 +156,7 @@
         "S2": 6,
         "S3": 16
       },
-      "domain_sha256": "ee4a9f983e3127a2a9ade420f002aecdb96277d00e6cd6b8520de66811a48933"
+      "domain_sha256": "bbaae676c2d00121606ede009366cc588d5aa5c3544566664a87405081b8180a"
     },
     {
       "domain_dir": "food-and-allergens",
@@ -176,7 +176,7 @@
         "S2": 0,
         "S3": 183
       },
-      "domain_sha256": "a444fb427f263a30dac548659574f6eac2d1bf252f54a02fe699c829cf42f632",
+      "domain_sha256": "89148d02b80ee6f52ec2773c6ace1c64af6a9bf9c83ebc4e768f4d1b4ecc96a2",
       "scope_notice": "Communication and culinary reference only — never a medical guarantee or guarantee of zero cross-contamination. Emergency ambulance in mainland China: 120."
     },
     {
@@ -197,7 +197,7 @@
         "S2": 0,
         "S3": 8
       },
-      "domain_sha256": "9b00816775af02605d13a71e24a40629c40f2c8a60297d9276ebb175f92f73ae",
+      "domain_sha256": "5389c3d5e82991ed615961ec27ef12ae4d8238a8fd65bec78309da6a95d637e3",
       "scope_notice": "Informational reference compiled from official Chinese government notices — not formal legal or tax advice. Confirm binding requirements with NIA (12367) or local authorities."
     },
     {
@@ -218,7 +218,7 @@
         "S2": 1,
         "S3": 4
       },
-      "domain_sha256": "eb2fd55bbd0ea0e751cadebad3cb111bceb2b21be0b8405807ffd8e30260d533"
+      "domain_sha256": "203e0735b1912e2a982207e3508baa0d3e6ae464420a46ff198fc851f7b7020b"
     },
     {
       "domain_dir": "policies-and-safety",
@@ -238,7 +238,7 @@
         "S2": 0,
         "S3": 9
       },
-      "domain_sha256": "4ea6a67665a13021664eea273ce2badd7d61cde0ca382a8593f2f7f6d1b1d149",
+      "domain_sha256": "af793d2e696f444714e912489b19375b0dce244dc7421b5c6cdefb56da55550a",
       "scope_notice": "Informational reference compiled from official notices — not formal legal or medical advice. Border admission is always at the discretion of immigration officers; emergencies: 110/120/119/12367."
     },
     {
@@ -259,7 +259,7 @@
         "S2": 0,
         "S3": 16
       },
-      "domain_sha256": "601c62c48c705707ff56f309a12c8b48c053bed94a9a47663977cfca666dff68"
+      "domain_sha256": "6d04b155581c1523504f3a7b8b7fad0f0fe3fc65b92f6389f6f0f346e0d57f50"
     },
     {
       "domain_dir": "sourcing-and-trade-fairs",
@@ -279,7 +279,7 @@
         "S2": 3,
         "S3": 7
       },
-      "domain_sha256": "144b2f0f3e3168a74eb611d1d2cd53c0e8d0b740f9187ebc4d290c9aa2fea577"
+      "domain_sha256": "c4b2c2a52c70490e76f4aa92833c149a7a46af9b4fcbb51d252737841d3fa0ab"
     },
     {
       "domain_dir": "transit-hubs-and-ports-240h",
@@ -319,7 +319,7 @@
         "S2": 7,
         "S3": 8
       },
-      "domain_sha256": "911350ee76237aacb7a7a817e481f8d33e4e6459223942d34d683f19249623f6"
+      "domain_sha256": "c7893b05a89318acfcdad1c9500b070b9e956cf2120992329a155994a376c15d"
     },
     {
       "domain_dir": "winter-ski-and-outdoor",
@@ -339,7 +339,7 @@
         "S2": 10,
         "S3": 3
       },
-      "domain_sha256": "b700d4bfa7b31d9a6734cda43d26b9882e490aae4b20fbc8c2aedb42b2871a44"
+      "domain_sha256": "43eb208702c4fa0aad4e3acaef94b2dcf3eb42790913a9d6693029c8437006ed"
     }
   ]
 }

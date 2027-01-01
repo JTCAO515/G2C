@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "满洲里香格里拉大酒店｜夜航接机至少提前一天",
       "title_en": "Shangri-La Manzhouli — Allow a day for airport pickup",
@@ -63,14 +63,7 @@
         "advance_days_min",
         "taxi_estimate_cny"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h21.living_and_expat_ops.jzg-hotel-indigo-one-way-exception",
@@ -83,7 +76,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "九寨英迪格酒店｜没有班车，哪些订单可单次接机",
       "title_en": "Hotel Indigo Jiuzhai — When a booking includes a one-way pickup",
@@ -139,14 +132,7 @@
         "flight_proof",
         "substitutable"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h21.living_and_expat_ops.jzg-rissai-valley-private-car-scope",
@@ -159,7 +145,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "日赛谷丽思卡尔顿隐世酒店｜有私车项目，三座机场均无班车",
       "title_en": "Rissai Valley, a Ritz-Carlton Reserve — Private vehicle options versus airport shuttles",
@@ -214,14 +200,7 @@
         "no_shuttle",
         "separate_vehicle_options"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h21.living_and_expat_ops.xg-banyan-tree-ringha-ringha-evening",
@@ -234,7 +213,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "香格里拉仁安悦榕庄｜仁安到店时间要按落地点估",
       "title_en": "Banyan Tree Ringha — Planning a late arrival at Ringha",
@@ -284,14 +263,7 @@
       "needs_recheck_fields": [
         "drive_estimate_minutes"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h21.living_and_expat_ops.lj-banyan-tree-roof-box",
@@ -304,7 +276,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "丽江悦榕庄｜载行李顶箱的车辆能否进场",
       "title_en": "Banyan Tree Lijiang — Parking a vehicle with a rooftop cargo box",
@@ -352,14 +324,7 @@
         "parking_size_limit",
         "airport_distance_km"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h21.living_and_expat_ops.dl-hotel-indigo-erhai-rv-unload",
@@ -372,7 +337,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "大理洱海天域英迪格酒店｜房车载行李到店怎样卸车",
       "title_en": "Hotel Indigo Dali Erhai — Unloading an RV at Dali Erhai",
@@ -427,14 +392,7 @@
         "local_shuttle",
         "airport_shuttle"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h21.living_and_expat_ops.xsbn-crowne-plaza-parkview-ramp-drop",
@@ -447,7 +405,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "西双版纳融创皇冠假日度假酒店｜带轮椅与箱子从哪里下车",
       "title_en": "Crowne Plaza Resort Xishuangbanna Parkview — Dropping off a wheelchair user with bags",
@@ -503,14 +461,7 @@
         "drop_off",
         "ramps"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h21.living_and_expat_ops.khg-hgi-nanhu-uncovered-parking",
@@ -523,7 +474,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "喀什古城南湖希尔顿花园酒店｜带大件装备到喀什先安排卸车",
       "title_en": "Hilton Garden Inn Kashgar Ancient City Nanhu — Unloading gear before parking in Kashgar",
@@ -575,14 +526,7 @@
         "secured_parking",
         "valet"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h21.living_and_expat_ops.yj-doubletree-yanji-alternate-airport",
@@ -595,7 +539,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "延吉希尔顿逸林酒店｜改降长春后不能沿用接机假设",
       "title_en": "DoubleTree by Hilton Yanji — Replanning after diversion to Changchun",
@@ -648,14 +592,7 @@
         "self_parking",
         "valet"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h21.living_and_expat_ops.djy-crowne-plaza-charging-bay",
@@ -668,7 +605,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "都江堰皇冠假日酒店｜自驾接人再回酒店能否重复进场",
       "title_en": "Crowne Plaza Dujiangyan — Leaving and returning to collect passengers",
@@ -720,14 +657,7 @@
         "drop_off",
         "airport_no_shuttle"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h21.living_and_expat_ops.lantau-before-room",
@@ -740,7 +670,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "香港迪士尼度假区｜房间未好时先放行李",
       "title_en": "Hong Kong Disneyland Resort before check-in",
@@ -794,14 +724,7 @@
         "shuttle_endpoint",
         "check_in_approx"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h21.living_and_expat_ops.lantau-wheeled",
@@ -814,7 +737,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "香港迪士尼退房后｜带轮行李别拖到园内柜",
       "title_en": "After checkout at Hong Kong Disneyland with a rolling case",
@@ -866,14 +789,7 @@
         "valet_hkd_piece_day",
         "locker_overnight"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     }
   ]
 }

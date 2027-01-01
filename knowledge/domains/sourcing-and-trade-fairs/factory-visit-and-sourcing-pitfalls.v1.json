@@ -169,7 +169,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "珠三角验厂交通：广东城际四线贯通与广深港高铁",
       "title_en": "Pearl River Delta Rail Travel: Guangdong Intercity and Guangzhou–Shenzhen–Hong Kong HSR",
@@ -250,10 +250,10 @@
       "ttl_tier": "semi_stable",
       "ttl_governance": {
         "tier": "semi_stable",
-        "policy_days": 150,
+        "policy_days": 90,
         "original_expires_on": "2027-03-29",
         "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in sourcing_and_trade_fairs (150d TTL)"
+        "reason": "Operational baseline in sourcing_and_trade_fairs (90d cadence-bounded TTL)"
       }
     },
     {
@@ -270,7 +270,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "长三角高频商贸验厂高铁走廊：上海虹桥–杭州东–义乌（杭温高铁枢纽升级）–宁波直达干线",
       "title_en": "Yangtze River Delta Sourcing HSR Corridor: Shanghai Hongqiao–Hangzhou East–Yiwu–Ningbo Direct Links",
@@ -338,14 +338,7 @@
       "needs_recheck_fields": [
         "current_second_class_exact_fares_cny"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in sourcing_and_trade_fairs (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "sourcing.logistics.international-courier-sample-shipping-and-customs",
@@ -446,7 +439,7 @@
       "source_tier": "S2",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "空运及国际快递样品危险品与敏感货硬性管控：锂电池UN38.3、液体/粉末MSDS与强磁“磁检报告”",
       "title_en": "Air & Courier Sample Restrictions: Lithium Battery UN38.3, Liquid/Powder MSDS & Magnetic Inspection Certificates",
@@ -515,14 +508,7 @@
       "needs_recheck_fields": [
         "current_year_iata_soc_cap_pct_by_pi"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in sourcing_and_trade_fairs (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "sourcing.disputes.12315-samr-and-12345-government-channels",

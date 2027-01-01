@@ -20,7 +20,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-02-27",
       "update_cadence": "monthly",
       "title_zh": "香港落地接船，取托运行李前先到 E2",
       "title_en": "Flying into Hong Kong and connecting to a ferry, go to E2 before baggage claim",
@@ -69,14 +69,7 @@
         "minutes_without_checked_bags",
         "same_day"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in events_cruise_gba (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t2.events_cruise_gba.hkg-macau-ferry-status",
@@ -90,7 +83,7 @@
       "source_tier": "S1",
       "confidence": "medium",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-02-27",
       "update_cadence": "monthly",
       "title_zh": "飞抵香港机场后去澳门，旧船期还能订吗",
       "title_en": "Can I rely on a posted Hong Kong airport ferry to Macao?",
@@ -152,14 +145,7 @@
         "taipa_ferry",
         "alternative"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in events_cruise_gba (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t2.events_cruise_gba.skypier-next-day-flight",
@@ -177,7 +163,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-02-27",
       "update_cadence": "monthly",
       "title_zh": "前一晚搭船到香港机场，能接次日航班吗",
       "title_en": "Can a ferry the night before connect to a flight the next day?",
@@ -223,14 +209,7 @@
         "next_day_airline_list_required",
         "departure_within_hours_of_ferry_arrival"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in events_cruise_gba (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t2.events_cruise_gba.skypier-coach-stored-bags",
@@ -245,7 +224,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-02-27",
       "update_cadence": "monthly",
       "title_zh": "从澳门或珠海搭中转巴士，能去香港机场公共区取寄存箱吗",
       "title_en": "Can a SkyPier coach passenger collect luggage stored landside at HKIA?",
@@ -296,14 +275,7 @@
         "self_printed_pass_exchange",
         "port_lead_minutes"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in events_cruise_gba (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t2.events_cruise_gba.szx-taipa-sailing",
@@ -317,7 +289,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-02-27",
       "update_cadence": "monthly",
       "title_zh": "澳门坐船赶深圳航班，旧外港地址还适用吗",
       "title_en": "Flying from Shenzhen after a ferry from Macao, use Taipa",
@@ -366,14 +338,7 @@
         "airport_connection",
         "special_sailings"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in events_cruise_gba (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t2.events_cruise_gba.sheung-wan-macau-pier",
@@ -387,7 +352,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-02-27",
       "update_cadence": "monthly",
       "title_zh": "上环去澳门，外港夜船和氹仔夜船要分开查",
       "title_en": "From Sheung Wan, check Outer Harbour and Taipa night sailings separately",
@@ -437,14 +402,7 @@
         "star_meaning",
         "building"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in events_cruise_gba (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t2.events_cruise_gba.turbojet-eboarding",
@@ -458,7 +416,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-02-27",
       "update_cadence": "monthly",
       "title_zh": "喷射飞航电子登船码，在哪一道闸出示",
       "title_en": "Where to show a TurboJET eBoarding code",
@@ -506,14 +464,7 @@
         "mobile_qr",
         "kiosk_collection"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in events_cruise_gba (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t2.events_cruise_gba.hkmo-reboarding",
@@ -527,7 +478,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-02-27",
       "update_cadence": "monthly",
       "title_zh": "港澳快线过关时行李要带走，车票要留好",
       "title_en": "HKMO Express, take your bags and keep your ticket at the border",
@@ -576,14 +527,7 @@
         "wait_limit_minutes",
         "retain_ticket"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in events_cruise_gba (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_t2.events_cruise_gba.hzmb-ticket-city-or-port",

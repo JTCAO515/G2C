@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "麦当劳巨无霸的芝麻在哪里？",
       "title_en": "McDonald’s China · Sesame on the Big Mac bun",
@@ -77,14 +77,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f.food-and-allergens.filet-o-fish-sauce",
@@ -97,7 +90,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "麦当劳麦香鱼的沙拉酱含蛋吗？",
       "title_en": "McDonald’s China · Does the Filet-O-Fish sauce contain egg?",
@@ -158,14 +151,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f.food-and-allergens.sausage-mcmuffin-egg",
@@ -178,7 +164,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "麦当劳早餐里的“猪柳蛋麦满分”用什么肉？",
       "title_en": "McDonald’s China · What meat is in the Sausage McMuffin with Egg?",
@@ -240,14 +226,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f.food-and-allergens.breakfast-congee-chicken",
@@ -260,7 +239,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "麦当劳的皮蛋粥和雪菜笋粥，哪款是素粥？",
       "title_en": "McDonald’s China · Is either breakfast congee vegetarian?",
@@ -327,14 +306,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f.food-and-allergens.starbucks-hazelnut-flavor",
@@ -347,7 +319,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "星巴克榛果风味拿铁能确认含榛子吗？",
       "title_en": "Starbucks China · Does hazelnut flavor mean actual hazelnuts?",
@@ -408,14 +380,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f.food-and-allergens.starbucks-berry-yoghurt",
@@ -428,7 +393,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "星巴克混合莓果酸奶的谷物里有巴旦木",
       "title_en": "Starbucks China · Almonds in the mixed berry yogurt topping",
@@ -491,14 +456,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f.food-and-allergens.starbucks-shrimp-wrap",
@@ -511,7 +469,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "上海星巴克的炒蛋菌菇虾仁卷还放了培根",
       "title_en": "Shanghai Starbucks · Bacon in the egg, mushroom and shrimp wrap",
@@ -572,14 +530,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f.food-and-allergens.starbucks-turkey-muffin",
@@ -592,7 +543,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "星巴克火鸡培根英式麦芬里的“蛋白饼”",
       "title_en": "Starbucks China · Egg white in the turkey bacon English muffin",
@@ -654,14 +605,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f.food-and-allergens.ikea-plant-ball-sides",
@@ -674,7 +618,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "宜家素肉丸配土豆泥和酱，整盘都纯素吗？",
       "title_en": "IKEA China · Do the plant balls and sides have the same vegan status?",
@@ -737,14 +681,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f.food-and-allergens.man-ho-pea-shoots",
@@ -757,7 +694,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "北京 Man Ho 餐厅的素菜栏有咸蛋豆苗",
       "title_en": "Man Ho at JW Marriott Hotel Beijing Central · Salted egg in the vegetarian section",
@@ -824,14 +761,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f.food-and-allergens.man-ho-cashew-chicken",
@@ -844,7 +774,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "北京 Man Ho 餐厅的辣汁鸡丁用哪种坚果？",
       "title_en": "Man Ho at JW Marriott Hotel Beijing Central · Cashews in the spicy diced chicken",
@@ -911,14 +841,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f.food-and-allergens.man-ho-fried-rice",
@@ -931,7 +854,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "北京 Man Ho 餐厅两款炒饭的海鲜有何不同？",
       "title_en": "Man Ho at JW Marriott Hotel Beijing Central · Comparing two seafood fried rice dishes",
@@ -996,14 +919,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_f.food-and-allergens.beijing-chaogan",
@@ -1016,7 +932,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "北京炒肝只有肝吗？",
       "title_en": "Beijing · What else is in chaogan besides liver?",
@@ -1076,14 +992,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "cdx_f.food-and-allergens.beijing-luzhu",
@@ -1096,7 +1005,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "北京卤煮火烧只点豆腐和火烧可以吃素吗？",
       "title_en": "Beijing · Is the tofu in luzhu huoshao vegetarian?",
@@ -1158,14 +1067,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "cdx_f.food-and-allergens.shanghai-kaiyang",
@@ -1178,7 +1080,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "上海葱油拌面里的“开洋”是什么？",
       "title_en": "Shanghai · What does kaiyang mean on a noodle menu?",
@@ -1238,14 +1140,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "cdx_f.food-and-allergens.shanghai-shengjian-aspic",
@@ -1258,7 +1153,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "上海“清水生煎”是素馅吗？",
       "title_en": "Shanghai · Does qingshui shengjian mean a meatless bun?",
@@ -1317,14 +1212,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "cdx_f.food-and-allergens.guangzhou-yinji-roll",
@@ -1337,7 +1225,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "广州银记肠粉的米浆、内馅和豉油要分开问",
       "title_en": "Guangzhou · Checking the rice sheet, filling and sauce at Yinji",
@@ -1398,14 +1286,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "cdx_f.food-and-allergens.guangzhou-ginger-curd",
@@ -1418,7 +1299,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "广州沙湾的姜埋奶和姜撞奶有什么区别？",
       "title_en": "Guangzhou · Two Shawan names for ginger milk curd",
@@ -1477,14 +1358,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "cdx_f.food-and-allergens.shenzhen-xiasha-basin",
@@ -1497,7 +1371,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "深圳下沙大盆菜最底层的萝卜能单独当素菜吗？",
       "title_en": "Shenzhen · Radish beneath the meat and seafood in Xiasha basin dishes",
@@ -1559,14 +1433,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "cdx_f.food-and-allergens.shenzhen-dameisha-chaguo",
@@ -1579,7 +1446,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "深圳大梅沙的无馅咸茶果也会用花生吗？",
       "title_en": "Shenzhen · Peanuts in unfilled savory Hakka rice cakes",
@@ -1638,14 +1505,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "cdx_f.food-and-allergens.chengdu-zhong-dumplings",
@@ -1658,7 +1518,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "成都钟水饺换成清汤会换掉猪肉馅吗？",
       "title_en": "Chengdu · Does ordering Zhong dumplings in clear soup change the pork filling?",
@@ -1717,14 +1577,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "cdx_f.food-and-allergens.chengdu-lai-tangyuan",
@@ -1737,7 +1590,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "成都赖汤圆的糯米皮里面还有什么？",
       "title_en": "Chengdu · Lard and flour inside Lai glutinous rice balls",
@@ -1799,14 +1652,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "cdx_f.food-and-allergens.chongqing-xiaomian-base",
@@ -1819,7 +1665,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "重庆小面不加辣、不加浇头，碗底还有什么？",
       "title_en": "Chongqing · What stays in plain noodles without chili or toppings?",
@@ -1880,14 +1726,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     },
     {
       "id": "cdx_f.food-and-allergens.chongqing-hechuan-walnut",
@@ -1900,7 +1739,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-12-29",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "重庆伴手礼“合川桃片”里的桃指什么？",
       "title_en": "Chongqing · Look for walnuts in Hechuan taopian",
@@ -1961,14 +1800,7 @@
         "applicability.conditions",
         "sources"
       ],
-      "ttl_tier": "evergreen",
-      "ttl_governance": {
-        "tier": "evergreen",
-        "policy_days": 365,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Culinary, ingredient, allergen, and dietary baseline knowledge (365d TTL)"
-      }
+      "ttl_tier": "evergreen"
     }
   ]
 }

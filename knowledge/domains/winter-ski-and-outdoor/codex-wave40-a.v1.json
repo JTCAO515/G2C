@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "哈尔滨冰雪大世界 免票入园",
       "title_en": "Free entry registration at Harbin Ice and Snow World",
@@ -72,14 +72,7 @@
         "哈尔滨冰雪大世界",
         "Harbin Ice and Snow World"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in winter_ski_and_outdoor (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a41.winter_ski_and_outdoor.ice-stage",
@@ -92,7 +85,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "哈尔滨冰雪大世界 烟花与观演指南",
       "title_en": "Fireworks and show listings at Harbin Ice and Snow World",
@@ -149,14 +142,7 @@
         "哈尔滨冰雪大世界",
         "Harbin Ice and Snow World"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in winter_ski_and_outdoor (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a41.winter_ski_and_outdoor.warm-house",
@@ -169,7 +155,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "哈尔滨冰雪大世界 室内休息与充电",
       "title_en": "Indoor breaks at Harbin Ice and Snow World",
@@ -226,14 +212,7 @@
         "哈尔滨冰雪大世界",
         "Harbin Ice and Snow World"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in winter_ski_and_outdoor (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a41.winter_ski_and_outdoor.ice-change",
@@ -246,7 +225,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "哈尔滨冰雪大世界 门票改期确认",
       "title_en": "Changing a visit date at Harbin Ice and Snow World",
@@ -305,14 +284,7 @@
         "哈尔滨冰雪大世界",
         "Harbin Ice and Snow World"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in winter_ski_and_outdoor (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a41.winter_ski_and_outdoor.baixi",
@@ -325,7 +297,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "长白山西景区白溪漂流 冬漂集合区域",
       "title_en": "Winter rafting area at Baixi rafting",
@@ -381,14 +353,7 @@
         "长白山西景区白溪漂流",
         "Baixi rafting"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in winter_ski_and_outdoor (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a41.winter_ski_and_outdoor.ice-cube",
@@ -751,7 +716,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "金鸡湖游船 游船儿童票",
       "title_en": "Child tickets on the lake at Jinji Lake cruise",
@@ -828,14 +793,7 @@
         "金鸡湖游船",
         "Jinji Lake cruise"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in winter_ski_and_outdoor (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

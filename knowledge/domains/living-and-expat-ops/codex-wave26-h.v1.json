@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "宁波柏悦酒店｜办理入住时可找谁用英语沟通",
       "title_en": "Park Hyatt Ningbo Resort and Spa — Whom to ask for check-in in English",
@@ -74,14 +74,7 @@
         "宁波柏悦酒店",
         "Park Hyatt Ningbo Resort and Spa"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h27.living_and_expat_ops.lz-hyatt-regency-translation-help",
@@ -94,7 +87,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "兰州凯悦酒店｜英语翻译协助和直接英语接待有何区别",
       "title_en": "Hyatt Regency Lanzhou — Requesting English translation assistance",
@@ -153,14 +146,7 @@
         "兰州凯悦酒店",
         "Hyatt Regency Lanzhou"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h27.living_and_expat_ops.hk-grand-hyatt-hong-kong-advance-language",
@@ -173,7 +159,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "香港君悦酒店｜用粤语或其他语言向礼宾查件",
       "title_en": "Grand Hyatt Hong Kong — Cantonese and requests for other languages",
@@ -235,14 +221,7 @@
         "香港君悦酒店",
         "Grand Hyatt Hong Kong"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h27.living_and_expat_ops.fz-intercontinental-german-japanese",
@@ -255,7 +234,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "福州世茂洲际酒店｜需要德语或日语协助联系哪一端",
       "title_en": "InterContinental Fuzhou — German or Japanese assistance before arrival",
@@ -316,14 +295,7 @@
         "福州世茂洲际酒店",
         "InterContinental Fuzhou"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h27.living_and_expat_ops.nantong-intercontinental-russian-access",
@@ -336,7 +308,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "南通滨江洲际酒店｜请俄语人员核对无障碍房",
       "title_en": "InterContinental Nantong — Requesting Russian help with accessible rooms",
@@ -394,14 +366,7 @@
         "南通滨江洲际酒店",
         "InterContinental Nantong"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h27.living_and_expat_ops.nb-marriott-italian-hearing",
@@ -414,7 +379,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "宁波万豪酒店｜用意大利语核对听障辅助配置",
       "title_en": "Ningbo Marriott Hotel — Italian communication and hearing equipment",
@@ -474,14 +439,7 @@
         "宁波万豪酒店",
         "Ningbo Marriott Hotel"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h27.living_and_expat_ops.xa-westin-xian-korean-reach",
@@ -494,7 +452,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "西安威斯汀大饭店｜韩语住客怎么确认低位设备",
       "title_en": "The Westin Xi'an — Confirming lower fittings with Korean assistance",
@@ -555,14 +513,7 @@
         "西安威斯汀大饭店",
         "The Westin Xi'an"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h27.living_and_expat_ops.sy-park-hyatt-sunny-bay-russian-gate",
@@ -575,7 +526,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "三亚太阳湾柏悦酒店｜请俄语人员确认车辆入湾",
       "title_en": "Park Hyatt Sanya Sunny Bay Resort — Russian assistance before entering Sunny Bay",
@@ -636,14 +587,7 @@
         "三亚太阳湾柏悦酒店",
         "Park Hyatt Sanya Sunny Bay Resort"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h27.living_and_expat_ops.wangjing-korean",
@@ -656,7 +600,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "北京望京凯悦酒店｜韩语和西班牙语查件",
       "title_en": "Hyatt Regency Beijing Wangjing — Help in Korean or Spanish with a delivery",
@@ -719,14 +663,7 @@
         "北京望京凯悦酒店",
         "Hyatt Regency Beijing Wangjing"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h27.living_and_expat_ops.shiyuan-basic",
@@ -739,7 +676,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "北京世园凯悦嘉轩酒店｜基础英语能否安排儿童照护",
       "title_en": "Hyatt Place Beijing Shiyuan — Basic English and a childcare enquiry",
@@ -801,14 +738,7 @@
         "北京世园凯悦嘉轩酒店",
         "Hyatt Place Beijing Shiyuan"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h27.living_and_expat_ops.gaoxin-tools",
@@ -821,7 +751,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "西安高新凯悦尚萃酒店｜英语之外能否安排真人翻译",
       "title_en": "Hyatt Centric Gaoxin Xi’an — Assistance beyond Mandarin and English",
@@ -886,14 +816,7 @@
         "西安高新凯悦尚萃酒店",
         "Hyatt Centric Gaoxin Xi’an"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h27.living_and_expat_ops.yw-shangri-la-circle-phone",
@@ -906,7 +829,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "义乌香格里拉大酒店｜集团全天订房与行政房酒廊权益",
       "title_en": "Shangri-La Yiwu — Central reservations and Horizon Club benefits",
@@ -964,14 +887,7 @@
         "room",
         "club_breakfast"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "cdx_h27.living_and_expat_ops.hak-intercontinental-seaview-ihg-mobile",
@@ -984,7 +900,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "海口华彩洲际酒店｜自驾登记车牌该找预订热线还是分店",
       "title_en": "InterContinental Haikou Seaview — Hotel front desk versus the IHG mobile booking line",
@@ -1045,14 +961,7 @@
         "languages",
         "parking"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-30",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in living_and_expat_ops (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     }
   ]
 }

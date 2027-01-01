@@ -15,7 +15,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "紫金山天文台 联票中途下车",
       "title_en": "A cable car stopover at Purple Mountain Observatory",
@@ -71,14 +71,7 @@
         "紫金山天文台",
         "Purple Mountain Observatory"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in winter_ski_and_outdoor (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a35.winter_ski_and_outdoor.observatory-paper",
@@ -91,7 +84,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "紫金山天文台 索道联票现场买",
       "title_en": "Buying the cable car bundle at Purple Mountain Observatory",
@@ -148,14 +141,7 @@
         "紫金山天文台",
         "Purple Mountain Observatory"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in winter_ski_and_outdoor (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a35.winter_ski_and_outdoor.sunspots",
@@ -168,7 +154,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "紫金山天文台 太阳黑子体验",
       "title_en": "Sunspot viewing at Purple Mountain Observatory",
@@ -225,14 +211,7 @@
         "紫金山天文台",
         "Purple Mountain Observatory"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in winter_ski_and_outdoor (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a35.winter_ski_and_outdoor.green-bus",
@@ -245,7 +224,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "紫金山天文台 绿色观光车与索道",
       "title_en": "Green shuttle versus cable car at Purple Mountain Observatory",
@@ -301,14 +280,7 @@
         "紫金山天文台",
         "Purple Mountain Observatory"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in winter_ski_and_outdoor (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a35.winter_ski_and_outdoor.winter-stop",
@@ -321,7 +293,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "紫金山天文台 冬季车与入园截止",
       "title_en": "Winter entry and transport cutoffs at Purple Mountain Observatory",
@@ -378,14 +350,7 @@
         "紫金山天文台",
         "Purple Mountain Observatory"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in winter_ski_and_outdoor (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a35.winter_ski_and_outdoor.cable-child",
@@ -398,7 +363,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "紫金山天文台 儿童索道价格边界",
       "title_en": "Child cable car fare boundaries at Purple Mountain Observatory",
@@ -456,14 +421,7 @@
         "紫金山天文台",
         "Purple Mountain Observatory"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in winter_ski_and_outdoor (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a35.winter_ski_and_outdoor.four-sites",
@@ -476,7 +434,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "钟山风景区 四景点联票范围",
       "title_en": "Four-site bundle at Zhongshan Scenic Area",
@@ -533,14 +491,7 @@
         "钟山风景区",
         "Zhongshan Scenic Area"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in winter_ski_and_outdoor (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a35.winter_ski_and_outdoor.ming-late",
@@ -553,7 +504,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "钟山风景区 明孝陵景区和馆内截止",
       "title_en": "Ming Tomb and museum hours at Zhongshan Scenic Area",
@@ -610,14 +561,7 @@
         "钟山风景区",
         "Zhongshan Scenic Area"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in winter_ski_and_outdoor (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a35.winter_ski_and_outdoor.pass-sites",
@@ -630,7 +574,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "嘉峪关关城景区 另两处长城景区",
       "title_en": "Two additional Great Wall sites at Jiayuguan Pass",
@@ -689,14 +633,7 @@
         "嘉峪关关城景区",
         "Jiayuguan Pass"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in winter_ski_and_outdoor (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a35.winter_ski_and_outdoor.pass-revisit",
@@ -709,7 +646,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "嘉峪关关城景区 日间票重入与遗失",
       "title_en": "Re-entry and lost tickets at Jiayuguan Pass",
@@ -766,14 +703,7 @@
         "嘉峪关关城景区",
         "Jiayuguan Pass"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in winter_ski_and_outdoor (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a35.winter_ski_and_outdoor.west-snow",
@@ -786,7 +716,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "长白山西景区 西景区冬季主峰换乘",
       "title_en": "Winter transfers to the western summit at Changbai Mountain West",
@@ -845,14 +775,7 @@
         "长白山西景区",
         "Changbai Mountain West"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in winter_ski_and_outdoor (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "cdx_a35.winter_ski_and_outdoor.west-contact",
@@ -865,7 +788,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "长白山池西区 直通车与乘车咨询",
       "title_en": "Checking a missed coach at Changbai Mountain Chixi",
@@ -922,14 +845,7 @@
         "长白山池西区",
         "Changbai Mountain Chixi"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-01-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in winter_ski_and_outdoor (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     }
   ]
 }

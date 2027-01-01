@@ -4,7 +4,7 @@
   "total_domains": 16,
   "total_files": 443,
   "total_entries": 4698,
-  "corpus_sha256": "124c1da6bd6f8403e533e390e61341b620c8e100cb32d75b0ab652d0162cd23d",
+  "corpus_sha256": "2a8042cf44ff78e96b69a39aa7932a082495097b5ac771e76321116a9a0832d2",
   "evidence_counts": {
     "official_fact": 4350,
     "community_experience": 348
@@ -35,7 +35,7 @@
             "official_fact": 49,
             "community_experience": 0
           },
-          "sha256": "962c664d795e5dc2125aaed283da58e55ad2e524772101f057fae476c2908d78"
+          "sha256": "17935b378c3f77922b8e5abd5e38c0b3a5fdbab1e99047289cad3d6e506c13b9"
         },
         {
           "path": "accessibility-senior-and-solo-travel/codex-ext-h2.v1.json",
@@ -47,7 +47,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "4deb0b2cf862d69000f7ea9845eb1d7e2a093adc48f316e5281cf23b2a4e59b6"
+          "sha256": "2ebf9ec54750fe34f9556fe1740a6b09c2e2157b3a257cb3740ce2abb93d40b7"
         },
         {
           "path": "accessibility-senior-and-solo-travel/codex-wave10-h.v1.json",
@@ -59,7 +59,7 @@
             "official_fact": 16,
             "community_experience": 0
           },
-          "sha256": "d43a6b5cb427378a58c4910cd0155f7694e44dfbe102fd0df33b718ffbb86250"
+          "sha256": "3d0cba0ba898d7611441abea3a5fe8433ed7f69da938214d1fe00211b6506441"
         },
         {
           "path": "accessibility-senior-and-solo-travel/codex-wave12-h.v1.json",
@@ -71,7 +71,7 @@
             "official_fact": 14,
             "community_experience": 0
           },
-          "sha256": "2d526667ffd33eeb9b9432505de245c6d635f9a3a1e4b0a8a29972eea88a2d88"
+          "sha256": "d25b9843ccf0165059382c488f6946978755d637e58f38df1587f76af52e3bad"
         },
         {
           "path": "accessibility-senior-and-solo-travel/codex-wave16-h.v1.json",
@@ -83,7 +83,7 @@
             "official_fact": 11,
             "community_experience": 0
           },
-          "sha256": "4756dccee2eed76603b125a19a0359a122c08124d9ea47ae4226ebd431dddd21"
+          "sha256": "c79564a9f8629f8285e2629ead22e1f8962945ebffa5311e3e20348c748bd890"
         },
         {
           "path": "accessibility-senior-and-solo-travel/codex-wave22-h.v1.json",
@@ -95,7 +95,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "108f870e6c352f879dc3f72a2c5e1a6bff235a4e8bfe83718a81dedf3cbed8fd"
+          "sha256": "77d193d171a2241c90e826247f7e32d6bebce029b2eab4107093638d83ddb67d"
         },
         {
           "path": "accessibility-senior-and-solo-travel/codex-wave228-f.v1.json",
@@ -107,7 +107,7 @@
             "official_fact": 3,
             "community_experience": 0
           },
-          "sha256": "f977f412fec669344096f20d8e7bb198247bccbe05a5fe67338929a17866a647"
+          "sha256": "e1c513f068a348a4cda344e5f309b66a23574e72cbe36c139f672accd5977778"
         },
         {
           "path": "accessibility-senior-and-solo-travel/codex-wave228-t.v1.json",
@@ -119,7 +119,7 @@
             "official_fact": 1,
             "community_experience": 0
           },
-          "sha256": "37b170da075f5260fbb8db2a0f255d0aad36a3c59966c68a57e6edb2a8b77a22"
+          "sha256": "0ba21a5336deb63b45884bcb04d773fdab48acbd8e454d4f39ec0a15e5106526"
         },
         {
           "path": "accessibility-senior-and-solo-travel/codex-wave229-f.v1.json",
@@ -131,7 +131,7 @@
             "official_fact": 3,
             "community_experience": 0
           },
-          "sha256": "aeef1c065f495f5c5526ba1996564b2917227e3f32631dcb75bb0862590aeb23"
+          "sha256": "e6b19143b89a1d0eefbea5a981891f590df42bf0b1ce86afa820d4eded761fa7"
         },
         {
           "path": "accessibility-senior-and-solo-travel/codex-wave229-s.v1.json",
@@ -143,7 +143,7 @@
             "official_fact": 2,
             "community_experience": 0
           },
-          "sha256": "a80b49f942ce1c0dd188b70c2cdd0589e64fe75ce6412f3b0a3d284c06dd0572"
+          "sha256": "dc87a2365a31c8ce0b4792b7a0c5e7713c7111a5872c5ffb875d4db0249a5ea5"
         },
         {
           "path": "accessibility-senior-and-solo-travel/codex-wave229-t.v1.json",
@@ -155,7 +155,7 @@
             "official_fact": 1,
             "community_experience": 0
           },
-          "sha256": "b7782b693eab29fc80ef0126cad7566c32a34aa64641f296915ed38f9e212b81"
+          "sha256": "a499af540149b47c7860e58b7a5d53b12f3958aa69af1f58bda459efaf9b9e9d"
         },
         {
           "path": "accessibility-senior-and-solo-travel/codex-wave230-f.v1.json",
@@ -167,7 +167,7 @@
             "official_fact": 3,
             "community_experience": 0
           },
-          "sha256": "4af79dcce9552f58b86fd876714bad0aab7df2839256d14a03850cddb32df977"
+          "sha256": "fb8c9b3ec12294a403890f5699bcec30baf2e754a8b034c044a8b27ca2091003"
         },
         {
           "path": "accessibility-senior-and-solo-travel/codex-wave230-s.v1.json",
@@ -179,7 +179,7 @@
             "official_fact": 2,
             "community_experience": 0
           },
-          "sha256": "a839abf2b2f76ff626343a18aae50f7ce549c267d17fc6f71cb49dec45e50677"
+          "sha256": "509382742332eb1f855234bfba3968c2edf3994414f3b40c31d1cc5c5ec15061"
         },
         {
           "path": "accessibility-senior-and-solo-travel/codex-wave230-t.v1.json",
@@ -191,7 +191,7 @@
             "official_fact": 1,
             "community_experience": 0
           },
-          "sha256": "729f1540a5a115c83d9edcb81f697d46f4c3cff44c1af8f92600e16bb855d070"
+          "sha256": "2b0a6cbf47fe23cc0eff38a625368b56c8c80974b5dddc4a6b73b4b45bcbc425"
         },
         {
           "path": "accessibility-senior-and-solo-travel/codex-wave231-f.v1.json",
@@ -203,7 +203,7 @@
             "official_fact": 3,
             "community_experience": 0
           },
-          "sha256": "413989942d0f286475f7a9c622b640b6501a30b34883939bdb89d727a4ce70f3"
+          "sha256": "09d2c0e6bb89b7dfe7d4b1a9f143287c41e5bb0154058b8af20f95f3635de829"
         },
         {
           "path": "accessibility-senior-and-solo-travel/codex-wave231-s.v1.json",
@@ -215,7 +215,7 @@
             "official_fact": 3,
             "community_experience": 0
           },
-          "sha256": "de1745760677509f251a79c5e197dc8115880e9639c672cdf6b5e09bca2e3108"
+          "sha256": "37fe76507e7996695d1221a53b6919cd644f06ac8bbad9ce80044308f2dd5cd5"
         },
         {
           "path": "accessibility-senior-and-solo-travel/codex-wave231-t.v1.json",
@@ -227,7 +227,7 @@
             "official_fact": 3,
             "community_experience": 0
           },
-          "sha256": "d6ec87990c7214dbd58464011899a90a61066e292e94baf65e27b4e421c3f07f"
+          "sha256": "47b398876b2c207b0bb06bd349dec1f917254ce0ebde87bf72bd410fc776052c"
         },
         {
           "path": "accessibility-senior-and-solo-travel/codex-wave24-h.v1.json",
@@ -239,7 +239,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "41c8071d01b82f7ad30b7df691b5dd83bfe0119b808858a58a36093a9054add8"
+          "sha256": "407c30e170fdf759c4cd50d50da05a8c370a1fe2ae65293aacea1c8f26e502a4"
         },
         {
           "path": "accessibility-senior-and-solo-travel/codex-wave243-t.v1.json",
@@ -251,7 +251,7 @@
             "official_fact": 2,
             "community_experience": 0
           },
-          "sha256": "3cbbcc20151d8081728a786fc04d8fd9b916bd17feaebb9f40446bad7d477cdf"
+          "sha256": "84e2f03e067eca6b4d7024efd6c24c447dcbda478bc574f50dd85587f412e031"
         },
         {
           "path": "accessibility-senior-and-solo-travel/codex-wave28-h.v1.json",
@@ -263,7 +263,7 @@
             "official_fact": 10,
             "community_experience": 0
           },
-          "sha256": "fbb8c85a6d4b41ce886159a8118c3ff36f2c0e890a8962b0cb166f0c4b1e19d6"
+          "sha256": "406e81cdbef43f28634675463b28f254b6c5a1f3f7b1b66705309a7476382196"
         },
         {
           "path": "accessibility-senior-and-solo-travel/codex-wave30-h.v1.json",
@@ -275,7 +275,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "6875a846a638d47aa9317fdbf0744dd47bf6a306f07f79a54d7072df07e79be4"
+          "sha256": "46ed212ab508a0ea6648466e5bc03b16e570f3f386b29419c2c498eccb942d66"
         },
         {
           "path": "accessibility-senior-and-solo-travel/codex-wave36-h.v1.json",
@@ -287,7 +287,7 @@
             "official_fact": 10,
             "community_experience": 0
           },
-          "sha256": "ebcdd073b90e96966fd94da7576ceb7267b8b850bdd6fee6ba55e7f69dc67fae"
+          "sha256": "fcf988eee395040aa287fe46fea6d854d42d204dbd7f09d8f5c0464d5cf7b8e1"
         },
         {
           "path": "accessibility-senior-and-solo-travel/codex-wave38-h.v1.json",
@@ -299,7 +299,7 @@
             "official_fact": 10,
             "community_experience": 0
           },
-          "sha256": "eb6ef6578fec158b536b4b247031bd901ace579ca12aebcd36f024d0f8dbbfa4"
+          "sha256": "9c97dce1f211ae29033c18a45580bc1b657b639990debb816de9f2cd9621e370"
         },
         {
           "path": "accessibility-senior-and-solo-travel/codex-wave4-h.v1.json",
@@ -311,7 +311,7 @@
             "official_fact": 16,
             "community_experience": 0
           },
-          "sha256": "6b10685c05f644c64b13b497720d0b65ea38c1e34671c5c1ccae96b0b0476e87"
+          "sha256": "01670ea0655e935d694e80af84ffaea1ee4bd80b907252ef7bee65960a7273c9"
         },
         {
           "path": "accessibility-senior-and-solo-travel/codex-wave40-h.v1.json",
@@ -323,7 +323,7 @@
             "official_fact": 10,
             "community_experience": 0
           },
-          "sha256": "bf1360aa95aed5192f5edab3683008e05e667c37fe7754e70c65f2a330fc31d4"
+          "sha256": "48620522acb6d552f7471329e435b57c4e69cdad7109f5c1d02faa58e73b9f9a"
         },
         {
           "path": "accessibility-senior-and-solo-travel/codex-wave42-h.v1.json",
@@ -335,7 +335,7 @@
             "official_fact": 10,
             "community_experience": 0
           },
-          "sha256": "4410a862f3740150709fa5d37fe809a838ffb55b15bfc455135019f1bcb7ed3b"
+          "sha256": "7ae9d4bf818327bfceaacfcaf6313d3246d9cec81a0c1c87e23e03e77ce2f8f9"
         },
         {
           "path": "accessibility-senior-and-solo-travel/codex-wave6-h.v1.json",
@@ -347,7 +347,7 @@
             "official_fact": 15,
             "community_experience": 0
           },
-          "sha256": "c75c24b78924fc37712cc147923f23f3ec15356020833222f51ad4cc16c1a20d"
+          "sha256": "8848ecdee4761b953b9472e2f1c2422caa2357232be7afc272970d24229824c1"
         },
         {
           "path": "accessibility-senior-and-solo-travel/compliant-telecom-sim-esim-and-wifi.v1.json",
@@ -359,7 +359,7 @@
             "official_fact": 11,
             "community_experience": 3
           },
-          "sha256": "cc792d2647f864ac8fad25ee52c7ad33a4b49e3497a3d3a5b092a77e0e73cdba"
+          "sha256": "0d8accfdc3b2bcb54f331f59ff6c245544aad512841a06442320d3cca3c6ff93"
         },
         {
           "path": "accessibility-senior-and-solo-travel/senior-traveler-discounts-and-pacing.v1.json",
@@ -371,7 +371,7 @@
             "official_fact": 10,
             "community_experience": 3
           },
-          "sha256": "e8520ce9a8143e45de42af122c65dc5e7f63fdabd6bdfb8350d86f8dd65fe38e"
+          "sha256": "c6979483cf02b13cfe7be4b65fdd85378128c1cfe50614f4252447f2993e844d"
         },
         {
           "path": "accessibility-senior-and-solo-travel/solo-female-and-night-safety.v1.json",
@@ -383,7 +383,7 @@
             "official_fact": 11,
             "community_experience": 2
           },
-          "sha256": "bb774f1dccb25097bd19a25008af2f24070e3f84a091eba227e5922a6cced918"
+          "sha256": "71452b10bafbcd5d49af34616e0e88024fddd6547e28d5b9fb6ef52926bba304"
         },
         {
           "path": "accessibility-senior-and-solo-travel/wheelchair-and-accessible-china.v1.json",
@@ -395,7 +395,7 @@
             "official_fact": 14,
             "community_experience": 1
           },
-          "sha256": "4558f4d4c253d019bc12768c82770c50a35ba0ee1f619a57d6de7e98f14621a5"
+          "sha256": "6a2b1976385773f69c0c64b0cef9d075d653dde1bbaaa028fb6df3a593c5c3c9"
         }
       ]
     },
@@ -443,7 +443,7 @@
             "official_fact": 24,
             "community_experience": 0
           },
-          "sha256": "a3b189236f87ec693827365e7853159059d4a7dfd85096ab3f54e19b6655cf70"
+          "sha256": "5a119b64496c222bd7fefaec50e4e770ec3a849225d1623ebe85ed6ec452b25c"
         },
         {
           "path": "attractions-booking-master/codex-wave13-a.v1.json",
@@ -959,7 +959,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "d7265818ba2beeffeede3b152e533b06286f7b82dea9d3775dec15cab72b2e3d"
+          "sha256": "5d4eb65d000d41d6f0e06ff90680ab0206b108ec88941d1a60e5de7275120363"
         },
         {
           "path": "care-and-wellness/codex-wave16-r.v1.json",
@@ -971,7 +971,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "b889f4654df6d0b897e7342ab3ad5842cf2ea4ec1c6b6ee738065c83ce0d289f"
+          "sha256": "c76ea182a8b9e3e8f96a40cf9933b1967a76088580a8a9835294f46b34bd6a08"
         },
         {
           "path": "care-and-wellness/codex-wave18-r.v1.json",
@@ -983,7 +983,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "223fef4aa1fd48096dd8684eb181795eff54eab7751780c5863532cecaaf515e"
+          "sha256": "831ca081eaa9d74a59833c4d06e8897040d25793af68690a6595ae6ae345b474"
         },
         {
           "path": "care-and-wellness/codex-wave22-r.v1.json",
@@ -995,7 +995,7 @@
             "official_fact": 13,
             "community_experience": 0
           },
-          "sha256": "4fc3f47cc8169e18efb63fdd3b8d1cb13c766b2080ea78a0df49840cce066115"
+          "sha256": "f36ad51848134b11395142c35c6e91f68b0a9af3f4da99486e123b376c431cee"
         },
         {
           "path": "care-and-wellness/codex-wave28-r.v1.json",
@@ -1007,7 +1007,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "16df8121199c2684643c00a41edd4764ebc02515c0876391d1485c96fa3f057e"
+          "sha256": "971a163e2048fe92c15c100c2c65630e8744c8f543115cdee8f72fff5fca1697"
         },
         {
           "path": "care-and-wellness/codex-wave4-r.v1.json",
@@ -1019,7 +1019,7 @@
             "official_fact": 16,
             "community_experience": 0
           },
-          "sha256": "c8d12f4f447d9f4cb1a5791b92d398cc78c6e72e3c3b31e15c6847b72d05f1ce"
+          "sha256": "6d213292ba458a865428a8fa0a50b9f2c31fa7c117489c9c58bb853a3a9aa5eb"
         },
         {
           "path": "care-and-wellness/codex-wave8-r.v1.json",
@@ -1031,7 +1031,7 @@
             "official_fact": 15,
             "community_experience": 0
           },
-          "sha256": "067e6639c8e2a941dbf2a60a9c8078c7140e660a9e9b8ffc5dbffa8af22597f5"
+          "sha256": "d718c90f71f8fc09d372ba391ad51eb35e0f7d60919250e98d76c42856c363a7"
         },
         {
           "path": "care-and-wellness/health-checkup-logistics-and-insurance.v1.json",
@@ -1043,7 +1043,7 @@
             "official_fact": 10,
             "community_experience": 1
           },
-          "sha256": "7534a8908364a89946f80736a2880ba41507c6d57b036ef9828e0d2f729096d9"
+          "sha256": "37ab6116b0f76a63a89caad7737e55a683fe0ba94b302260d9019d4996238c90"
         },
         {
           "path": "care-and-wellness/peizhen-administrative-escort-standards.v1.json",
@@ -1055,7 +1055,7 @@
             "official_fact": 9,
             "community_experience": 2
           },
-          "sha256": "b20d0c0f0d1b4e98e76cabdaa3af7581c59778256204203dadabefa1c29cadb7"
+          "sha256": "56baf4d9f4e5d04c304e2eac1d7076a9d27cd5c7c584081865b6235339ebb6da"
         },
         {
           "path": "care-and-wellness/public-international-medical-depts.v1.json",
@@ -1067,7 +1067,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "3cfa14ed7c0d0de453278991101bf506b889bb1688a8349fb9f71f3809eab3d2"
+          "sha256": "9167593621bea3728262f6c63bad43563a840bc3152db476fd51d310cebfc2fe"
         },
         {
           "path": "care-and-wellness/tcm-cultural-wellness-nonclinical.v1.json",
@@ -1079,7 +1079,7 @@
             "official_fact": 10,
             "community_experience": 1
           },
-          "sha256": "f2ebc5153d792d6c65149876cda99830c4dcb199e787f232b7491095de81146d"
+          "sha256": "f315f4e6148e39f28172490c1db3eeab72356c68c63abfdd1a750b66f75ff6b8"
         }
       ]
     },
@@ -1103,7 +1103,7 @@
             "official_fact": 24,
             "community_experience": 9
           },
-          "sha256": "0a398ab1315a6e60cac51fe8972ca95f06fa9d10d42d38a26ba36630d6bc8319"
+          "sha256": "c929f0ba440204d5f4595da50870aa7bcf1fc643e0db9465eb8fd299ff2f230b"
         },
         {
           "path": "community-and-pitfalls/connectivity-apps-and-payment-traps.v1.json",
@@ -1115,7 +1115,7 @@
             "official_fact": 2,
             "community_experience": 10
           },
-          "sha256": "1f7c46e7a3e4f8a4f74879996e4e1d3711990b4c4920f2be6ead4c8b55b3930f"
+          "sha256": "a46801102fc7f8d167de9628c88775e602de1e5e38b3b05e1757df8130d4569f"
         },
         {
           "path": "community-and-pitfalls/dining-qr-menus-and-allergens.v1.json",
@@ -1127,7 +1127,7 @@
             "official_fact": 0,
             "community_experience": 12
           },
-          "sha256": "3757d91208499bf03640e2499b7ae93fe5dcec3647788ad25463c5ec9db169b1"
+          "sha256": "be1471fc5932f40245d460e2659114ae3db5fce33a1b9ae07fa112df89e4d424"
         },
         {
           "path": "community-and-pitfalls/scams-touts-and-phishing.v1.json",
@@ -1139,7 +1139,7 @@
             "official_fact": 3,
             "community_experience": 9
           },
-          "sha256": "57e7de7399b0d59ea401eef7622b0af129f6fbf6ec01875208f003eb44df0a4b"
+          "sha256": "912ed65758f9765a44a0b30e0b6bdd8fac21518d900e79d877e07b4bf0fcae7b"
         },
         {
           "path": "community-and-pitfalls/transport-tickets-and-hotels-pitfalls.v1.json",
@@ -1151,7 +1151,7 @@
             "official_fact": 6,
             "community_experience": 6
           },
-          "sha256": "dd853c732f694700517a8f3e7af825721e5c65c41488de78efb4af688ddc211a"
+          "sha256": "453a7e919b2d5bdb6d64e7e135b452ed5b63f74192828a4ce5aa7ad18488b27c"
         }
       ]
     },
@@ -1175,7 +1175,7 @@
             "official_fact": 7,
             "community_experience": 5
           },
-          "sha256": "7e5da400ed461aa5ea5dfedb63ce5eef9d05ffcd9b0636d18870afccba3d0c72"
+          "sha256": "fd9c3717279189fa4ad2679177eb1c551dd23df7edb7795c725e8f9fbad77484"
         },
         {
           "path": "corridors-and-decisions/codex-holiday-rail-weather-and-expos.v1.json",
@@ -1187,7 +1187,7 @@
             "official_fact": 32,
             "community_experience": 0
           },
-          "sha256": "f8dc498bf5ce37225ab6f1b59356d8e1db02c517212dd87a48ab3ccaeb6e8939"
+          "sha256": "6de7147546bcd503d80cc5b1eb9bc7b6c6d198a835f880e99d0770ce027b444f"
         },
         {
           "path": "corridors-and-decisions/codex-wave26-a.v1.json",
@@ -1199,7 +1199,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "a6c80d416d52cf17cd84bf4925ec951dd35e5272021b6923abd51beda683a280"
+          "sha256": "2b39db3353387d91bde4314a53f7a5c9c19c03d49a62d6d2e5cef82162c0159a"
         },
         {
           "path": "corridors-and-decisions/codex-wave6-a.v1.json",
@@ -1223,7 +1223,7 @@
             "official_fact": 9,
             "community_experience": 3
           },
-          "sha256": "ba7492493b8beb1df88e6ece42f46d1a6f88e492498e94ed2011364af581d917"
+          "sha256": "b168c9981169d3d2b3487295368b57a8c7b605b1d51793b527dba0bbf5ed7fa6"
         },
         {
           "path": "corridors-and-decisions/seasonal-weather-and-crowd-matrix.v1.json",
@@ -1235,7 +1235,7 @@
             "official_fact": 6,
             "community_experience": 6
           },
-          "sha256": "d988f078620b2f8a1985c3d47a79aca28df1ad17358c6337aea0ec05a6a96b15"
+          "sha256": "3cda1c4dd6b4956eee7778c5db66444b652ec98ddb38291abbd9db3a4139eef0"
         },
         {
           "path": "corridors-and-decisions/traveler-persona-decision-trees.v1.json",
@@ -1247,7 +1247,7 @@
             "official_fact": 7,
             "community_experience": 5
           },
-          "sha256": "b2a93c1530cfd1ba8030d187ffe2ef9ff930004658bd2942142169effcb4029a"
+          "sha256": "dda81d09babe5666c2a8a65a266f44dfb447f20dbc270ab4b5565ce3ee66f731"
         }
       ]
     },
@@ -1295,7 +1295,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "68deb87bc54aa71f2277382704e6054aec2998d8d03127767bc4d66dd4624217"
+          "sha256": "12d4e8835180c213e3558c3d22b3dd5fefe2afe1222dd2d0d10559b235c2b613"
         },
         {
           "path": "events-cruise-gba/codex-wave20-t.v1.json",
@@ -1307,7 +1307,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "4f0d4bb8c5037f850a1938831110cd25354d856af4ea82edadf32d3852f3a752"
+          "sha256": "316a78e0d398508098f5e7fa359fead8b642879e3ccdd8f0d52844bfb1f9726a"
         },
         {
           "path": "events-cruise-gba/codex-wave22-t.v1.json",
@@ -1319,7 +1319,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "5ce036667a03be0a5dc12c51b2e27986e5873b22fb5058f1c205f077977c0f96"
+          "sha256": "c81a2d22eba1a3800b2494f091c8505fbf315151abea14472afccfd1e46616f6"
         },
         {
           "path": "events-cruise-gba/codex-wave24-t.v1.json",
@@ -1331,7 +1331,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "68727b1cca1847962a8146837785a334ce66e5f4f6edc805c3f4757e44be49ea"
+          "sha256": "163bf05e218d84ec5a8e8ae20f3549d428a3c097631a4737e5a396ed2265b1a7"
         },
         {
           "path": "events-cruise-gba/codex-wave250-t.v1.json",
@@ -1343,7 +1343,7 @@
             "official_fact": 2,
             "community_experience": 0
           },
-          "sha256": "cd4689130fa36b76f67d1c3c63fea5613cbf2fd0ba20082ef980632037e8133a"
+          "sha256": "5c612f40e81827774dce7865abe5e6aff2b9f29085062e80017cda54bb1c250b"
         },
         {
           "path": "events-cruise-gba/codex-wave6-t.v1.json",
@@ -1355,7 +1355,7 @@
             "official_fact": 16,
             "community_experience": 0
           },
-          "sha256": "f10a6d31449f87e5f9ce5e3332a044592fe688e40a2b01e0ac9a7b9aaf6d8c3e"
+          "sha256": "04faabf1fe63f188bec13f3a9dd0d24eafbe5c79180e89435175067da014ef6f"
         },
         {
           "path": "events-cruise-gba/cruise-port-visa-free-shore-excursions.v1.json",
@@ -1367,7 +1367,7 @@
             "official_fact": 9,
             "community_experience": 5
           },
-          "sha256": "399ee98ff7b65075e9a30a2827ce12edc955d00390ff55bef7588d782ddeacb6"
+          "sha256": "cf804906eb31f2e17a5f570d7e717e27b103f69cb890b743cd60599c4858b976"
         },
         {
           "path": "events-cruise-gba/gba-hk-macau-northbound-guide.v1.json",
@@ -1379,7 +1379,7 @@
             "official_fact": 13,
             "community_experience": 1
           },
-          "sha256": "ab5d5d176b7de9325bd8cc1a18d1b26d10de553e0fddddcc54be6b826c1cde2b"
+          "sha256": "d7393b8706857168fff8f510feb717e3f12dfdd4f6077658ae618b90599f6f7a"
         },
         {
           "path": "events-cruise-gba/major-events-f1-concerts-ticketing.v1.json",
@@ -1391,7 +1391,7 @@
             "official_fact": 10,
             "community_experience": 4
           },
-          "sha256": "cc2b9554e0b06ea1ebed61f7a9767a9f8ae4cc9975950274ac5ed9bbb8e201ee"
+          "sha256": "b51244a87f7629bc49d76fb0e7865c05e9ed33d1b4ce4eafdb2c3892fa9d0146"
         }
       ]
     },
@@ -1415,7 +1415,7 @@
             "official_fact": 6,
             "community_experience": 0
           },
-          "sha256": "5e0b0e0c59508062a227a82924d7b80f7c02812298141a48bd1e10446c0b1044"
+          "sha256": "cdcdf7c38dba523c8df4ddbc9040ccb86020062f890d2f6a15e3f71318d6ded1"
         },
         {
           "path": "experiences-nightlife-family/codex-ext-a2.v1.json",
@@ -1427,7 +1427,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "4e3c983b1d00df977bb7fbb3944273adc79557140ab56bccad66cc644c8839e0"
+          "sha256": "d9efcd552948cfec5f86444454ecfd9acc8d01ef2a54dcfd97917d69d68d75c2"
         },
         {
           "path": "experiences-nightlife-family/codex-wave12-a.v1.json",
@@ -1439,7 +1439,7 @@
             "official_fact": 16,
             "community_experience": 0
           },
-          "sha256": "75c3e3baeb9ebbd3edbc72a8c2b8eea8776196c286e11715353340585d0ef305"
+          "sha256": "30961c3e595d578b9d9115d0b6d20c99ab05cfc7bf342caf81bdf54ccaeb5df2"
         },
         {
           "path": "experiences-nightlife-family/codex-wave22-a.v1.json",
@@ -1451,7 +1451,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "7e19957c5aaa71d738eeaec60d040e0077ae8247f3db9bb1a350b8fbc4066e35"
+          "sha256": "60471026d502ff470ab144d4b1be0879a43094394e482ac2c044ad12529c47aa"
         },
         {
           "path": "experiences-nightlife-family/codex-wave222-f.v1.json",
@@ -1463,7 +1463,7 @@
             "official_fact": 3,
             "community_experience": 0
           },
-          "sha256": "6a387e2624c90d80216ac0db272c9d0522a6623ca02e5b888cd8dfa525ed29e1"
+          "sha256": "3ac057de0f89b1d534704f92c60407f012b080d1eda59a819485ff323fd2bdca"
         },
         {
           "path": "experiences-nightlife-family/codex-wave223-f.v1.json",
@@ -1475,7 +1475,7 @@
             "official_fact": 3,
             "community_experience": 0
           },
-          "sha256": "283ba49a8c18103153d20222062d9056b44eaabbd347c08512e1013d1b459325"
+          "sha256": "fb607cc887435ae37e13f2e94c01e15d13662116a3cf542b4747563a85639a27"
         },
         {
           "path": "experiences-nightlife-family/codex-wave24-a.v1.json",
@@ -1487,7 +1487,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "0b3e6259e64e2e08e388b6142f33b8200c608222ec7f3616c9e5e138205bfcf5"
+          "sha256": "b6ea21664e460a3436702aaeefd17792049382e64160175b2d0a76e423845e6b"
         },
         {
           "path": "experiences-nightlife-family/codex-wave24-f.v1.json",
@@ -1499,7 +1499,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "b83fc4c2e46a9f8173a12d9efe0edb755c60c90b7f3799b9f8c6afef57c6640e"
+          "sha256": "882379920f23c7d1f6eef0b6fdae2b1c1556bd9d792562dae8f94757ee724a4c"
         },
         {
           "path": "experiences-nightlife-family/codex-wave243-f.v1.json",
@@ -1511,7 +1511,7 @@
             "official_fact": 2,
             "community_experience": 0
           },
-          "sha256": "0e8c466cd944d46112bd06a8d5e2af420e689edde06882fe9e480dde3f4be143"
+          "sha256": "9b705c7a35390550475fcfe9860ebf30ef53e27b30b899fa0d969a1a4e09ca64"
         },
         {
           "path": "experiences-nightlife-family/codex-wave251-f.v1.json",
@@ -1523,7 +1523,7 @@
             "official_fact": 2,
             "community_experience": 0
           },
-          "sha256": "a53dfc6e80bfaf421761355cca7b326218e2b3f757c11c7517374f0c0c4225d4"
+          "sha256": "663076852e914a8c45ef1fdbf7d0c7650837280d33fff54d18372db4d59636e0"
         },
         {
           "path": "experiences-nightlife-family/codex-wave28-a.v1.json",
@@ -1535,7 +1535,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "4b8b72bdbe173dd500d92ae96739f833abbc60f50cea9e00499ba64ff4808b54"
+          "sha256": "a03c35ab4b7344e8d6b43290a25de7678b5daf3160c3036c171870b785eb2d60"
         },
         {
           "path": "experiences-nightlife-family/codex-wave4-a.v1.json",
@@ -1547,7 +1547,7 @@
             "official_fact": 13,
             "community_experience": 0
           },
-          "sha256": "a9fb0bc97773a1b4c5a43bae777f02a3d9f4b5519950d2cff380451c0dd7b359"
+          "sha256": "49a3e000cc1fd18ee410db61d4cb901506755ba3bcece15964febb71131e5349"
         },
         {
           "path": "experiences-nightlife-family/codex-wave42-a.v1.json",
@@ -1559,7 +1559,7 @@
             "official_fact": 10,
             "community_experience": 0
           },
-          "sha256": "6d16b2070e3631cbad3489bb957771940f2d693653fa716aef75e82ed29bdbdd"
+          "sha256": "960c4bef63b668ffe7198a00a94294b27c600e12d36ec65d8e684f8c10d83b44"
         },
         {
           "path": "experiences-nightlife-family/codex-wave6-f.v1.json",
@@ -1571,7 +1571,7 @@
             "official_fact": 15,
             "community_experience": 0
           },
-          "sha256": "1c73d02faef125329ede54d5b07ae1909624cdd093efda5e7f3c0e37f6445300"
+          "sha256": "c52de2def6e070fec9c58652cc51173b8bb054b171bc50cfb9d1e5d3a7a5588c"
         },
         {
           "path": "experiences-nightlife-family/codex-wave8-a.v1.json",
@@ -1583,7 +1583,7 @@
             "official_fact": 14,
             "community_experience": 0
           },
-          "sha256": "0fed7ffcbf1cc4b51fa0b1503c40942ed4daecc8ad2ee9f233545e9334e9a5b2"
+          "sha256": "bb0c5b7fcefd5a6c135e188e52e9e31e573a59fbea8490edb99697e179dbbfd9"
         },
         {
           "path": "experiences-nightlife-family/contemporary-art-and-design-districts.v1.json",
@@ -1595,7 +1595,7 @@
             "official_fact": 10,
             "community_experience": 4
           },
-          "sha256": "8e6928a0d75ed7a7205d38d71d7772d35bf96cce47cbb445feb25ad60e9769e4"
+          "sha256": "32b6b0b20ff23bcd8112de3946643ddf2f51df33c074197b9de226f846cdfdfe"
         },
         {
           "path": "experiences-nightlife-family/family-kids-pandas-and-science-parks.v1.json",
@@ -1607,7 +1607,7 @@
             "official_fact": 12,
             "community_experience": 1
           },
-          "sha256": "9cadca44c26d3b100b3210776c0bbb3e528115276fab02631c78ebae95670797"
+          "sha256": "736697599b71c51d450f800465ce48e1194eb5869ac5f99e34de6cf2a6cb64dc"
         },
         {
           "path": "experiences-nightlife-family/nightlife-jazz-rooftops-and-safety.v1.json",
@@ -1619,7 +1619,7 @@
             "official_fact": 8,
             "community_experience": 5
           },
-          "sha256": "13ac17edcfcc169820bd567e1c0fc83f7ed5149fd0cb06aaf229b20d37fcf91f"
+          "sha256": "a001161c6730db5b201ac705317338a26a8eeee7da1cf810f7bd0015a2000fe1"
         },
         {
           "path": "experiences-nightlife-family/tea-culture-and-ich-workshops.v1.json",
@@ -1631,7 +1631,7 @@
             "official_fact": 7,
             "community_experience": 6
           },
-          "sha256": "ddfbeb84d6235b9022c5330df2ac36ee215b3f2358fcb02428ed9b57f0d355e7"
+          "sha256": "f365abe85b9ffbeafff802f09c96c38f871d7be9c2e58f913fb687e6431b2fec"
         }
       ]
     },
@@ -1655,7 +1655,7 @@
             "official_fact": 24,
             "community_experience": 0
           },
-          "sha256": "939f1599d6149afdf4d480c3ecc5ab47f20c775ae5179745f52abc5a54578137"
+          "sha256": "1d993b9d3384fffaefe848c4bc0edf221dafcb16a1356013f2cd9024c45a8fa0"
         },
         {
           "path": "food-and-allergens/codex-wave12-f.v1.json",
@@ -1667,7 +1667,7 @@
             "official_fact": 16,
             "community_experience": 0
           },
-          "sha256": "d1fdd9dbf4edf8ba10339d608538c93ff8af0c0c63ebe7f7df53d914d278eff5"
+          "sha256": "bc1c43b09a55c5ee94a3dd209b442b363528d02da1bb4f8d63b29f7e0fe4b75c"
         },
         {
           "path": "food-and-allergens/codex-wave13-f.v1.json",
@@ -1679,7 +1679,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "9b3d435481e09541b2c9c2d15dfe200f5c3bdd566dce3e1cbe7e831cb02f10d9"
+          "sha256": "2573a63be11131fec3843c68bfcba2fc525c9cfe00d1429023cce80b1845a4e1"
         },
         {
           "path": "food-and-allergens/codex-wave14-f.v1.json",
@@ -1691,7 +1691,7 @@
             "official_fact": 13,
             "community_experience": 0
           },
-          "sha256": "910550e1315f52d655af7ef1c8bf698129f2685b7e242d110ab4557c2d0bc422"
+          "sha256": "f6f95134cb5a525ec18c5f367a8f36a861af5d6db613c7ce896eb47671806082"
         },
         {
           "path": "food-and-allergens/codex-wave16-f.v1.json",
@@ -1703,7 +1703,7 @@
             "official_fact": 14,
             "community_experience": 0
           },
-          "sha256": "9e61a0ce4339e88674d950fb13692b0965b8b1fdbcbf999bc8043782a8b11845"
+          "sha256": "9b22e8534e593f7a07a9bd860d2f0b34e9ca47527889eef7ce52735be80918d0"
         },
         {
           "path": "food-and-allergens/codex-wave17-f.v1.json",
@@ -1715,7 +1715,7 @@
             "official_fact": 14,
             "community_experience": 0
           },
-          "sha256": "129e5d57464afdac6a573be508b9cc77c6b654ffb76049489252bc26d8636010"
+          "sha256": "a8d959f77b602b3a014890d562aa59aa394f33a18cfedca873907dfbe9253af3"
         },
         {
           "path": "food-and-allergens/codex-wave18-f.v1.json",
@@ -1727,7 +1727,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "5f636e8e1e3d708776326c4d19bbe1422951f7235844729e06e4840d5aef6458"
+          "sha256": "e1ccd9c5c77be5e998fbe1a620e598da29f9c295a42ee4a2fba59848d0485be3"
         },
         {
           "path": "food-and-allergens/codex-wave19-f.v1.json",
@@ -1739,7 +1739,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "6b5485fc5dd1d5381e59e6f2003936138fdba5936683bec447fd14d44c147e33"
+          "sha256": "5a07d973248cf8f83989bdebcc152b78e0515046abdcfb795166884c31ab9ef9"
         },
         {
           "path": "food-and-allergens/codex-wave2-f.v1.json",
@@ -1751,7 +1751,7 @@
             "official_fact": 18,
             "community_experience": 0
           },
-          "sha256": "9f25eba1ad8b6591b2ede3da160b57a4d06948fbc4365c1e29c112dbd3e3115b"
+          "sha256": "868ec9ae33ac39c86ce20a4d7089799f6061fe0c3efb3e79fb748ed1cf63aa89"
         },
         {
           "path": "food-and-allergens/codex-wave20-f.v1.json",
@@ -1763,7 +1763,7 @@
             "official_fact": 9,
             "community_experience": 0
           },
-          "sha256": "a4fec1bfa984ca10fd7d2d25e853a1e9bf6c7660ac738293aee30420a9b7c78e"
+          "sha256": "59ac0e1fbf3cc006f7812b85b20122705e7907432c4e3cf0b1dfd61dc37cdf40"
         },
         {
           "path": "food-and-allergens/codex-wave22-f.v1.json",
@@ -1775,7 +1775,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "73f9d9d70204ea383285505ad38cfa7a22fe3049697b6dbbdd7125f9db1343a2"
+          "sha256": "894469ec73a448a46b186dab212f9155c694eefbe83fd8cc5bf18abe04240946"
         },
         {
           "path": "food-and-allergens/codex-wave23-f.v1.json",
@@ -1787,7 +1787,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "03312fc7a9c106416626659d9f278f6989a9f11dcb92d70b1f193a440e4aa9af"
+          "sha256": "2a00e2e14371334ca48dd01dd8fc160bd81d3e86db7f8bae2d51c920a3bbfafa"
         },
         {
           "path": "food-and-allergens/codex-wave234-f.v1.json",
@@ -1799,7 +1799,7 @@
             "official_fact": 3,
             "community_experience": 0
           },
-          "sha256": "33028ffafe50dda0720422a32a794fc0da4c80ac5b0a2303610b5df9393e8c0d"
+          "sha256": "13e672d1ba651b2beeea7b01198d3931013ca0f015b2270fdca1d33d7c773d6a"
         },
         {
           "path": "food-and-allergens/codex-wave235-f.v1.json",
@@ -1811,7 +1811,7 @@
             "official_fact": 3,
             "community_experience": 0
           },
-          "sha256": "0896de2d2444afefe5d1d49308f145aa3ba3e5aaeb9ede88a7638e26acdf3d04"
+          "sha256": "59b0a7d739b9415b62fad19b091a88e9c10f21438eaa3965108024b6fd126734"
         },
         {
           "path": "food-and-allergens/codex-wave236-f.v1.json",
@@ -1823,7 +1823,7 @@
             "official_fact": 3,
             "community_experience": 0
           },
-          "sha256": "f82de8f7d6063d089c56957ab6c45f97c37ad705a1c8498775961af0df4a17a6"
+          "sha256": "b2524288a2514909bf640f8a2140a05429e11e23370942ee30eb0960352685d6"
         },
         {
           "path": "food-and-allergens/codex-wave237-f.v1.json",
@@ -1835,7 +1835,7 @@
             "official_fact": 2,
             "community_experience": 0
           },
-          "sha256": "e6f9dc385c85fa29c2fd5bb480ada2f756198f6673fb438b930c97754e4795a7"
+          "sha256": "51af1606c1410773e9dea816e17078618280def42133452ef7adf2f5bae17e7c"
         },
         {
           "path": "food-and-allergens/codex-wave240-f.v1.json",
@@ -1847,7 +1847,7 @@
             "official_fact": 2,
             "community_experience": 0
           },
-          "sha256": "5aef68dc36c3854f6dd4d74cc40ca477c2ca347844916c4fe60faaaeb8d73230"
+          "sha256": "9a81394e2500cf0fb81ff79bde35caadc5e3a17f442cf4d3eda414d2298e25d3"
         },
         {
           "path": "food-and-allergens/codex-wave241-f.v1.json",
@@ -1859,7 +1859,7 @@
             "official_fact": 2,
             "community_experience": 0
           },
-          "sha256": "282b2492fabd676f2253f5967af0497107fc14faf8227f0beab6f74633ed48e4"
+          "sha256": "b2672ab563040cfc0ce96f06d8c6761190c8044c9a9b67a13504831b7e4a1b54"
         },
         {
           "path": "food-and-allergens/codex-wave242-f.v1.json",
@@ -1871,7 +1871,7 @@
             "official_fact": 2,
             "community_experience": 0
           },
-          "sha256": "ffb62e85b6d65577e7294636355c262dab04d5cb55671294f2ba697a46a78be6"
+          "sha256": "905806adc61fe183c52d87911e69ef58a55666cc7fe78b1f6fd2ada0e353f40b"
         },
         {
           "path": "food-and-allergens/codex-wave244-f.v1.json",
@@ -1883,7 +1883,7 @@
             "official_fact": 2,
             "community_experience": 0
           },
-          "sha256": "f9faaec148c0afb0fcc3d50f5458f0177036f5ac343d4c382bcf28bd38643c94"
+          "sha256": "f590f87456e153034dd96964f6ebf6dff29a0d050869d29afe3775cd8aa2ab0a"
         },
         {
           "path": "food-and-allergens/codex-wave245-f.v1.json",
@@ -1895,7 +1895,7 @@
             "official_fact": 1,
             "community_experience": 0
           },
-          "sha256": "c5cdb605ae86e2e21b72ec17ac68615dec4fc1edecb55ccd72a257179cc91940"
+          "sha256": "6b564c223fdc6267fb78abf70a1bcfa6d4c0703f4a1ed84f40ac732702bde5d8"
         },
         {
           "path": "food-and-allergens/codex-wave246-f.v1.json",
@@ -1907,7 +1907,7 @@
             "official_fact": 2,
             "community_experience": 0
           },
-          "sha256": "b38c8d58b4211f533cd90562bda9f476bbc5a05174b012a4e6c0e286be49e914"
+          "sha256": "64367b2ba22daaf0de082fa9e194c6f11e04f320cbc99e83d91c2452d9d16f1c"
         },
         {
           "path": "food-and-allergens/codex-wave247-f.v1.json",
@@ -1919,7 +1919,7 @@
             "official_fact": 2,
             "community_experience": 0
           },
-          "sha256": "26884a0f3f9304a9a6bc8d782acae60b682e3690f511a8529f103d1e92b574d4"
+          "sha256": "498e8876242701657b367ad525c034e33b23eeec8d3d329ed110c76f70576db5"
         },
         {
           "path": "food-and-allergens/codex-wave26-f.v1.json",
@@ -1931,7 +1931,7 @@
             "official_fact": 14,
             "community_experience": 0
           },
-          "sha256": "40db133511d08a3df8db33dac80b32d5231d264e42b934dd18eaa9daae4a9a0b"
+          "sha256": "cb9fabb5a5791630be245f7259af96afc4234765240923097d59501ef5bfcb0f"
         },
         {
           "path": "food-and-allergens/codex-wave27-f.v1.json",
@@ -1943,7 +1943,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "fe321e277e6eea805264110e3540ae9397c363c91f9681a2b7cbdb8939c0909c"
+          "sha256": "7e8350709706ccaa7e47086fff043f273d3988dcd7f1c08aa9c77c30c0c4b792"
         },
         {
           "path": "food-and-allergens/codex-wave28-f.v1.json",
@@ -1955,7 +1955,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "431b55ae3ec03fe8f643991894b9eb6cea6c674becba79510ee8b29a0ebba0fc"
+          "sha256": "458caddf01918d17979440143432e2d6cb3cba19e01eb94c5e5328a4697308b4"
         },
         {
           "path": "food-and-allergens/codex-wave3-f.v1.json",
@@ -1967,7 +1967,7 @@
             "official_fact": 16,
             "community_experience": 0
           },
-          "sha256": "e94601e673515e29f1b782cfa3c8927c121871e731ed7a0cdf0075b7a0128538"
+          "sha256": "6e1aa55bf8645f536fcada9ea6e8c5d59c0b909900f8af951ea9cdc65af4a1ed"
         },
         {
           "path": "food-and-allergens/codex-wave30-f.v1.json",
@@ -1979,7 +1979,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "6fa05199a857f07b84cacb97380b295db1a7bd280bdbea2f3572eefbddb2638f"
+          "sha256": "18a7e24f9cf4972bbf02cc976205c5ac0c5633b14313c5167d42052cc11a323a"
         },
         {
           "path": "food-and-allergens/codex-wave31-f.v1.json",
@@ -1991,7 +1991,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "fa698bd19c690514407bfb2041eb7824ea2cc98ff15f90d04964b1d2e3d6202e"
+          "sha256": "aee39f31369959121917704a3301447e04900bb778d3f39f60a5bdd0ba33794a"
         },
         {
           "path": "food-and-allergens/codex-wave32-f.v1.json",
@@ -2003,7 +2003,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "f76fdd914400c1fa4b22e03e1080fe0b6bd0e828b0e2c035fbd4c0e909d8cb79"
+          "sha256": "eda479613ac439798bc6783a7409ceac4d286b2440527eabbb30fdee01364e38"
         },
         {
           "path": "food-and-allergens/codex-wave34-f.v1.json",
@@ -2015,7 +2015,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "81686b7b4e0203c6ddbdadc9da1e83882ca71fbba2604ccaea27fca8c3729e1d"
+          "sha256": "93313f13527ab5731a1f4e009c3e9b0cbcebd33d0d598e017cebc0095b50acb5"
         },
         {
           "path": "food-and-allergens/codex-wave35-f.v1.json",
@@ -2027,7 +2027,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "4b438f1eca8bb2fe625a2bb514f6843b5459f2f61a5552831a13e7041aa61d2b"
+          "sha256": "4688518939e5066cad7640d98a8ae15ef68775495ec360f6b32bcf27b146feaf"
         },
         {
           "path": "food-and-allergens/codex-wave36-f.v1.json",
@@ -2039,7 +2039,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "19d0520f265ee67b1b048394221540991cdacd72c0995fce8ec89678e7e6b474"
+          "sha256": "b80fe2d9ec7ec1565b44ff5a57b5abe9ea954c4f0eb63b05ded1e3e474e41008"
         },
         {
           "path": "food-and-allergens/codex-wave38-f.v1.json",
@@ -2051,7 +2051,7 @@
             "official_fact": 11,
             "community_experience": 0
           },
-          "sha256": "a5555f703e6537a572c91278d4eb6dc51384fb39d61e623c0cf8155e992a1420"
+          "sha256": "896dcfdb235958ea23d17ddd432974d2b5647179ffdb5c8136bb53312b020c3a"
         },
         {
           "path": "food-and-allergens/codex-wave39-f.v1.json",
@@ -2063,7 +2063,7 @@
             "official_fact": 10,
             "community_experience": 0
           },
-          "sha256": "3094ddc8ba842008a4abba138699b58ad589f68dadc5b4cba8e371fd953df135"
+          "sha256": "5d638654d18813b71e7db957f3bb12b705f0743a68081adce1e1617a2da1ffe6"
         },
         {
           "path": "food-and-allergens/codex-wave4-f.v1.json",
@@ -2075,7 +2075,7 @@
             "official_fact": 14,
             "community_experience": 0
           },
-          "sha256": "37ceac044477641bcc5685659a632d8730341a162ad5121240aac175565d0a4a"
+          "sha256": "579e5f375a4797eb8b89a403e1f52c0ee5ca8cb455eb6ffed2cb0611d66c2cf4"
         },
         {
           "path": "food-and-allergens/codex-wave40-f.v1.json",
@@ -2099,7 +2099,7 @@
             "official_fact": 10,
             "community_experience": 0
           },
-          "sha256": "f9c8e8c5d33f8be6e2691f4499354c8703f3cd0496d320efcb52222ad9fb6239"
+          "sha256": "2a1a8255116116c0ff657410aea44cb6c0e793322d605788901f68adc56c904e"
         },
         {
           "path": "food-and-allergens/codex-wave5-f.v1.json",
@@ -2111,7 +2111,7 @@
             "official_fact": 13,
             "community_experience": 0
           },
-          "sha256": "f9ea99e1d98c53dff4b12612dcc69000be27be7004f7fe89e1438dce32831c2b"
+          "sha256": "bf0e13c280bf8feec8566f5916ff2f22f8084305ea7071720cdf6571ecbf6735"
         },
         {
           "path": "food-and-allergens/codex-wave8-f.v1.json",
@@ -2123,7 +2123,7 @@
             "official_fact": 15,
             "community_experience": 0
           },
-          "sha256": "f3e88f2fb29b396b9d0b821932dd71693be1998dcc3de165ed9b7b203e89c0a8"
+          "sha256": "ed3162690acbf932a27e8331c95e54c9c79062b9220006014c59b8a87b76e548"
         },
         {
           "path": "food-and-allergens/codex-wave9-f.v1.json",
@@ -2135,7 +2135,7 @@
             "official_fact": 16,
             "community_experience": 0
           },
-          "sha256": "dc064d262aea5dfabd7870b23705967ca13e85b75b172061c377a7b2d0754604"
+          "sha256": "09e3ecdfe4a8d3e728a1d612a5bcd34497ac93e6bf5450d8df12b8e3f067d439"
         },
         {
           "path": "food-and-allergens/halal-and-muslim-dining-china.v1.json",
@@ -2147,7 +2147,7 @@
             "official_fact": 3,
             "community_experience": 10
           },
-          "sha256": "ff722320c0536182087487a650e7d37adc814cdf3f269ec373647091ef634284"
+          "sha256": "86608c0900bba61679089a59a32f22151f27cdbafec82c46aaf32be30ae96fea"
         },
         {
           "path": "food-and-allergens/kb52-cuisine-beijing-shandong-dongbei-shanxi.v1.json",
@@ -2159,7 +2159,7 @@
             "official_fact": 0,
             "community_experience": 30
           },
-          "sha256": "4c0d03464e21055f6796b9ad97c4e0b31b56aaafe0c9311b5cdf30ea6224185f"
+          "sha256": "9a20c5b24e9cd99e3fbe5da53869d3e37b12c8fcd5e0658e1c04a09de60b8adc"
         },
         {
           "path": "food-and-allergens/kb52-cuisine-cantonese-dimsum-chaoshan-fujian.v1.json",
@@ -2171,7 +2171,7 @@
             "official_fact": 1,
             "community_experience": 29
           },
-          "sha256": "0a49a91c23a249975c2211143b14568a21cc041d386b705204c3b718e44f2a4d"
+          "sha256": "851a949039d3d8d81d62a35c0eaeafd701ed02e0d20a0b9b8ddc35a48574b161"
         },
         {
           "path": "food-and-allergens/kb52-cuisine-jiangnan-huaiyang-hangzhou-anhui.v1.json",
@@ -2183,7 +2183,7 @@
             "official_fact": 1,
             "community_experience": 29
           },
-          "sha256": "e6ea4fd350c789e67a1ac4025c23f6f4f2fa96cc9f6ef6c93d921f771ff8f1e1"
+          "sha256": "6fba6ca772516729a9709d7756f9b2c08effb487a36bcafa037d8b1f54495734"
         },
         {
           "path": "food-and-allergens/kb52-cuisine-sichuan-chongqing-hunan-guizhou.v1.json",
@@ -2195,7 +2195,7 @@
             "official_fact": 0,
             "community_experience": 30
           },
-          "sha256": "87c181ab02441bcee09e82ffe4bb4421fca3ba61a1dce041a599d09b62de8f54"
+          "sha256": "a76663ef830fd31c1090cef889c29fd23f8a46df15af62b4c4ea562605751fb8"
         },
         {
           "path": "food-and-allergens/kb52-cuisine-xinjiang-northwest-yunnan-streetfood.v1.json",
@@ -2207,7 +2207,7 @@
             "official_fact": 3,
             "community_experience": 27
           },
-          "sha256": "e910375a27b2763323da40ef6d734d45fb109326686c0c4cb625e858b0c4760e"
+          "sha256": "7a1292e4204e21e60aee70ec93778e2d8f523f279ca770c88f2913135a907807"
         },
         {
           "path": "food-and-allergens/regional-cuisine-allergen-matrix.v1.json",
@@ -2219,7 +2219,7 @@
             "official_fact": 2,
             "community_experience": 13
           },
-          "sha256": "f5f7bc37fa51a43aa85c4fb4bb1c73fa0ae5850f3a02f514513495e28aae3055"
+          "sha256": "91407557048e2c460b0e2c7b7a7b7976a1f8b55fbc98537022b31ca9da68f0eb"
         },
         {
           "path": "food-and-allergens/street-food-hotpot-and-beverage-safety.v1.json",
@@ -2231,7 +2231,7 @@
             "official_fact": 10,
             "community_experience": 3
           },
-          "sha256": "5fb3da5f826cd73938ecca4e7d35feb696814e87701359ad0e1c61740d16b3c3"
+          "sha256": "a17d7b2a19e9601c25e6c513c2d6d471b77ef9d3d7f252154da1538e1f3d4c87"
         },
         {
           "path": "food-and-allergens/vegetarian-vegan-buddhist-dining.v1.json",
@@ -2243,7 +2243,7 @@
             "official_fact": 1,
             "community_experience": 12
           },
-          "sha256": "6647cb7e99dd891749cbb664af3cb65511d7ecf8b81056994d8b07986f3f6db6"
+          "sha256": "a0cbef8b8ff745a5257fe9eb08a3e75dbaa9abdad5c17badbd5356016c3cbd7a"
         }
       ]
     },
@@ -2267,7 +2267,7 @@
             "official_fact": 12,
             "community_experience": 2
           },
-          "sha256": "9af588aa4c91ef6e203c453f911b2daa056257521d73fa010615e43da27c27ab"
+          "sha256": "a00cefb30f9878225166b55311b74730757ddfed89d0b5bcc9c650ab4501d769"
         },
         {
           "path": "living-and-expat-ops/codex-cont-227-244.v1.json",
@@ -2279,7 +2279,7 @@
             "official_fact": 9,
             "community_experience": 0
           },
-          "sha256": "a2e94f7b4a54471fe054a0f930d0fd29541325ee2b69c6c34716ccaa4e5a34c1"
+          "sha256": "1bac8ec810ddd9b264d4f2c8f107972ace422bcb61470340dc651f8ba9875507"
         },
         {
           "path": "living-and-expat-ops/codex-ext-h.v1.json",
@@ -2291,7 +2291,7 @@
             "official_fact": 30,
             "community_experience": 0
           },
-          "sha256": "0a8f018ee1c3890c58c1488fdb4826f2d5df1fbbb0a7833edaeb3fddade8e06e"
+          "sha256": "cdd4237a91b8a0be02461011932d19e72c4058a32c2047f333e5a7f4869d2a9a"
         },
         {
           "path": "living-and-expat-ops/codex-stay-registration-and-reservations.v1.json",
@@ -2303,7 +2303,7 @@
             "official_fact": 32,
             "community_experience": 0
           },
-          "sha256": "360e5894e53e6047d95129d02272ff31ab3f9df6bb98c5f2f13983916691151d"
+          "sha256": "4933492152b84f28189716c2bda4ed7d9fb6f36d28f084aa6b4ec685bb59914a"
         },
         {
           "path": "living-and-expat-ops/codex-wave13-h.v1.json",
@@ -2315,7 +2315,7 @@
             "official_fact": 13,
             "community_experience": 0
           },
-          "sha256": "573153001ab733ef601cddf07944a6bc30a41b748568532a6c01570d720866e5"
+          "sha256": "fd94e353fb12437d31b0770bc15917bc6c27328b04b0c12754616ea414123ebf"
         },
         {
           "path": "living-and-expat-ops/codex-wave14-h.v1.json",
@@ -2327,7 +2327,7 @@
             "official_fact": 14,
             "community_experience": 0
           },
-          "sha256": "fb8b2edc875e98e4e1b458fe3b52152a514209c3f8fa8bb66b1544ce0c28aef3"
+          "sha256": "86664a93f90999c15d4fd1483d784512395788e17d8fc91bd18f720f4762a739"
         },
         {
           "path": "living-and-expat-ops/codex-wave17-h.v1.json",
@@ -2339,7 +2339,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "e4331e3a64f5b632bb5a5535b66f095b2691e20d3f19a805d0aa07e1c373d5cb"
+          "sha256": "f365b88a2ceb6e6ed880bdd9e9fa8b5498e2e0d03ef0dec15680281ec72a6f08"
         },
         {
           "path": "living-and-expat-ops/codex-wave18-h.v1.json",
@@ -2351,7 +2351,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "02502c1f33479d059fbb819f97455d973e1f623b78f200c392ada0d839cc5d3c"
+          "sha256": "de4b67803659bb8de567edfbd78807b1d903cf6d5219ad608507ab9a72e37830"
         },
         {
           "path": "living-and-expat-ops/codex-wave19-h.v1.json",
@@ -2363,7 +2363,7 @@
             "official_fact": 11,
             "community_experience": 0
           },
-          "sha256": "40537a0e722c9f5d80d0fefbd37eda331fc7f9bcc1d9c15bdc27a04ad517d979"
+          "sha256": "04e066e2c89fab016362f91278493f4da28ab249ddc4ed358f57285e0b06c80c"
         },
         {
           "path": "living-and-expat-ops/codex-wave2-h.v1.json",
@@ -2375,7 +2375,7 @@
             "official_fact": 18,
             "community_experience": 0
           },
-          "sha256": "3e8b0350cae9f115df851d9945b828a97658fcff0bf0856fc559bc847696d371"
+          "sha256": "9064b6d2a31e44b4650ae9cf30b811f6bd79cf39b33b66408965636e6f07298b"
         },
         {
           "path": "living-and-expat-ops/codex-wave20-h.v1.json",
@@ -2387,7 +2387,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "1c737e7cbff7532a87e205010e7ff3f6b89c0cf753f9667ee4646dc8a50ff09d"
+          "sha256": "43ef4d3954639ee52850504308544e63a88cb896f37d835dc3b1875a89ad73b4"
         },
         {
           "path": "living-and-expat-ops/codex-wave23-h.v1.json",
@@ -2399,7 +2399,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "297c0a79226329baf53d08d6c84b6c1149a2362955c71f34c97f0c4951a02bae"
+          "sha256": "bbb61cfae6b05ceef3a887c0b39caacb0872fadcc80007210935ff7924084368"
         },
         {
           "path": "living-and-expat-ops/codex-wave26-h.v1.json",
@@ -2411,7 +2411,7 @@
             "official_fact": 13,
             "community_experience": 0
           },
-          "sha256": "49c903e773f3ed180eb0e21b06b19145ea9d2dcd6f28184f8c03662876833c5c"
+          "sha256": "5c6cf9f9153b36caa515fcc02a3dd82e573145c8bab50d338b814e8dc25ed130"
         },
         {
           "path": "living-and-expat-ops/codex-wave27-h.v1.json",
@@ -2423,7 +2423,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "a84749082f919c5a8061778a69b9ed4a9a06d4bf1dbd133de0ed324967d14772"
+          "sha256": "4206ac5ff92729c1698175b28e29319462ffa9d546d663ef969c6b6ee7c37c32"
         },
         {
           "path": "living-and-expat-ops/codex-wave3-bjsh.v1.json",
@@ -2435,7 +2435,7 @@
             "official_fact": 5,
             "community_experience": 0
           },
-          "sha256": "e0edb2aa03dff2509bf8f8794b70cb9cda03fd2f15033aa6dadd6d0220165b24"
+          "sha256": "f314398ad4cd6f7135c61384f8c39ffc23ce9b1bb30ecb58222226fe59a17215"
         },
         {
           "path": "living-and-expat-ops/codex-wave3-cdcq.v1.json",
@@ -2447,7 +2447,7 @@
             "official_fact": 5,
             "community_experience": 0
           },
-          "sha256": "729638bc657d42630466a8821ced0ad30e3eb85916e812a94833e6f79cfd13aa"
+          "sha256": "e08aae6d3141487e0996d42c355e6ee280b8e19940be8916ad1ed688e8bcac60"
         },
         {
           "path": "living-and-expat-ops/codex-wave3-gzsz.v1.json",
@@ -2459,7 +2459,7 @@
             "official_fact": 4,
             "community_experience": 0
           },
-          "sha256": "4ebdbff3074de8ef84232cf5d825a042f18059481e03d07865fe024023bc59a7"
+          "sha256": "1a9bde30c7c24c151ab23ef5a52958f136f05e75ed34d52718cfbd94afc2abce"
         },
         {
           "path": "living-and-expat-ops/codex-wave3-h.v1.json",
@@ -2471,7 +2471,7 @@
             "official_fact": 16,
             "community_experience": 0
           },
-          "sha256": "f895394790df4f4f37f209c06c49bfb0cb8b8d042ad5c2ffe6d74ccc4bfabb41"
+          "sha256": "99e8a1a453e4d515fa757139254885a10447cd8e7fdfc8caebbc6be597942631"
         },
         {
           "path": "living-and-expat-ops/codex-wave31-h.v1.json",
@@ -2483,7 +2483,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "bee905963db2c0cb5e56fb79ee70d9d7cb76f98900b0969b7caa29d64fffe4b6"
+          "sha256": "bf968ad4ebe9acb87e6df618efa4d77bae24fc4236c372fb515b72ac8854ab04"
         },
         {
           "path": "living-and-expat-ops/codex-wave32-h.v1.json",
@@ -2495,7 +2495,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "afdfb7c657980d426de2f6da224569f73d1593e8a9b8e432aca905113c1b60bd"
+          "sha256": "bae3aff56c0da30087385b8950a408797bc8282e4baae3d324370e71dade59f7"
         },
         {
           "path": "living-and-expat-ops/codex-wave34-h.v1.json",
@@ -2507,7 +2507,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "d9fcb3d68eb1b026e4e4f5ca59dda1290f01c667aa5df655d0816c3b8a5b0c7e"
+          "sha256": "14a093f1221ceb04864bdb23411e1715a99164e84ec74a3bc3fcc7f79305f09e"
         },
         {
           "path": "living-and-expat-ops/codex-wave35-h.v1.json",
@@ -2519,7 +2519,7 @@
             "official_fact": 10,
             "community_experience": 0
           },
-          "sha256": "24dda8cce2eed5b23f1931a316640108c08f0520620231aaa90f4be1d68950e8"
+          "sha256": "a969540f2086055763682ba01891b3f5c4233905cf50193baf52195daa8fe6e3"
         },
         {
           "path": "living-and-expat-ops/codex-wave39-h.v1.json",
@@ -2531,7 +2531,7 @@
             "official_fact": 10,
             "community_experience": 0
           },
-          "sha256": "0b001fac1a467b5cec723d2a39580fe9e0cee6907eac23f8ffb3bf1e6b1599c3"
+          "sha256": "717d9412d7e069597bc7b54355a5fe0a69e68d6357ada4ff4530652689b72dd3"
         },
         {
           "path": "living-and-expat-ops/codex-wave5-h.v1.json",
@@ -2543,7 +2543,7 @@
             "official_fact": 15,
             "community_experience": 0
           },
-          "sha256": "4613d70b2d33b47bb642bf7a8c1a5bfe6b1874a97d864fd7710cc1d09bbb7add"
+          "sha256": "13f8029d227e363ef1a8c54a4549a641c662a316ac9453ce557eea4f3625f1d8"
         },
         {
           "path": "living-and-expat-ops/codex-wave8-h.v1.json",
@@ -2555,7 +2555,7 @@
             "official_fact": 16,
             "community_experience": 0
           },
-          "sha256": "ab7cb95a90a3e95f3431df824708224336e51cc678a16545356b103bfa030c15"
+          "sha256": "e47a685c28cb0f58a1fa2480c2003ff7ea9a4dedfdd5edce0f7a53e602ec9eb0"
         },
         {
           "path": "living-and-expat-ops/codex-wave9-h.v1.json",
@@ -2567,7 +2567,7 @@
             "official_fact": 16,
             "community_experience": 0
           },
-          "sha256": "6855e6e26cb54a84fd70e759085ce6874db38e89108af1e82a5f09e5ebcc359e"
+          "sha256": "e67998b52d04be0b3d65c2acc650aec37d6992b36bca306a0656ef7cc5593953"
         },
         {
           "path": "living-and-expat-ops/driving-pets-family-and-expat-admin.v1.json",
@@ -2579,7 +2579,7 @@
             "official_fact": 10,
             "community_experience": 2
           },
-          "sha256": "9ebb3dd982c52ce97bab6d38227ff96635c31de666aac1d3713b60f32ff253d7"
+          "sha256": "c1a0f0adfef05217f0c25b1252c49245646f4317b5b180e5aa43c3442ceabe51"
         },
         {
           "path": "living-and-expat-ops/housing-lease-utilities-and-daily-ops.v1.json",
@@ -2591,7 +2591,7 @@
             "official_fact": 10,
             "community_experience": 3
           },
-          "sha256": "80780266ce90080ffc29ecb51b0597bfdfaba9b9c2c6420fb4666605e755731c"
+          "sha256": "7d8b8c6705806e47ad27ba07134423952eace9fcd80b54abb51b17826c14c008"
         },
         {
           "path": "living-and-expat-ops/kb35-hotels-central-north.v1.json",
@@ -2603,7 +2603,7 @@
             "official_fact": 27,
             "community_experience": 0
           },
-          "sha256": "d3e45152a6e9e53833126b4e98193c0952e451ed907fd67dc56570027f6d3797"
+          "sha256": "f5226586cf28737053bae3c56ada1ce90c0b2cdf596fcc7d2690f70f67b6969f"
         },
         {
           "path": "living-and-expat-ops/kb35-hotels-east-china.v1.json",
@@ -2615,7 +2615,7 @@
             "official_fact": 27,
             "community_experience": 0
           },
-          "sha256": "ac330062ee88f45113ec6c97cfc9676cc55e09255d739db2b672d1040378bd3c"
+          "sha256": "4c644ef63082b42c7d3b904e094f996aa3140be97b0a45549a8d0fea81e10e1f"
         },
         {
           "path": "living-and-expat-ops/kb35-hotels-northwest-silkroad.v1.json",
@@ -2627,7 +2627,7 @@
             "official_fact": 27,
             "community_experience": 0
           },
-          "sha256": "5333a1f929bce18df31271a755d43ccd090096cb4ac94dca6a73258856bef2a3"
+          "sha256": "bf213c9401286d733ce08e111697fe3347ed4f04bc185a0edc88c6f1352ee2fc"
         },
         {
           "path": "living-and-expat-ops/kb35-hotels-south-gba-hainan.v1.json",
@@ -2639,7 +2639,7 @@
             "official_fact": 25,
             "community_experience": 0
           },
-          "sha256": "6aa87d353c0db4135197e08cc403aac20facee040125a351bee64bf0e55cd8d6"
+          "sha256": "283e7d8d9304b2a0cf266f97393859006505b8147153d3c093d2805bfba9a899"
         },
         {
           "path": "living-and-expat-ops/kb35-hotels-southwest.v1.json",
@@ -2651,7 +2651,7 @@
             "official_fact": 28,
             "community_experience": 0
           },
-          "sha256": "e2fdfad27b3a64693316f55df78d4e67c05db980a834bd0bc52daab21b6adff6"
+          "sha256": "c9c54ffc2dcc37acac477319cd5d0ace3b28de207d266b59225306ba50fe6925"
         },
         {
           "path": "living-and-expat-ops/kb40-hotels-east-ydr.v1.json",
@@ -2663,7 +2663,7 @@
             "official_fact": 17,
             "community_experience": 0
           },
-          "sha256": "f65715353a9e0141539b048bb8e6863acda5ef16aaca8f6a159f921b3b077d6c"
+          "sha256": "b0e43a13143ed0a49021db70d37b94c791f5b175e4139b86e600491bfd312054"
         },
         {
           "path": "living-and-expat-ops/kb40-hotels-north-northeast-nw.v1.json",
@@ -2675,7 +2675,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "b4b1f6a806a01405165bd22e4d38f2d381b82c5a1cfe533371ae9c74ce8b4d7d"
+          "sha256": "c1e11b1d2e900f73192c18ea3ca4337cea6c2b0fd10654ef6dd35e1f0ffed2d0"
         },
         {
           "path": "living-and-expat-ops/kb40-hotels-shandong-jiangxi.v1.json",
@@ -2687,7 +2687,7 @@
             "official_fact": 16,
             "community_experience": 0
           },
-          "sha256": "4449591bfbb4114b7b900514779b56c6cdd6f980f5e182729a4771ff4d5c3617"
+          "sha256": "2eb7d99f709337ececa103608d08aa91cf022df3bc4bfac41ff733e9d776a943"
         },
         {
           "path": "living-and-expat-ops/kb40-hotels-southwest.v1.json",
@@ -2699,7 +2699,7 @@
             "official_fact": 10,
             "community_experience": 0
           },
-          "sha256": "adc28907c0d424f60377eb71ebd981f044ebf05b16bf552987cf30d0dafe7a3c"
+          "sha256": "52a44d961f2fc1d16e18f70000ec9eb4e0ffc3dd88aa315482ff93b7194c8f21"
         },
         {
           "path": "living-and-expat-ops/permits-registration-and-immigration.v1.json",
@@ -2711,7 +2711,7 @@
             "official_fact": 13,
             "community_experience": 1
           },
-          "sha256": "5cf97a6426ed4e7dd61635c79ccace9d08e9d54979426cb7d5e661d579c0f19c"
+          "sha256": "8a7d59778b7744eebba31c009e2e3bd48f4f27c9d07290dbe8915640704ae4ba"
         }
       ]
     },
@@ -2735,7 +2735,7 @@
             "official_fact": 11,
             "community_experience": 1
           },
-          "sha256": "90d1465b6a3d1f0ad4f2ceea4b8933001965db3149402c7c907c27cef90de98f"
+          "sha256": "e0021c326eeda8f1e31b98f30bc0b736bce4e630fb17f723a551c179a20c5f36"
         },
         {
           "path": "payments-tax-refund-and-shopping/codex-cont-227-244.v1.json",
@@ -2747,7 +2747,7 @@
             "official_fact": 3,
             "community_experience": 0
           },
-          "sha256": "704a2b3040e594bafd30f6903751862a3d4bf94a8e9092faed859dfd2b7a7842"
+          "sha256": "b34344da6f52487dbd9e26abf2958bc6426b708067d77e614875d5903a5f42f5"
         },
         {
           "path": "payments-tax-refund-and-shopping/codex-ext-s.v1.json",
@@ -2759,7 +2759,7 @@
             "official_fact": 25,
             "community_experience": 0
           },
-          "sha256": "b425ee252f0d303258531635b8152a8fe0a82ff17dba5260e2eceaaf9b4ba07d"
+          "sha256": "e59c09b53944a4596f3a10ea9d724a3725a00c167cd8ee1d70fb587b2d04dbfa"
         },
         {
           "path": "payments-tax-refund-and-shopping/codex-wave12-s.v1.json",
@@ -2771,7 +2771,7 @@
             "official_fact": 14,
             "community_experience": 0
           },
-          "sha256": "73261c79aece7cfad8ba85cfd16ad559b34c61b5ebf38ac24cb82c64d15dfcba"
+          "sha256": "75a627dd3b3629a2a80f521123bbb1878d82843a72a1ac5915db3daa351d7166"
         },
         {
           "path": "payments-tax-refund-and-shopping/codex-wave13-s.v1.json",
@@ -2783,7 +2783,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "358d545b80ff8f49b52ffe822251b66f53884f764b911f29ee3e69a072bd359b"
+          "sha256": "68dd74b5132765bea3388612a2c25edcb46c5829cb9b0a7ac9d5eacbccd15b88"
         },
         {
           "path": "payments-tax-refund-and-shopping/codex-wave14-s.v1.json",
@@ -2795,7 +2795,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "6f22bfe49ceef495f29e2c633064d0451b461876ceeac34ce17f101310c5a8f5"
+          "sha256": "f7bb10e00a8fb5b8211040493aa90d6ed4c232a60f1b5f44ae116fffe7cd7cca"
         },
         {
           "path": "payments-tax-refund-and-shopping/codex-wave16-s.v1.json",
@@ -2807,7 +2807,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "3d8cdee6a270d912ec8f90d0081894aaca383123f7c2225c076895dbe7022b1a"
+          "sha256": "f2305862e1f947ad5f37e54d60e3688499c6d8ab41938eb3ffed6ffe579d6016"
         },
         {
           "path": "payments-tax-refund-and-shopping/codex-wave19-s.v1.json",
@@ -2819,7 +2819,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "b197b676b217680b77cee78f7750642e577f897b3b5b98b38fa381a03b3350ca"
+          "sha256": "77b83502a0a727acc5027c8566098578c5a8016f0ec5a052f18694712528d09d"
         },
         {
           "path": "payments-tax-refund-and-shopping/codex-wave2-s.v1.json",
@@ -2831,7 +2831,7 @@
             "official_fact": 18,
             "community_experience": 0
           },
-          "sha256": "7e5343396e9024499266bb58ad3afb600fd7df01a3308e16e5ee5a4071ef60c6"
+          "sha256": "20bc5449ce9f66cc476ee716c9a1e49c69dad1c4208dae4c3fc708149d29775d"
         },
         {
           "path": "payments-tax-refund-and-shopping/codex-wave22-s.v1.json",
@@ -2843,7 +2843,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "8c4fffb5167f93045a94ae7d133b1ad67a1da10508e1fac834bcff26a61c49a9"
+          "sha256": "3dc3142cfaa809875c40f8cc33878a3084104dc960540882bd7ae4e912ced44e"
         },
         {
           "path": "payments-tax-refund-and-shopping/codex-wave23-s.v1.json",
@@ -2855,7 +2855,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "185cb327c49ac3237a74a730d15347f2e2d81d354bd397a34c7336ed27b7e1e5"
+          "sha256": "da0c3facc67e1563d88de05ce673123b58f93f531df593892fce6ab84dee4adb"
         },
         {
           "path": "payments-tax-refund-and-shopping/codex-wave236-s.v1.json",
@@ -2867,7 +2867,7 @@
             "official_fact": 2,
             "community_experience": 0
           },
-          "sha256": "9268c9135aadb7e09f7b04107a54207ff938e6ca136aa12fdd273ab21adb9525"
+          "sha256": "d77a028cc5f1ace49a1f790b440b436a1a47eac02d337f28a59b5958d1ce1e64"
         },
         {
           "path": "payments-tax-refund-and-shopping/codex-wave237-s.v1.json",
@@ -2879,7 +2879,7 @@
             "official_fact": 2,
             "community_experience": 0
           },
-          "sha256": "43e84bf361942a1f6356b4086d024f477419eee811497e85ee8efc1fe89a923d"
+          "sha256": "0480ac4cb61ef68a0d5d1bf8cf12dedc4e3df81f3ce4eb9f42605fec984fd364"
         },
         {
           "path": "payments-tax-refund-and-shopping/codex-wave238-s.v1.json",
@@ -2891,7 +2891,7 @@
             "official_fact": 2,
             "community_experience": 0
           },
-          "sha256": "013d5a1602bdf9d480a26e2c558ddf8beaf168dd33db74432a33b4f665ac47d8"
+          "sha256": "d0fbb290401ad28df4f70246c6c982da24e21c5e52c1b8ac69bccb57d18e925b"
         },
         {
           "path": "payments-tax-refund-and-shopping/codex-wave239-s.v1.json",
@@ -2903,7 +2903,7 @@
             "official_fact": 2,
             "community_experience": 0
           },
-          "sha256": "b35a640c00d3bc7b177a105c8f96467d76bc10801ff5ceeb17eb78b95428fffd"
+          "sha256": "00f097a17b9bb3d8b8867a4a90b049a4e50b24827457988e92df444b142f98f0"
         },
         {
           "path": "payments-tax-refund-and-shopping/codex-wave24-s.v1.json",
@@ -2915,7 +2915,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "55365b5f7a558128b224c1e69024dc7ecc23283a8b978c863f767b954a7690d5"
+          "sha256": "e93e2be65e35267a05fee7eafbe95868d0750053af93d6440f1f1d213ae3fae0"
         },
         {
           "path": "payments-tax-refund-and-shopping/codex-wave240-s.v1.json",
@@ -2927,7 +2927,7 @@
             "official_fact": 2,
             "community_experience": 0
           },
-          "sha256": "f47c1df1bc12e8568d099ce70916279d32638f758c1e935d4a006bec5157b83c"
+          "sha256": "da36d7238c9556be74806b66e19ce02eb81705b239b7638e4efd36a9b1dd4c90"
         },
         {
           "path": "payments-tax-refund-and-shopping/codex-wave241-s.v1.json",
@@ -2939,7 +2939,7 @@
             "official_fact": 2,
             "community_experience": 0
           },
-          "sha256": "241e39d3e37d6c52133bbe745f0a202ba67dbcde607e898137fac1667e4b3a7a"
+          "sha256": "f7447c76fc330f289bc1850788eba7253a0639f024065367571df1aa7f9f2076"
         },
         {
           "path": "payments-tax-refund-and-shopping/codex-wave242-s.v1.json",
@@ -2951,7 +2951,7 @@
             "official_fact": 2,
             "community_experience": 0
           },
-          "sha256": "a5f19e679c8d5886773997893e59018eddb64f4e8f3e094c924a7f443d62835e"
+          "sha256": "dc8f7b3d243fb43060301806cef228766057f80577fff9cfe33c93aa88079fbc"
         },
         {
           "path": "payments-tax-refund-and-shopping/codex-wave243-s.v1.json",
@@ -2963,7 +2963,7 @@
             "official_fact": 2,
             "community_experience": 0
           },
-          "sha256": "6462c11c3e86c33bff5b4af2f6bddbef4a036ba43fcfead440273a9ecdf4f401"
+          "sha256": "3a12111b211540c639a848c58e03dfaaabe1bb0d499fd8ea83efeca79eb97e2c"
         },
         {
           "path": "payments-tax-refund-and-shopping/codex-wave244-s.v1.json",
@@ -2975,7 +2975,7 @@
             "official_fact": 2,
             "community_experience": 0
           },
-          "sha256": "433767d4f705e6eb84387f79e8fe217177d5dd4c82e26a31c92979c3dfc9b76b"
+          "sha256": "d2b6087309345025333b4fb257712088fa922801324c8d98ea310fc49f8478d3"
         },
         {
           "path": "payments-tax-refund-and-shopping/codex-wave245-s.v1.json",
@@ -2987,7 +2987,7 @@
             "official_fact": 2,
             "community_experience": 0
           },
-          "sha256": "9ca125da6f82a808dc63890c083f152cb6a0379263e0a8109841100b2ad6aad5"
+          "sha256": "408e41ae30463a5cff61c14b87178c65182bb881e68d3f716a062bb302949f53"
         },
         {
           "path": "payments-tax-refund-and-shopping/codex-wave246-s.v1.json",
@@ -2999,7 +2999,7 @@
             "official_fact": 2,
             "community_experience": 0
           },
-          "sha256": "9f05d1410f57d705081fe0067d6cb8a49d570641895c91497decfcbf8a04e9b9"
+          "sha256": "c758a220edda0b6dd59d4134fca95b0fc20141436af11193e1b13fab77f14049"
         },
         {
           "path": "payments-tax-refund-and-shopping/codex-wave247-s.v1.json",
@@ -3011,7 +3011,7 @@
             "official_fact": 2,
             "community_experience": 0
           },
-          "sha256": "477e5a6cac577b489dea4929c587a1d10bfce226fb34e993ed8204f816ca7079"
+          "sha256": "5adee87d0377d615ab68e20f6d712c0b4c639f9ef826ceaa3b33ab42213ecd13"
         },
         {
           "path": "payments-tax-refund-and-shopping/codex-wave248-s.v1.json",
@@ -3023,7 +3023,7 @@
             "official_fact": 2,
             "community_experience": 0
           },
-          "sha256": "54203e5e06b628d3888f0562990983a1cfadd5e62b9fece6f4f0d44e13944637"
+          "sha256": "9ae8b033059e485c4e02f50150852c3885f1cf77e1420728c37c6ddcfb19384c"
         },
         {
           "path": "payments-tax-refund-and-shopping/codex-wave249-s.v1.json",
@@ -3035,7 +3035,7 @@
             "official_fact": 2,
             "community_experience": 0
           },
-          "sha256": "83bcbae510f3a74c9557351a77c0d017774f3beca40ce7ff3cb3ddf915aea834"
+          "sha256": "50c3cf2d8b66fa0faa20232bd0f0a320086397e761cf70ed01398cb0f0fd0e82"
         },
         {
           "path": "payments-tax-refund-and-shopping/codex-wave250-f.v1.json",
@@ -3047,7 +3047,7 @@
             "official_fact": 2,
             "community_experience": 0
           },
-          "sha256": "d4ed34198c479373b051d26c58c89770c8ce0eae0a856df4573c713ad89a2408"
+          "sha256": "68e34c055158f79b19988065d68431cf5756b7bd3056dd55d07765ff34ecc4c7"
         },
         {
           "path": "payments-tax-refund-and-shopping/codex-wave250-s.v1.json",
@@ -3059,7 +3059,7 @@
             "official_fact": 2,
             "community_experience": 0
           },
-          "sha256": "d762b6d806e0cd4c9cac6b445de9e7a462368890b75cd2a90220e8e0f852af2d"
+          "sha256": "1c42ccd76649b88eb6e518c1ec57357ad47073e1bed12dfa767b4d3f002ac521"
         },
         {
           "path": "payments-tax-refund-and-shopping/codex-wave251-s.v1.json",
@@ -3071,7 +3071,7 @@
             "official_fact": 2,
             "community_experience": 0
           },
-          "sha256": "9a9a427b892e7d15bef04aed2f5c6b320d717eaf91672049a27908aba4251be5"
+          "sha256": "3d0965eb816710e86d93a56336065debdc4dec27e64968f6a22e104564876a98"
         },
         {
           "path": "payments-tax-refund-and-shopping/codex-wave252-f.v1.json",
@@ -3083,7 +3083,7 @@
             "official_fact": 2,
             "community_experience": 0
           },
-          "sha256": "f4e0dfef9b81bdb3f705dfbafabd1c7711b4daff2c062c5176a624e042cd8fc5"
+          "sha256": "c5992aa80fb7bb27178ea066c7988ec9f13f0188ae6dcf7c770dd0fc31d177f1"
         },
         {
           "path": "payments-tax-refund-and-shopping/codex-wave252-s.v1.json",
@@ -3095,7 +3095,7 @@
             "official_fact": 2,
             "community_experience": 0
           },
-          "sha256": "20fe179298192c2f1cff8b44192c1df0342df707abe2371f13d00ba5a3a4cb5d"
+          "sha256": "48e466b7d776450be92440d58382da5cb73a69bcd39e4e809fd0af938d46cfb3"
         },
         {
           "path": "payments-tax-refund-and-shopping/codex-wave253-s.v1.json",
@@ -3107,7 +3107,7 @@
             "official_fact": 2,
             "community_experience": 0
           },
-          "sha256": "823e32bf871743f6cc38566d791dd4bbd0fee8663ffec22f90c7a76b07114d4c"
+          "sha256": "81bfbd74417f2e484986f5b44c670c9516245454f1c1d02a3c0d2e182ce36185"
         },
         {
           "path": "payments-tax-refund-and-shopping/codex-wave27-s.v1.json",
@@ -3119,7 +3119,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "9718ce03a1e35acfe5ac8fb1b68099647bcb03a81321bd18ee671fdf576d39fa"
+          "sha256": "a8a7c086b2ab1315707a3d5124ae852db07f4a4ba6d3deac0265f9ec4c2f5eee"
         },
         {
           "path": "payments-tax-refund-and-shopping/codex-wave28-s.v1.json",
@@ -3131,7 +3131,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "52b5fe055a1e36c3ae4d2ced8ccadfeed2cf7f10f73d0b101427a41b508ba7d7"
+          "sha256": "4c1089b869db6e894d27129179feb36f5705678482e171baf26ea56f593ea354"
         },
         {
           "path": "payments-tax-refund-and-shopping/codex-wave3-s.v1.json",
@@ -3143,7 +3143,7 @@
             "official_fact": 16,
             "community_experience": 0
           },
-          "sha256": "c4bb4e23ac77a99853f724fef3d969b130032f990241ae3150ac35f2816a3069"
+          "sha256": "fedd68218893a0ce39e5b87077cf25b45ff8ac1af886e3212294176594d07be8"
         },
         {
           "path": "payments-tax-refund-and-shopping/codex-wave30-s.v1.json",
@@ -3155,7 +3155,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "31b8f3bc382025cfd972bcc48d939be0bec2d3ea984233cb17da173bc02d8031"
+          "sha256": "b4b1f155e2c6118bf1987027c603dab9eb1251c1c0aed392c6b149bbecb43eee"
         },
         {
           "path": "payments-tax-refund-and-shopping/codex-wave31-s.v1.json",
@@ -3167,7 +3167,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "9319ebf5520e32a1ee327160c7d75d4a40eb4b3d2f41f1c4d3f0d000d97ad170"
+          "sha256": "d81b52d4baf229da49881ac086bd3105a87a40b364ce776635138c6a3e607d3e"
         },
         {
           "path": "payments-tax-refund-and-shopping/codex-wave32-s.v1.json",
@@ -3179,7 +3179,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "354f81d42fb614d5bf7a0b531725725ef121f957b4f4bf9f77f536f5c2cae4a8"
+          "sha256": "993d3249306a272303d130d6816b6ea744e8da56ffa9c4cb244c6f29ba0facff"
         },
         {
           "path": "payments-tax-refund-and-shopping/codex-wave34-s.v1.json",
@@ -3191,7 +3191,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "afa854550bec8c428a405850001f9836478ce7ed8b4e1d4c2cd49cfaeba24d62"
+          "sha256": "2e25ec238c975d7fd50abbf685045063baec2572b07e9c7a8ecc40074389cf86"
         },
         {
           "path": "payments-tax-refund-and-shopping/codex-wave35-s.v1.json",
@@ -3203,7 +3203,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "c52dca855548022c29115a4df1c5331168aa83bffe388021aa5e329bc15590ff"
+          "sha256": "7b79070db4b5915d97254d49aab2c11f846e5c6b0bd31ffa160f058ccc37746a"
         },
         {
           "path": "payments-tax-refund-and-shopping/codex-wave36-s.v1.json",
@@ -3215,7 +3215,7 @@
             "official_fact": 11,
             "community_experience": 0
           },
-          "sha256": "91b571920f29b1db9737c502546ff1462cc167aa433615fe27825e81a6f118e2"
+          "sha256": "a840aeb8a5cd039d22c0f0473abd6b561bfe6c3c1eacf7bcc0611f0589785b3a"
         },
         {
           "path": "payments-tax-refund-and-shopping/codex-wave38-s.v1.json",
@@ -3227,7 +3227,7 @@
             "official_fact": 10,
             "community_experience": 0
           },
-          "sha256": "35402108c2f1bb8b0be5f95b942e1c86283930e9af24749e2f3132a43e30b5cb"
+          "sha256": "3f391d89ad1527504e0591af419d2a1e62b06212c815cf877e4152aee0fc7d18"
         },
         {
           "path": "payments-tax-refund-and-shopping/codex-wave39-s.v1.json",
@@ -3239,7 +3239,7 @@
             "official_fact": 10,
             "community_experience": 0
           },
-          "sha256": "36348505d5a7ec6a2d994822c1f9b604ae49bb6952d343b2cdf111ba6332b562"
+          "sha256": "2b73827a3362d41e14871800c29a6de67f2634e686dfca9637d82596bdae82c6"
         },
         {
           "path": "payments-tax-refund-and-shopping/codex-wave4-s.v1.json",
@@ -3251,7 +3251,7 @@
             "official_fact": 16,
             "community_experience": 0
           },
-          "sha256": "7aefd420a2f3d2146288f2b61309a4027dd6e8bb3b394dbc4e048e78d1b3b0dd"
+          "sha256": "18e5acfcbc097bde96eb16b459b5ec722d62e3ff277cb663f5cb60134bb46338"
         },
         {
           "path": "payments-tax-refund-and-shopping/codex-wave40-s.v1.json",
@@ -3263,7 +3263,7 @@
             "official_fact": 10,
             "community_experience": 0
           },
-          "sha256": "900a90410e079f6022649371ca6663306ea52efc4b0234d22ecddd0166ef9ed8"
+          "sha256": "a92ac70fbbb8d6cacdced7f1b0e6c8b568faa21895384bb7e8cc6620b49de5f2"
         },
         {
           "path": "payments-tax-refund-and-shopping/codex-wave42-s.v1.json",
@@ -3275,7 +3275,7 @@
             "official_fact": 10,
             "community_experience": 0
           },
-          "sha256": "ce98926f6891a99de1a673ab6abc894c893c8e6908862b553a23353ebec7538d"
+          "sha256": "3896ce15a25ef0767956a89e8ebd7252ec418dacc8e8a87fb72b31e522f807fd"
         },
         {
           "path": "payments-tax-refund-and-shopping/codex-wave5-s.v1.json",
@@ -3287,7 +3287,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "09aa0bb68ab77654f5cc80362fd470ac09bbd72135e53295fa805f119ec0f870"
+          "sha256": "75cbfabb162832eff9294055bec36fe883a0cb3eeda284bfc863b676bc473630"
         },
         {
           "path": "payments-tax-refund-and-shopping/codex-wave8-s.v1.json",
@@ -3299,7 +3299,7 @@
             "official_fact": 15,
             "community_experience": 0
           },
-          "sha256": "eec39c9d590bc5229b93a92f97237f6330c97226c8d0edab215cac207d6b00b5"
+          "sha256": "3936aeb21bf74f31f3942bec52d28857537c9bfdfc314a4d03a89f117e757f42"
         },
         {
           "path": "payments-tax-refund-and-shopping/codex-wave9-s.v1.json",
@@ -3311,7 +3311,7 @@
             "official_fact": 14,
             "community_experience": 0
           },
-          "sha256": "8ed3f8252c129ddf8d6584fcaba25a6b42dcbdbf6ad72f6b8eccf8b5f141d8e7"
+          "sha256": "b314540fae3eb9e1d78b1bc409a0c9a321c604d696e3d0cdc0d882a1e47588a7"
         },
         {
           "path": "payments-tax-refund-and-shopping/departure-tax-refund-instant-buy.v1.json",
@@ -3323,7 +3323,7 @@
             "official_fact": 11,
             "community_experience": 1
           },
-          "sha256": "3c5c3a14f5ae048566edaff1bc545d5744f72d0879f981e2ae22735e5845c232"
+          "sha256": "96153f6c4fd68206520c0eac9f9943b99001be93f4ce3a3d02b69009f5d7088f"
         },
         {
           "path": "payments-tax-refund-and-shopping/duty-free-and-hainan-offshore.v1.json",
@@ -3335,7 +3335,7 @@
             "official_fact": 10,
             "community_experience": 1
           },
-          "sha256": "0232376fac49677d4849d5f92f8662542508eb99abccb75d3337a5506905ba2c"
+          "sha256": "7fe1166d8ba49387097c8c2a9d7d2e294d6734ab6fc77208ba2da0fbe284351b"
         },
         {
           "path": "payments-tax-refund-and-shopping/mobile-pay-cards-and-atm-2026.v1.json",
@@ -3347,7 +3347,7 @@
             "official_fact": 11,
             "community_experience": 1
           },
-          "sha256": "1dd7a1746fb65ca27f39ad11e101f3ce73a55ca9bca32043a2f061295d6289f7"
+          "sha256": "2cf22f4b889156f790049fa79c823a9fb4bc7e5e45ae3e4f630dbe4911929dae"
         }
       ]
     },
@@ -3371,7 +3371,7 @@
             "official_fact": 25,
             "community_experience": 0
           },
-          "sha256": "eebca3ee53d5dcaec62a54bdacc2ae9f14c80477b25150c964aeafcbdf748172"
+          "sha256": "4ee736355e6e08e4ca006d19bad18b2a3af3e24af74b6fab10968b354eaa9684"
         },
         {
           "path": "policies-and-safety/codex-embassies-lost-passport-and-crisis-playbooks.v1.json",
@@ -3383,7 +3383,7 @@
             "official_fact": 33,
             "community_experience": 0
           },
-          "sha256": "7f0541cdbb1d09c6e451ab4de28ef51f375ee40f0c8a0b120c21daed4cf77cc6"
+          "sha256": "63c035d110dc562f2563b2c0d24eb3d477ba08897e2ef8511a483a0c9ec25717"
         },
         {
           "path": "policies-and-safety/codex-wave10-r.v1.json",
@@ -3395,7 +3395,7 @@
             "official_fact": 16,
             "community_experience": 0
           },
-          "sha256": "a4c0d19257e1e3d74b35962ee8679563b61038dc315041fe0f6ed967b85a4eb4"
+          "sha256": "254190cd1a3fe7f0c626a930ed8762d397d95982410b30688330afd85276ce6e"
         },
         {
           "path": "policies-and-safety/codex-wave14-r.v1.json",
@@ -3407,7 +3407,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "4ea7deb2a509b8fffa7a18d93d7cd125cf8be47bd08686d15b5ba1db4910d569"
+          "sha256": "1d2f27984723b2a9db8e5c16fd42fe47daddeb60661c0ee424cace16d113c959"
         },
         {
           "path": "policies-and-safety/codex-wave17-r.v1.json",
@@ -3419,7 +3419,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "f3fa4f8d85b32147bdcb616ab7b4df193fc62ddc941b5255d348cd9e110389d8"
+          "sha256": "06b7f199df15b0a4f296f4f632a6c0949fe558f8efd4141e8d9ada16a2a67ead"
         },
         {
           "path": "policies-and-safety/codex-wave20-r.v1.json",
@@ -3431,7 +3431,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "7fb96898be02013a9f05231f7ef8cedd963000e9a3717480d931ba71183c1286"
+          "sha256": "ab201794918801f3799e192114970f59afcfbb84151ec4cbb2a1666004317657"
         },
         {
           "path": "policies-and-safety/codex-wave31-r.v1.json",
@@ -3443,7 +3443,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "7f2cd18ced20273915aa914c378561421c56ac7f28de0e12ae54932e13a6d3c7"
+          "sha256": "72911bee02a630b5d5c8cfd189eddf034088cb1c62b92d2436fafc6a6802bf9f"
         },
         {
           "path": "policies-and-safety/codex-wave32-r.v1.json",
@@ -3455,7 +3455,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "5d819ac1bc701bda14f1042633b3fce928e55b92b7e13b31ec41e1d6b57c3122"
+          "sha256": "4e5759e4baf0c693c858630989c591cafab08b152f59e96b7ce5a5bb7492c41a"
         },
         {
           "path": "policies-and-safety/codex-wave6-r.v1.json",
@@ -3467,7 +3467,7 @@
             "official_fact": 14,
             "community_experience": 0
           },
-          "sha256": "89ea78bfaabb54c861926f8a7985e4b393bbfcf31bbd7858f0e4b833292cbd7f"
+          "sha256": "39b33dd542e9a2b3e63171e0e92bf6b9be2ec9f51b039bdbda6f08927293c462"
         },
         {
           "path": "policies-and-safety/customs-tax-refund-and-caac.v1.json",
@@ -3479,7 +3479,7 @@
             "official_fact": 10,
             "community_experience": 3
           },
-          "sha256": "fb7104158c87764221ef6f514e921f2bcd607319b259a78087db42e94c0c82c9"
+          "sha256": "4ff9f822b2fc2c4d39a2b4ae8d4786675182d4d2b76c4ad6d7890ae57c101df6"
         },
         {
           "path": "policies-and-safety/emergency-medical-and-embassies.v1.json",
@@ -3491,7 +3491,7 @@
             "official_fact": 15,
             "community_experience": 2
           },
-          "sha256": "821caf0ef593643a3da884e950c4db4fbd3eecb6da49257c3f9e82fc89807bfa"
+          "sha256": "e858c53f397d1d57e937306c05b5816eda64d0d73da7bf51d7d429f078a7782e"
         },
         {
           "path": "policies-and-safety/hsr-12306-passport-rules.v1.json",
@@ -3503,7 +3503,7 @@
             "official_fact": 10,
             "community_experience": 3
           },
-          "sha256": "28f68dbfdfa22b2e523be8777c088b3282c71282bc39f14b0bd2c9bae0ab33b3"
+          "sha256": "02b8f4dd51d4a6b423bd202d7fa3204548f796d8bfebbef57f5f0f7dd13aae9e"
         },
         {
           "path": "policies-and-safety/visa-free-and-transit-240h.v1.json",
@@ -3539,7 +3539,7 @@
             "official_fact": 13,
             "community_experience": 0
           },
-          "sha256": "c4f30d60e0fab0f9160ebf292da9aa4830d43c50101987d6743f8bfbee71b42e"
+          "sha256": "7d42b8a36d615f09adfa767a06113c08a6063b59471fe00c3e53050f7da39227"
         },
         {
           "path": "services-and-channels/codex-ext-r.v1.json",
@@ -3551,7 +3551,7 @@
             "official_fact": 28,
             "community_experience": 0
           },
-          "sha256": "973fbf00b3a3dc5894febc9ee77e2337e9548a04723747fd5a487ed0ab3441b5"
+          "sha256": "4d0702074124d09129213db40202a58d7790bb35727697846db23158fd46e1a8"
         },
         {
           "path": "services-and-channels/codex-luggage-laundry-and-on-trip-logistics.v1.json",
@@ -3563,7 +3563,7 @@
             "official_fact": 34,
             "community_experience": 2
           },
-          "sha256": "4cc2028029a8fed6a71772869822f0e5706bd157830eac2bda0e873a24e3f6ae"
+          "sha256": "5338be9d5bf5f305b9956797a2458a585c6c9d2e410c3ad86a1ad00e57a9cb89"
         },
         {
           "path": "services-and-channels/codex-visitor-apps-and-mini-programs.v1.json",
@@ -3575,7 +3575,7 @@
             "official_fact": 32,
             "community_experience": 0
           },
-          "sha256": "a4d7beeec2a3cd8dc6212b95a339defe1dddfe5b64faf6ca2f40519862629a3f"
+          "sha256": "19c661523b828039f73a0ac0e9421c68048d4c02fef11da6abf6bff38d37cb7a"
         },
         {
           "path": "services-and-channels/codex-wave10-f.v1.json",
@@ -3587,7 +3587,7 @@
             "official_fact": 16,
             "community_experience": 0
           },
-          "sha256": "591f3ff2d515a31797bde29cc3075154d67069b7564a0593fc79c387506cde91"
+          "sha256": "ce5f3dd7281fc6cedc3563ef50815b048966b1e77974f77818d3eab4fec6937b"
         },
         {
           "path": "services-and-channels/codex-wave12-r.v1.json",
@@ -3599,7 +3599,7 @@
             "official_fact": 15,
             "community_experience": 0
           },
-          "sha256": "b419e1331110482d8fbc9fb033ef3e81e70a24ebcd59f58b7c0f41afa3a646b1"
+          "sha256": "e0a344695b33320ab5de726081c259c7f20df1e6afa90105a2e560093ecf426f"
         },
         {
           "path": "services-and-channels/codex-wave13-r.v1.json",
@@ -3611,7 +3611,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "169cfe08091117c951e6475a72c2f1c03616388fd548742069dd2d0d941e5d7a"
+          "sha256": "5241a44b8dbe99b009eb407fd6f12da0ffde8b4063874b917dd2e0e4df783627"
         },
         {
           "path": "services-and-channels/codex-wave17-s.v1.json",
@@ -3623,7 +3623,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "6a4ab4658648c159bdc820a53e2f27fc1be2360c58880050d8587b2f1fd59672"
+          "sha256": "8bfb3e269db53140639dc589cf0ba9c2494bc1b9288dfa2c78e021698299cdf8"
         },
         {
           "path": "services-and-channels/codex-wave18-s.v1.json",
@@ -3635,7 +3635,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "d13331a8eabf76626ef1509e472c67befe28fe24c985ed979022e5e4bf6697b7"
+          "sha256": "f9c12b32a3246efdece525aee81088a866f3b041ac9f0a0c7a5008958228e725"
         },
         {
           "path": "services-and-channels/codex-wave19-r.v1.json",
@@ -3647,7 +3647,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "5424825cead0491c2db890f9c9c64805283b9dfd5dc0be347217215e8c052fbe"
+          "sha256": "7764027ad0b7311a703bebe78aca168ecedcc5401b71a93e7c274ba7849652c3"
         },
         {
           "path": "services-and-channels/codex-wave2-r.v1.json",
@@ -3659,7 +3659,7 @@
             "official_fact": 18,
             "community_experience": 0
           },
-          "sha256": "c417c5493faed1622fb7dd896c0feec7ad9bdbb30dfb3221b965d657667a2a19"
+          "sha256": "5e376e4fa2c685d9f2ccce3d28bfd19ef38cf5e9b182aff5c1ebb7142022ba50"
         },
         {
           "path": "services-and-channels/codex-wave224-f.v1.json",
@@ -3671,7 +3671,7 @@
             "official_fact": 3,
             "community_experience": 0
           },
-          "sha256": "59f39d49a28d436a7146e130fffa8761dd6d9983cdc785f8e28a52a3708a29df"
+          "sha256": "7dbe195a17b02935156a26dd400b950cadc35bd935cd1b4560fd2a7651aa53dd"
         },
         {
           "path": "services-and-channels/codex-wave224-s.v1.json",
@@ -3683,7 +3683,7 @@
             "official_fact": 3,
             "community_experience": 0
           },
-          "sha256": "b46de12f60a2a638cb750c770d65de0e593a81e985b0405986838875df63910c"
+          "sha256": "12f27335584b4eeacdc44ffff77151869833ecc79f4d095a7b5b4e26396dcf27"
         },
         {
           "path": "services-and-channels/codex-wave224-t.v1.json",
@@ -3695,7 +3695,7 @@
             "official_fact": 3,
             "community_experience": 0
           },
-          "sha256": "3e54a381bfc6aef3b9f3bc8b2daf68c2dd5442dfe81623a06cf659c579cdf388"
+          "sha256": "f60144adc17782e47c0fa9ca477c44e5ebde75ce9cd3825d858737eae078516a"
         },
         {
           "path": "services-and-channels/codex-wave225-f.v1.json",
@@ -3707,7 +3707,7 @@
             "official_fact": 3,
             "community_experience": 0
           },
-          "sha256": "aab896c130180dc57c03de56eac5377b6a3313e7e1ef1088b5818273532c8fdb"
+          "sha256": "cd4c3a4e8cb0aab76e06049adfefc219281b64a6bbb54f9da144a31a7b4db355"
         },
         {
           "path": "services-and-channels/codex-wave225-s.v1.json",
@@ -3719,7 +3719,7 @@
             "official_fact": 3,
             "community_experience": 0
           },
-          "sha256": "091ef5ddf39c7870dbff8350fe8fd94f9fe3e67c6fa7f659c96019d80a47671f"
+          "sha256": "0d58500901f55307852c53edf42a01db8c49ecf57c3d6175ce79ff2d812c03c4"
         },
         {
           "path": "services-and-channels/codex-wave225-t.v1.json",
@@ -3731,7 +3731,7 @@
             "official_fact": 3,
             "community_experience": 0
           },
-          "sha256": "cd0c718ce92b5ddc2978daa2a0d3aa44683f4b91e50ce5ecc104c150d7e90b7a"
+          "sha256": "9f36b71c6c39eeaa2d9b1e6d3a262e1e9fa16fed655ea8dbd22f08720cca95ea"
         },
         {
           "path": "services-and-channels/codex-wave226-f.v1.json",
@@ -3743,7 +3743,7 @@
             "official_fact": 3,
             "community_experience": 0
           },
-          "sha256": "deebffc9d8b0f07051be34fa573deb7db87753c45092e314e4945135f5d2f658"
+          "sha256": "fe9c1e38159fab8d49d1ec4536c9b22ad1278cd2efe43eac1f6e4e1715fc3b24"
         },
         {
           "path": "services-and-channels/codex-wave226-s.v1.json",
@@ -3755,7 +3755,7 @@
             "official_fact": 3,
             "community_experience": 0
           },
-          "sha256": "dc3383ab24c0d2f08c2b504611f5d9e536e88cd7774d04dc61212fb068415061"
+          "sha256": "87989b50d3d2ff109ae1d73b9c983323ad57223e388b241554034d6d4ea201de"
         },
         {
           "path": "services-and-channels/codex-wave226-t.v1.json",
@@ -3767,7 +3767,7 @@
             "official_fact": 3,
             "community_experience": 0
           },
-          "sha256": "4cf8d1cabe7f6f6d88814b7a14f178b1de990613397f0ee22de2fa777c7e4bdf"
+          "sha256": "35dc124bb4ba1c0ad8a6b461695fcaafb71e725624843ad368af8a83722aaf06"
         },
         {
           "path": "services-and-channels/codex-wave227-f.v1.json",
@@ -3791,7 +3791,7 @@
             "official_fact": 3,
             "community_experience": 0
           },
-          "sha256": "e5c4885056d844d7628d48ac8e4bf6d4a42c82f995938b4a13c6da5f71fba413"
+          "sha256": "23e478af57551c60af28f4d6ed9d8c67f1b3b1f89b0548bb70b15c3221897662"
         },
         {
           "path": "services-and-channels/codex-wave227-t.v1.json",
@@ -3803,7 +3803,7 @@
             "official_fact": 3,
             "community_experience": 0
           },
-          "sha256": "3d7f9bb610e9ef28fac1143fe9ae00cbacbf50ca04a5a5878293a6509ecdc098"
+          "sha256": "753448fde4eb23b2af7d45b69c3591441036bf92071aef4fef673e5549a748ee"
         },
         {
           "path": "services-and-channels/codex-wave228-s.v1.json",
@@ -3815,7 +3815,7 @@
             "official_fact": 2,
             "community_experience": 0
           },
-          "sha256": "e35c471e96e828bd21fda03bbd49366eb08280f2713840fe93e50e89c918eb42"
+          "sha256": "6ea58a27e59ecd7f916e65a1f97c640b39f2a3bc2cb6ec499aa828a7fa14f214"
         },
         {
           "path": "services-and-channels/codex-wave23-r.v1.json",
@@ -3827,7 +3827,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "ecd20ec5c25f3bf0e78b7e08ed5a61fec13561dde166a090d4f5ec1682a8407b"
+          "sha256": "c4c98ff8494c503de6c92bc3d6f81c1fe547a21102b4922683fa6108bb6ceaea"
         },
         {
           "path": "services-and-channels/codex-wave238-f.v1.json",
@@ -3839,7 +3839,7 @@
             "official_fact": 3,
             "community_experience": 0
           },
-          "sha256": "5801c92eeccb549709d893999b5200041da3939a7e79c68a4066490b44eb7485"
+          "sha256": "01bb77c36542ca048a34af84851e9386dd5b8aac8fff5b425c65096ca365d09b"
         },
         {
           "path": "services-and-channels/codex-wave239-f.v1.json",
@@ -3851,7 +3851,7 @@
             "official_fact": 3,
             "community_experience": 0
           },
-          "sha256": "1e6d0640c40ff6deb50792247e368c3a3d4c9017fe5036b9f908bae860819085"
+          "sha256": "ebc51e0b79443063b2303c3325c0c8b98851552d8a7b2286394abf3012873ada"
         },
         {
           "path": "services-and-channels/codex-wave24-r.v1.json",
@@ -3863,7 +3863,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "1d562835a70b6a34dd6eb9f764d44d11cebfd800d9b74da9b3827bf35616cd67"
+          "sha256": "a11a88ef741a1f6ab962eb4318a4f376291fe81a4a3c1268ced837c5ed3c06ee"
         },
         {
           "path": "services-and-channels/codex-wave248-f.v1.json",
@@ -3875,7 +3875,7 @@
             "official_fact": 2,
             "community_experience": 0
           },
-          "sha256": "4295f10c853382d2f3f82570503df0538d38d6072a8dcaede62117d57270cc29"
+          "sha256": "c0e0ad01bcfc38825cad77584aaa4cde5909c4b1d5d988bd2e353a41f82fef24"
         },
         {
           "path": "services-and-channels/codex-wave249-f.v1.json",
@@ -3887,7 +3887,7 @@
             "official_fact": 2,
             "community_experience": 0
           },
-          "sha256": "901ce39374984bd382708a0da13225e86b53bc97ea4357e5b848c91667739fd0"
+          "sha256": "70744a32855fe3ca2bb38397f5440b76d71b70a1a17987ad86aa3d57af01a04c"
         },
         {
           "path": "services-and-channels/codex-wave253-f.v1.json",
@@ -3899,7 +3899,7 @@
             "official_fact": 2,
             "community_experience": 0
           },
-          "sha256": "92852da28ecc0836448c7ebd7d2cf1a16c409e775bd80e5e5f55f5237bb0322a"
+          "sha256": "102a9c5192cd3883eb53a060ae0fdf70d495459fab0a64d71117eb7fb8c8de7a"
         },
         {
           "path": "services-and-channels/codex-wave26-r.v1.json",
@@ -3911,7 +3911,7 @@
             "official_fact": 14,
             "community_experience": 0
           },
-          "sha256": "de721e80ab09b527bf387147773f6620e54ccc369115d20d20fdba95dfb50411"
+          "sha256": "46d7fd2d5a49ddc5c92ffe4957964b9fbd21cf96818626a43a5c9b2517d798fb"
         },
         {
           "path": "services-and-channels/codex-wave26-s.v1.json",
@@ -3923,7 +3923,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "fbf2be5782142cf3ca9144bab66128b22bfbad68e0e8acea3367aba46c5582fb"
+          "sha256": "884da391e10f35b3b253db334d8ce3c229b8946a63687547c8f869c0b79998e6"
         },
         {
           "path": "services-and-channels/codex-wave27-r.v1.json",
@@ -3935,7 +3935,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "a96d6ed39825e0a2021a20caba29ce221bfbfb7561a87a3f063120e934362e9a"
+          "sha256": "6b492788b9170bf615a062e299de9eef56ed467cce079cfce88ca8af10e46a1f"
         },
         {
           "path": "services-and-channels/codex-wave3-r.v1.json",
@@ -3947,7 +3947,7 @@
             "official_fact": 16,
             "community_experience": 0
           },
-          "sha256": "2cd73cc06885884e78da28e22cbd5a97932740c6b67f36f860422174acc04d76"
+          "sha256": "7a4b4baecf2ea2747cb0363bf1cfa9850488cfd428d0df6d51343ce4595e7b79"
         },
         {
           "path": "services-and-channels/codex-wave30-r.v1.json",
@@ -3959,7 +3959,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "467bda61c0b4d1c8ef5c8939bf393b4acace0535b9316cd06d872d7d275c4d0c"
+          "sha256": "228ac6ef062f2565d17d648c20665016e0011585e5026278bec7abe2651d946a"
         },
         {
           "path": "services-and-channels/codex-wave34-r.v1.json",
@@ -3971,7 +3971,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "2ac6306b74643ac25be8d1fd166529a2d60b4a243c9f5afccca89b50cef944d9"
+          "sha256": "c280835976b8eca43e0af24b717599ee17190972cd77185990c8e7aa18fc8693"
         },
         {
           "path": "services-and-channels/codex-wave35-r.v1.json",
@@ -3983,7 +3983,7 @@
             "official_fact": 10,
             "community_experience": 0
           },
-          "sha256": "3aea5501589be3348c02659d505e760e22009aba365cc3939faddf20529b5258"
+          "sha256": "43327f677c5d5aadeb1d435d82516605c0554465249b5a3e32bc63cf3581e2bf"
         },
         {
           "path": "services-and-channels/codex-wave36-r.v1.json",
@@ -3995,7 +3995,7 @@
             "official_fact": 10,
             "community_experience": 0
           },
-          "sha256": "7147c6f6ab96dfae0744600a5e1930ba693f68da97c53e8dba51a192a503e618"
+          "sha256": "b3f661fec08741f1673654a997c9b57f9684d5d9af5e80b9eed4fc1054a70de7"
         },
         {
           "path": "services-and-channels/codex-wave38-r.v1.json",
@@ -4007,7 +4007,7 @@
             "official_fact": 6,
             "community_experience": 0
           },
-          "sha256": "2deaf199021c6b87c69ab49fa22df16a6762991ad4913089160b6470ab299398"
+          "sha256": "0a40c54d7e2e0ebd2e7c4a62a1e3a79904518f85fe9d81a666e7a85b3c13dc87"
         },
         {
           "path": "services-and-channels/codex-wave39-r.v1.json",
@@ -4019,7 +4019,7 @@
             "official_fact": 10,
             "community_experience": 0
           },
-          "sha256": "777863f9b1a3d6a02f6e50749690a8de9a93bce7d3e940a13e5c4ea515d41258"
+          "sha256": "71d546a44f57e62a8d88906ccbd48e00e50750f0315687c859b05ceb35b57241"
         },
         {
           "path": "services-and-channels/codex-wave40-r.v1.json",
@@ -4031,7 +4031,7 @@
             "official_fact": 10,
             "community_experience": 0
           },
-          "sha256": "067f93f733337f3ccdb1584d7336e8c7d13b3c641dd54415411e7c2399b040dc"
+          "sha256": "9e392066a1324bbbd25710bae562c0b3c76065ede887da3e7df5fa3d0889508d"
         },
         {
           "path": "services-and-channels/codex-wave42-r.v1.json",
@@ -4043,7 +4043,7 @@
             "official_fact": 10,
             "community_experience": 0
           },
-          "sha256": "71b54471f15b45d6bbe37d84a91ad6d9a7c35c849c7ad192310d256b51c11398"
+          "sha256": "c6b744450fb6eb81b4bb0793965fb65f5f481fef91c2b96d191ab93043b6a871"
         },
         {
           "path": "services-and-channels/codex-wave5-r.v1.json",
@@ -4055,7 +4055,7 @@
             "official_fact": 14,
             "community_experience": 0
           },
-          "sha256": "2a0035da718e48b3471e8ddf4a68558d0166ce59b17b7a0d5326ca413aeabef8"
+          "sha256": "808db560c651ab44c3dae8e426b99ca7e34c6db7a97afe35687b62b4b609a17d"
         },
         {
           "path": "services-and-channels/codex-wave9-r.v1.json",
@@ -4067,7 +4067,7 @@
             "official_fact": 14,
             "community_experience": 0
           },
-          "sha256": "b72d2527c1321524ff85cea47ddcd8f32c1421d283fbb5ae089070701f2ac992"
+          "sha256": "5fb71752b769a54c095d1dec5b9c35069843af7d86468e5783f5fb2a854d0927"
         },
         {
           "path": "services-and-channels/codex-wave90-r.v1.json",
@@ -4079,7 +4079,7 @@
             "official_fact": 8,
             "community_experience": 0
           },
-          "sha256": "de8ab81897465684e65cb4563fa45be33b10ba68edd73b081c06862262f2fb89"
+          "sha256": "c1d0363e234aa0825629ed170f20843764069dce0eb0704e929071f063f90a71"
         },
         {
           "path": "services-and-channels/codex-wave91-r.v1.json",
@@ -4091,7 +4091,7 @@
             "official_fact": 8,
             "community_experience": 0
           },
-          "sha256": "2ef8c5a19a04225891e70250e77bef025c0e849d76f8f36a2fc97bcaa1e1e850"
+          "sha256": "d911cda1fd0b48259cc4800695b03eb5cd2efd47d337990a0fe55f9f59cfd589"
         },
         {
           "path": "services-and-channels/codex-wave92-r.v1.json",
@@ -4103,7 +4103,7 @@
             "official_fact": 8,
             "community_experience": 0
           },
-          "sha256": "b4459577ea6306a0c64d045f7bb781d2782655a952902cac8707c15637ec8b82"
+          "sha256": "e5fb1ab5592fba3575021195c4b3280ca3e7d875f9c2daefab4b0b9202386201"
         },
         {
           "path": "services-and-channels/codex-wave93-r.v1.json",
@@ -4115,7 +4115,7 @@
             "official_fact": 8,
             "community_experience": 0
           },
-          "sha256": "cd7b11ce17ae8d6282c6978adb6f7e7ef412e010cea4d996d96e8b8fb1149192"
+          "sha256": "32f77e6b9ec19fe83bef1e86e98628378182a83372c768f781bf389dbeaf3a1d"
         },
         {
           "path": "services-and-channels/connectivity-esim-sim-and-plus86.v1.json",
@@ -4127,7 +4127,7 @@
             "official_fact": 8,
             "community_experience": 4
           },
-          "sha256": "2799b5808190bc912bcaa4c957cbcb2199d2a0c53eb2e2349a1fb50a1d15b0e0"
+          "sha256": "1238ccd54588dc98eb5a464288199a4e71139e7e9b95f2b04b45fe633348c8b6"
         },
         {
           "path": "services-and-channels/expat-banking-housing-registration.v1.json",
@@ -4139,7 +4139,7 @@
             "official_fact": 8,
             "community_experience": 4
           },
-          "sha256": "b799a20cd627c0e37eaac3127d1a0a0801c81985362ffd51f0eb61b80dc69467"
+          "sha256": "38994414427bb181d7c85e2cc8a820cd7b5d3dadadecc434561698b17249721c"
         },
         {
           "path": "services-and-channels/logistics-sf-luggage-and-mail.v1.json",
@@ -4151,7 +4151,7 @@
             "official_fact": 10,
             "community_experience": 2
           },
-          "sha256": "d5f9e144ea95851cc33e50ac3d6544cad8e5dbe2e9bdddac5b42e24753bfbaea"
+          "sha256": "3fa4a44fd72e6ad6c5357a9dd68f9770c325165de680342a8f2b7b04c0765be5"
         },
         {
           "path": "services-and-channels/payments-alipay-wechat-cards.v1.json",
@@ -4163,7 +4163,7 @@
             "official_fact": 8,
             "community_experience": 4
           },
-          "sha256": "1bd7493432269cb8f28d129a35467e52ad5315d258c299223abb42049310e350"
+          "sha256": "4e1d0438ed292da46591e96efebaf97c9b873fbd9fd54a2ecd17d6ad7708996a"
         }
       ]
     },
@@ -4187,7 +4187,7 @@
             "official_fact": 10,
             "community_experience": 2
           },
-          "sha256": "4aa1f4d4d0681545f850911886fde1cde40ae0fc22595e2789a4040aeb379a5e"
+          "sha256": "494b513156ce12b2e7665d903f7035353208ab7318b4dd53e5f084fdc27af931"
         },
         {
           "path": "sourcing-and-trade-fairs/codex-ext-s2.v1.json",
@@ -4199,7 +4199,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "0cd47c002ce38007d0e7b87cd58ecdc7e3136d4abb1f54f8624cf5a52465f9b5"
+          "sha256": "8c23f8c67d75e9b5b13802d1432a615e39a5ced4cf6c389ea292e1d431de4b25"
         },
         {
           "path": "sourcing-and-trade-fairs/codex-wave10-s.v1.json",
@@ -4223,7 +4223,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "056aceb568cd87977810f9cb4fd1b60194fa213bcf9308bdaa56c1b727f2a600"
+          "sha256": "daeb8af0525429685973310660abb59a399b0ab75f0fe99fa9874cd9c341921f"
         },
         {
           "path": "sourcing-and-trade-fairs/codex-wave6-s.v1.json",
@@ -4247,7 +4247,7 @@
             "official_fact": 10,
             "community_experience": 1
           },
-          "sha256": "3a15cbb31feb3f1d11de2666b28468754871d0b4128f11ffa4ad70c3879ab307"
+          "sha256": "b1a9c7121965b201179c58f0174edc76430c541a7883b73f178a3bc6560dea27"
         },
         {
           "path": "sourcing-and-trade-fairs/factory-visit-and-sourcing-pitfalls.v1.json",
@@ -4259,7 +4259,7 @@
             "official_fact": 9,
             "community_experience": 2
           },
-          "sha256": "c265f1713d5504e8eae99129f51254585f667b36bca54a7f9086a96afb7e6481"
+          "sha256": "342b8b029f5ade15e4c3a397094d38a3ab15ee31c05456b971f23786323d50fa"
         },
         {
           "path": "sourcing-and-trade-fairs/yiwu-and-legitimate-wholesale-hubs.v1.json",
@@ -4271,7 +4271,7 @@
             "official_fact": 10,
             "community_experience": 2
           },
-          "sha256": "b7bc5f9a44dd168315b0c67553234e0fea959a4b374d095c93880d4ed46a187a"
+          "sha256": "5d0a333de4de64e056e5468499c59a94c2592f92c01abaaa6d98c2f26f444c1b"
         }
       ]
     },
@@ -4427,7 +4427,7 @@
             "official_fact": 9,
             "community_experience": 2
           },
-          "sha256": "ac01a8733ab99b4e77cae3ea9855ab14661d4a7064bff9e8e8d33e213b28ced8"
+          "sha256": "1e5f1784542ac7f4df4a7fdceaf076c89467f3ad48ba296e961b235e4282317d"
         },
         {
           "path": "transport/airports-tier1-hubs.v1.json",
@@ -4439,7 +4439,7 @@
             "official_fact": 14,
             "community_experience": 1
           },
-          "sha256": "1d6c9f0c247c714790f3c7a76c159f57c24d3606b0d72e2ce632301c32afc9ae"
+          "sha256": "5702c40467b93abf9c4253d0ab4b2e761bdc90a5ac5d2ee474b8e46399f48160"
         },
         {
           "path": "transport/codex-cont-227-244.v1.json",
@@ -4451,7 +4451,7 @@
             "official_fact": 9,
             "community_experience": 0
           },
-          "sha256": "b77ccaeff06888c3a65353b0a56ead721560293e5facfb1fca6006da086276c0"
+          "sha256": "09dd93336fe4a25e181761e1100c67717caaa94d1922170b3f934d1d0dd13919"
         },
         {
           "path": "transport/codex-ext-t.v1.json",
@@ -4463,7 +4463,7 @@
             "official_fact": 26,
             "community_experience": 0
           },
-          "sha256": "64c81a2485f4f28049d07c7b6ee6ebc835076b8eabd968dba66701c086cd3a42"
+          "sha256": "fee004b850a298befb1355f7d63f1fb773d5103b1253c3f5de90e967a7246c89"
         },
         {
           "path": "transport/codex-wave12-t.v1.json",
@@ -4475,7 +4475,7 @@
             "official_fact": 16,
             "community_experience": 0
           },
-          "sha256": "43ce3103c53083ca09a1bd3ccb19441acc38c268cdf8b2c25baae10fd177f926"
+          "sha256": "22aa5badce216225cd0d75783a1785791e05abb27a626c42311683f702bc8338"
         },
         {
           "path": "transport/codex-wave13-t.v1.json",
@@ -4487,7 +4487,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "aa2663027d84b8f9f8bacde9c4c5fb342f061d45afe04341cb25454cc6df650d"
+          "sha256": "34f2b9d415faab801b12a1ad93e06eb4ce1b4742fdd3226da65e15bb70f5d0c0"
         },
         {
           "path": "transport/codex-wave14-t.v1.json",
@@ -4499,7 +4499,7 @@
             "official_fact": 13,
             "community_experience": 0
           },
-          "sha256": "f40e480356041e0e1f2b5edf263ef914a17add1ca43feafcea8c132222708c6a"
+          "sha256": "2ad793964a85211727481d7b7debcf02d2721008546893a73f8a85ae52c50c1f"
         },
         {
           "path": "transport/codex-wave16-t.v1.json",
@@ -4511,7 +4511,7 @@
             "official_fact": 11,
             "community_experience": 0
           },
-          "sha256": "3dd21682046f4ba9e74ce8abfab9abfbb1b47326cb4b45f1df58319a8d1e97f3"
+          "sha256": "7b0e0177d3cdbaac1f2b5fb71b2ae51f857f0fa2578e4c4ce98a08ff313828c1"
         },
         {
           "path": "transport/codex-wave17-t.v1.json",
@@ -4523,7 +4523,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "b1244ad5cb394562e1a7283d592229763eaad42eeae96a8b5de3409e378f38dd"
+          "sha256": "0ba5ca85f6f6190714124d95fc763b1b87c4cb15f1e79bdd37110956010741af"
         },
         {
           "path": "transport/codex-wave18-t.v1.json",
@@ -4535,7 +4535,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "276a15faf64cb18acd6dfeeafb08f07ba3b61ee2d93dfca7509c2fa23cb4144a"
+          "sha256": "3b05a2dd7802a1d24014ad08a9283a1e2f7963a940b9bbd5e199fda9b589caf3"
         },
         {
           "path": "transport/codex-wave19-t.v1.json",
@@ -4547,7 +4547,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "e8aa674c0c4770424937fb6b1ab3da88e752786e0c2ebc5a98c24906ce9306d0"
+          "sha256": "0c9d67af2f9faf321e2270cd6fa4a2c7a6bf1306a1529c1a11b2264bd8680798"
         },
         {
           "path": "transport/codex-wave2-t.v1.json",
@@ -4559,7 +4559,7 @@
             "official_fact": 16,
             "community_experience": 0
           },
-          "sha256": "0a916a1c889bf2dccef53ecce72d236af5d8fdd1288a78dd65d90aff46ca4f4e"
+          "sha256": "e5f5fdb6091c20dfd6f582fda543ac1eb63f3a742c30f79551b85e13cbda192d"
         },
         {
           "path": "transport/codex-wave216-f.v1.json",
@@ -4571,7 +4571,7 @@
             "official_fact": 3,
             "community_experience": 0
           },
-          "sha256": "16a2258da2f35071e4b8ce577c176b3598ff2baeacb046c615e197a41d35d7e4"
+          "sha256": "de6aab34e49557efe10710ab93abcca4c328d0541ec6009998ef081bea16ec96"
         },
         {
           "path": "transport/codex-wave216-s.v1.json",
@@ -4583,7 +4583,7 @@
             "official_fact": 2,
             "community_experience": 0
           },
-          "sha256": "bf6cf90a1b1bae294b8a3ea4d7e0c466f560ac6da14c178572c8c72e295d9189"
+          "sha256": "380a6ffdf583aa9fb77947db909c1a684e293ca09e931c8cf186e464ffe4afdd"
         },
         {
           "path": "transport/codex-wave216-t.v1.json",
@@ -4595,7 +4595,7 @@
             "official_fact": 3,
             "community_experience": 0
           },
-          "sha256": "1afc3521749df21bc15e102d276aa31f28efd305a550d20071f3d9548a5fc0f0"
+          "sha256": "62f07f566985b480c54593735f177043ce447e44228817dcbbbbbc05d02ec594"
         },
         {
           "path": "transport/codex-wave217-f.v1.json",
@@ -4607,7 +4607,7 @@
             "official_fact": 3,
             "community_experience": 0
           },
-          "sha256": "a9172de4012b5a66b4bb09606411071f0acb191a66530e5001a64347ed2d0a0f"
+          "sha256": "41e75f44efb066a7052e04742216a9224ccaf42f75575ab058755b6b218e6567"
         },
         {
           "path": "transport/codex-wave217-s.v1.json",
@@ -4619,7 +4619,7 @@
             "official_fact": 3,
             "community_experience": 0
           },
-          "sha256": "e0d0e5979c9de9fdd8854691b4367025f14cb21e386231801fd6b0ceeeb774c8"
+          "sha256": "13a583e6dd7c6af063fa52ff617fef63297bf54416d4efd2ad9e6594f35e94aa"
         },
         {
           "path": "transport/codex-wave217-t.v1.json",
@@ -4631,7 +4631,7 @@
             "official_fact": 3,
             "community_experience": 0
           },
-          "sha256": "bcc780b4b18844c79d45f132fba48b20e62c6e897bc0a2d0e0683ccb22bfaaad"
+          "sha256": "b810150574642089841a08c32eaf94c8e89be432229b63bc78b74eb82e9a2368"
         },
         {
           "path": "transport/codex-wave218-f.v1.json",
@@ -4643,7 +4643,7 @@
             "official_fact": 3,
             "community_experience": 0
           },
-          "sha256": "856959581f98b68199254546a3ee1ee6587c4ca3865713ba14c266bd2cdb0b81"
+          "sha256": "45e57bbab6fa2957f1efa9e393b846df94e8fe75e1a4e0721a31b92b7ee098d2"
         },
         {
           "path": "transport/codex-wave218-s.v1.json",
@@ -4655,7 +4655,7 @@
             "official_fact": 4,
             "community_experience": 0
           },
-          "sha256": "fdda2129386a8b3f10425eb48e69a7fe1c5073b4937ed3b907a1b720c3259a96"
+          "sha256": "8499ddbc92d6c2b1710278c88a2cdcdc71511cc6d1f07fa11419a12e0baf067f"
         },
         {
           "path": "transport/codex-wave218-t.v1.json",
@@ -4667,7 +4667,7 @@
             "official_fact": 3,
             "community_experience": 0
           },
-          "sha256": "a118d11b72750b29d91ea5bd6cd84be8cdfabdaf69ed90745fd589f8e45c8734"
+          "sha256": "5a6aafcb45709bd46135eb9642de03a30d0242ccfda51442d890594e182684a6"
         },
         {
           "path": "transport/codex-wave219-f.v1.json",
@@ -4679,7 +4679,7 @@
             "official_fact": 3,
             "community_experience": 0
           },
-          "sha256": "bd4eeb23be08dafc80050f44a713bc733130da08b34a9b0a7aa1aa389db5d78a"
+          "sha256": "eb3731615e22d1e156e3280a28f484d9b5472d5c4251bacb20db3009ec15859a"
         },
         {
           "path": "transport/codex-wave219-s.v1.json",
@@ -4691,7 +4691,7 @@
             "official_fact": 3,
             "community_experience": 0
           },
-          "sha256": "604ccfba4f16a97ab9d28181bc9295ed78bb467e7101aae5a92a948d03f17e00"
+          "sha256": "21db7cbbab26e38b4c4b43577805af4b0928a5ab2d5edc73ac4bfa1f7113df60"
         },
         {
           "path": "transport/codex-wave219-t.v1.json",
@@ -4703,7 +4703,7 @@
             "official_fact": 3,
             "community_experience": 0
           },
-          "sha256": "aa95c40ef2f452bd1fd4ee2f9a6e9bdc47ee70dbed705ab39acffd1dbbd9ce43"
+          "sha256": "24145d04b0c78d5e8ecb6c3ac4ed20ed137e9314b1c3bd18670972d3af4757c3"
         },
         {
           "path": "transport/codex-wave23-t.v1.json",
@@ -4715,7 +4715,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "b888a50dbabefe9ed933a97dc61337466895b13340dc78abd99704b47857c7b9"
+          "sha256": "9fcb32dbd9171d6f38beef93c5b3f42b8774ecdc42c9cd03fb0d3c9d66cbacf2"
         },
         {
           "path": "transport/codex-wave232-f.v1.json",
@@ -4727,7 +4727,7 @@
             "official_fact": 3,
             "community_experience": 0
           },
-          "sha256": "2ef048949df7b9523ce9b2b727d7a6d7231d5e8ad63799420e568573360d4055"
+          "sha256": "958b1655b438240d9b065beb81909e01cd37a3d4d4b9ebde69c2d3ad92be83de"
         },
         {
           "path": "transport/codex-wave232-s.v1.json",
@@ -4739,7 +4739,7 @@
             "official_fact": 2,
             "community_experience": 0
           },
-          "sha256": "fc637d742c06ffac3782878c75fa8dac8f3ebfd9089aeadf2a3bf70a4bb7525c"
+          "sha256": "a33c96ea97e0381fbe9546a0bcd62c004a21e91690d766fc34563edc6baf2021"
         },
         {
           "path": "transport/codex-wave232-t.v1.json",
@@ -4751,7 +4751,7 @@
             "official_fact": 3,
             "community_experience": 0
           },
-          "sha256": "7ec662181d9b019aa624604bdb29d89ffa34d5b3f6eef0a49aa44123247b7874"
+          "sha256": "fcabdd89b8981e8e0ed411988d64504e89c986abea6bb6522aecfeb03c56e837"
         },
         {
           "path": "transport/codex-wave234-s.v1.json",
@@ -4763,7 +4763,7 @@
             "official_fact": 2,
             "community_experience": 0
           },
-          "sha256": "5591c68ecb8d928cd0876ddd4d711e292b4934ccd52bc67e4f1ebfbdb68e776b"
+          "sha256": "8ce9ffc52a437de228e63b5eea7c6d8ed577c425a77128695fbd5cd8d676bf1e"
         },
         {
           "path": "transport/codex-wave235-s.v1.json",
@@ -4775,7 +4775,7 @@
             "official_fact": 2,
             "community_experience": 0
           },
-          "sha256": "c910187315376feab82f9f4228a5378ad6f3eea806f0e20007e7636006705c9b"
+          "sha256": "398265f0c3b0fa75a23d0bde77da0dc676c2c873ded9650bd01f5e37f607db38"
         },
         {
           "path": "transport/codex-wave236-t.v1.json",
@@ -4787,7 +4787,7 @@
             "official_fact": 3,
             "community_experience": 0
           },
-          "sha256": "389be96eef9a733dc001c79a87642f805528eb80877e2afc86bf45a4350d8f0d"
+          "sha256": "f4f0ac55ac117ca4c8169724309a020da4f89b841b5b4585e9c6fe23a7698312"
         },
         {
           "path": "transport/codex-wave240-t.v1.json",
@@ -4799,7 +4799,7 @@
             "official_fact": 2,
             "community_experience": 0
           },
-          "sha256": "9e0bb3c908e9544f202ff705327ae5a14021ab20d26d5d024caea084258707c7"
+          "sha256": "068dc3b1ba01ef4fcf9cc05479a2f81a156d05b643f64c91c1e96f66edae5aa8"
         },
         {
           "path": "transport/codex-wave241-t.v1.json",
@@ -4811,7 +4811,7 @@
             "official_fact": 3,
             "community_experience": 0
           },
-          "sha256": "e6d6437835eddc58bdb4580a6f09ab6bcfca9ffd56dc375e25f54117cebd093c"
+          "sha256": "821c0f5fdf8b97ea7d798de287f37d59417c3e4e19bd0b5b5d1a3f0445185ef9"
         },
         {
           "path": "transport/codex-wave242-t.v1.json",
@@ -4823,7 +4823,7 @@
             "official_fact": 3,
             "community_experience": 0
           },
-          "sha256": "29c47c00a1ea2e7e057b6fafd3cd50cf2fa80a1da9a77c306378093e8cfbdb2f"
+          "sha256": "987bbc7df476f79e43d79c1586aaa0ece5b5cd3eb7355cc62bd089c8bbb9696c"
         },
         {
           "path": "transport/codex-wave244-t.v1.json",
@@ -4835,7 +4835,7 @@
             "official_fact": 3,
             "community_experience": 0
           },
-          "sha256": "4d233fab9abe3dc6254d5bf196895e8c697b3bfb7a674871e6b2f2b74d9be3ea"
+          "sha256": "00c77193c44cd9320300bce0c5d1cf1a987ba59420dca998eb9197c5e44bcca8"
         },
         {
           "path": "transport/codex-wave245-t.v1.json",
@@ -4847,7 +4847,7 @@
             "official_fact": 3,
             "community_experience": 0
           },
-          "sha256": "873d99a9243e1c40c9ce1c3c9d33a7b8f7f8ba8af548334f1995c6ae96b9c947"
+          "sha256": "1e87fdecc73e70085221a812994126c6c560a1514acc019c80c8c54708a54086"
         },
         {
           "path": "transport/codex-wave246-t.v1.json",
@@ -4859,7 +4859,7 @@
             "official_fact": 2,
             "community_experience": 0
           },
-          "sha256": "facc15dc67518b4fe08baafc82f47dcaabbee345cd33637682794ebf82f0d411"
+          "sha256": "fc60964ecec175a0a0accb05ad416e09e1efd9b3cbd802ccddfa43db6ed12fe1"
         },
         {
           "path": "transport/codex-wave247-t.v1.json",
@@ -4871,7 +4871,7 @@
             "official_fact": 2,
             "community_experience": 0
           },
-          "sha256": "64a698d36aaa4c70ffb8654a963a3124d3c91592fb1973bc9159a1e3a685e577"
+          "sha256": "b0199bcf7007d19c114c2431f22111c528e663a2b5a332c98a8e7ba404fd622c"
         },
         {
           "path": "transport/codex-wave248-t.v1.json",
@@ -4883,7 +4883,7 @@
             "official_fact": 3,
             "community_experience": 0
           },
-          "sha256": "bad421dc47a3ca6c02e4233e47c8207143c4044c3f2cf1d05dab736f0fbf6969"
+          "sha256": "df26d015163f3dd58cda45d99e413b276e6707f67e0d523d180ad78c8e581e3f"
         },
         {
           "path": "transport/codex-wave249-t.v1.json",
@@ -4895,7 +4895,7 @@
             "official_fact": 2,
             "community_experience": 0
           },
-          "sha256": "d45f40aac66b5023a1de05d4ea008a0eb3e9732240c49e96555fd4c165661089"
+          "sha256": "48521ad258cc514c86c7d2aef7f6a7445ed18e373e99e8d52c4844a1cf5b3f45"
         },
         {
           "path": "transport/codex-wave251-t.v1.json",
@@ -4907,7 +4907,7 @@
             "official_fact": 2,
             "community_experience": 0
           },
-          "sha256": "f9a5fd6205fcc1ec83de4b6402318286e7b23c22b0617eeb0ba6ad2ad4093c74"
+          "sha256": "947d998a106a365b6b8d0cdec1020dd13414aecf1be207b6549e0753a8666243"
         },
         {
           "path": "transport/codex-wave252-t.v1.json",
@@ -4919,7 +4919,7 @@
             "official_fact": 2,
             "community_experience": 0
           },
-          "sha256": "781f19e183309c1dcab4877e3c94017effdb38bee7f108edf570616448448e7d"
+          "sha256": "e38ec5a27d68178460f774e9a01024aec5341faa8b1b520ab29db8b0d70f3f14"
         },
         {
           "path": "transport/codex-wave253-t.v1.json",
@@ -4931,7 +4931,7 @@
             "official_fact": 3,
             "community_experience": 0
           },
-          "sha256": "9fff0551232427629df08b42beafe8c14c6ca91e58e487fb2ccfb80fabde994a"
+          "sha256": "6fa1d282491303ff1f785e0154201176b2125b46df364d02d10e558937ae1ce6"
         },
         {
           "path": "transport/codex-wave26-t.v1.json",
@@ -4943,7 +4943,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "cf3939c2bfb5c27ba7bfed1aba6c4234ac6e8d1d224c36df09a908f4e2cddaf6"
+          "sha256": "295a867ef9e4a3f8823d2a66039550f92e68b315140dbd99111d9a33871d6b39"
         },
         {
           "path": "transport/codex-wave27-t.v1.json",
@@ -4955,7 +4955,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "d553a2d3b2fa726d67f29d2e77c7fd128ca365a616774720d725ed6f65e12dc9"
+          "sha256": "a0ef54808ad23823e66c2e32479e923b04b3ce79042969d14d419f681aaa61a1"
         },
         {
           "path": "transport/codex-wave28-t.v1.json",
@@ -4967,7 +4967,7 @@
             "official_fact": 11,
             "community_experience": 0
           },
-          "sha256": "168f1c26cbb3ba3f0b30ab275a4db9389cabe13255993bfd9cf149a1503004c6"
+          "sha256": "62161b92b4dd7c80aba2839cf020010279dde3777f12b6edc933060fadaf74c2"
         },
         {
           "path": "transport/codex-wave3-t.v1.json",
@@ -4979,7 +4979,7 @@
             "official_fact": 16,
             "community_experience": 0
           },
-          "sha256": "a09fa66ee516620d5790336cacc10249c13a3c601cfba8ca5d528f637d930d7f"
+          "sha256": "56dc03b9315524d968aa97c4f1fa7785c342422550b0c89688efb80573c3fd8e"
         },
         {
           "path": "transport/codex-wave30-t.v1.json",
@@ -4991,7 +4991,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "b553bb4060550c6eb151542507b8daa396140e96b4e64b333602d2d683784379"
+          "sha256": "c60fbcad5c97d01a953413a38eb7a82c65ab2588113f358ef774975e3d69e4dd"
         },
         {
           "path": "transport/codex-wave31-t.v1.json",
@@ -5003,7 +5003,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "dec7b0b5e0d6ccb4183fe108bcd32a6a2a3473c8e2462b39af61a19e31931f72"
+          "sha256": "256a6be7594ab6b4070adf1038f8dcab724fbf4e6e82a50262df18ba43f95f8b"
         },
         {
           "path": "transport/codex-wave32-t.v1.json",
@@ -5015,7 +5015,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "9f7862a56f7169425aef0f4b2b4644c1e7ce4c1008225270a4b09847f57508ce"
+          "sha256": "28204e01ff7c6e214e6c6ba7cbe33409c1c41e53a6b6aa536c07c77af1e9a590"
         },
         {
           "path": "transport/codex-wave34-t.v1.json",
@@ -5027,7 +5027,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "53b007c55dbdff681ec5c77585a53ef5aba17b75bf06de37f75ccd1d1cf7b156"
+          "sha256": "b748f9b3c5ecdea1207dc596174545dc014b96cc47f9631c9e2181a50a6f7902"
         },
         {
           "path": "transport/codex-wave35-t.v1.json",
@@ -5039,7 +5039,7 @@
             "official_fact": 10,
             "community_experience": 0
           },
-          "sha256": "e42d56ec0e08b28fe617633e676adafa27959f5de7d4692de59c88c93e7567bd"
+          "sha256": "da17660b3941de69b6cffc878e05c0e2b9809955016459575b66ba97b0479afa"
         },
         {
           "path": "transport/codex-wave36-t.v1.json",
@@ -5051,7 +5051,7 @@
             "official_fact": 10,
             "community_experience": 0
           },
-          "sha256": "03df8273df23e511964e705e2133535b15b83fae069a57db92b89beac4776e09"
+          "sha256": "2ad4e31a062ca5304c834d36d0165e396c687fcec2e5ea6247629a7f8eb893d1"
         },
         {
           "path": "transport/codex-wave38-t.v1.json",
@@ -5063,7 +5063,7 @@
             "official_fact": 10,
             "community_experience": 0
           },
-          "sha256": "84e3c97450978b4bfeec725542685389541b4b402182d5f69ed8f95bf4ff29ec"
+          "sha256": "952f6c6e14431ad776d6ce9224af42abbefab61fd296d1f42f99ff5d85277cc2"
         },
         {
           "path": "transport/codex-wave39-t.v1.json",
@@ -5075,7 +5075,7 @@
             "official_fact": 10,
             "community_experience": 0
           },
-          "sha256": "7b33f746c6421e2fa583f29478b89ed56d72529a97785813803de5089aab0e3f"
+          "sha256": "a48dc8b1164e2a7300ee1f70339272c69d9ae3ca9e45e9fd9c1fef9b1c3332f6"
         },
         {
           "path": "transport/codex-wave4-t.v1.json",
@@ -5087,7 +5087,7 @@
             "official_fact": 16,
             "community_experience": 0
           },
-          "sha256": "d6c248c4293468ab10341138fe513da715047275642e98efd3e2560f78f10d72"
+          "sha256": "8380b8f071084bdcfd46fc6a5107222612a8cfbaf88c987dd3d544f7ef9a24d8"
         },
         {
           "path": "transport/codex-wave40-t.v1.json",
@@ -5099,7 +5099,7 @@
             "official_fact": 10,
             "community_experience": 0
           },
-          "sha256": "4b2724e8de1d383d206b86a5b1499e6e642e3616aa525f7a543ae7f0f588b500"
+          "sha256": "4405a2592d08e83a9c3840ba2667e6af90effa1bfd7f39c015c2fce9c8f8bae4"
         },
         {
           "path": "transport/codex-wave42-t.v1.json",
@@ -5111,7 +5111,7 @@
             "official_fact": 10,
             "community_experience": 0
           },
-          "sha256": "3cc1ae241ce964b8b2b1802a65a516bcebd6af717e6736f4aa27f84bfddceb44"
+          "sha256": "e9e60eb2c4c689ab4783d54ac19b4ebbdfb639179811462dd871803454b65227"
         },
         {
           "path": "transport/codex-wave5-t.v1.json",
@@ -5123,7 +5123,7 @@
             "official_fact": 13,
             "community_experience": 0
           },
-          "sha256": "ba26775a0b78e82c779a4b82bb75c9661fa672fbca51d03b0b7d8967aba698a7"
+          "sha256": "7a0d610256a23f5c1fbee6f2d31830d042dad02c3e23a1c4da37d1ed733e3065"
         },
         {
           "path": "transport/codex-wave8-t.v1.json",
@@ -5135,7 +5135,7 @@
             "official_fact": 15,
             "community_experience": 0
           },
-          "sha256": "4a422b53fe335be7d70c94ab2b023d9925e530b5353a0df016c8e52db9f65af7"
+          "sha256": "4aa528e587eaa366e02a036964a529752813bfa5213e1cd7168b8413c397191a"
         },
         {
           "path": "transport/codex-wave9-t.v1.json",
@@ -5147,7 +5147,7 @@
             "official_fact": 14,
             "community_experience": 0
           },
-          "sha256": "f0216b6125e737363bb2d0df3f13b7cd5ce2421bfc1d9c2dfae4b895a7b677ce"
+          "sha256": "b78e1a176585ab64d14585fbe9e82a4186a4bb990c36566d7e991d7e43d2c6cd"
         },
         {
           "path": "transport/codex-wave90-h.v1.json",
@@ -5159,7 +5159,7 @@
             "official_fact": 8,
             "community_experience": 0
           },
-          "sha256": "d4ce8682acf82a8350894445b6ca23fd60dde2bb8f0e9e3d14f0e1b83102477a"
+          "sha256": "77600fabae8a6c5b2297ccb94db677edb5c9d5c9ed5d5d0bbc17df260386c9ee"
         },
         {
           "path": "transport/codex-wave90-s.v1.json",
@@ -5171,7 +5171,7 @@
             "official_fact": 8,
             "community_experience": 0
           },
-          "sha256": "f03354d49e299578770cf01cf309cbe1fc09addbfb26565bbf94b70d2e6e0e23"
+          "sha256": "daf3b5b12f71b3f7427f74e7057090253992e2e324f054b6015ff9ddd2562ff3"
         },
         {
           "path": "transport/codex-wave90-t.v1.json",
@@ -5183,7 +5183,7 @@
             "official_fact": 8,
             "community_experience": 0
           },
-          "sha256": "1a481ae54a325bb9d8ee8458cd51c098256058a382d8c84646f7f96a5bc74c4b"
+          "sha256": "5d85528ad8d7a71a4c65d7b4caf643bcf6cbcc7374a10e782c53c0da2310e4c0"
         },
         {
           "path": "transport/codex-wave91-h.v1.json",
@@ -5195,7 +5195,7 @@
             "official_fact": 8,
             "community_experience": 0
           },
-          "sha256": "1d4d32f13794b829c7988933af2596a4ba72c237e729bcef955660ae9e3acb03"
+          "sha256": "97993a23bd0b0d5a4c8011d7745a85a1ce92ebf0002cfc88f823a934eaab9ee0"
         },
         {
           "path": "transport/codex-wave91-s.v1.json",
@@ -5207,7 +5207,7 @@
             "official_fact": 8,
             "community_experience": 0
           },
-          "sha256": "f23b569eaf9af2418721338100ba545f8db3d336913cfe51946a23a0cefd187e"
+          "sha256": "67f53117faa463ec856ca9a7a4fcffba150d0454c01b90a40b5ebfd30bb328b4"
         },
         {
           "path": "transport/codex-wave91-t.v1.json",
@@ -5219,7 +5219,7 @@
             "official_fact": 8,
             "community_experience": 0
           },
-          "sha256": "540944158ef23b7192c72b259c6956b2d510196b3b33ce7397f9efbabd8fef23"
+          "sha256": "4a4e89658d1323f10e30f5d11c53a6b40e9e47119d36b0fde3935db344866487"
         },
         {
           "path": "transport/codex-wave92-f.v1.json",
@@ -5231,7 +5231,7 @@
             "official_fact": 8,
             "community_experience": 0
           },
-          "sha256": "c2b90e6a9ba913ab7e230489b41831c9db8cc32097e147f55f374143dd791f8c"
+          "sha256": "8d7432a0778b36022be4021829ec84280e48e889142cfb2fde55ad72004b6536"
         },
         {
           "path": "transport/codex-wave92-h.v1.json",
@@ -5243,7 +5243,7 @@
             "official_fact": 8,
             "community_experience": 0
           },
-          "sha256": "78c4a2f5d5d42e1a9e1488cae18ba9fefbea9dccb12098e7db44de69293143ac"
+          "sha256": "adf853d4593e1b0658fe2aea2fc04982368aeb12c95310914f884f0ee1208930"
         },
         {
           "path": "transport/codex-wave92-s.v1.json",
@@ -5255,7 +5255,7 @@
             "official_fact": 8,
             "community_experience": 0
           },
-          "sha256": "248607ad061693247aa7394ffcea0a3e468f9e80f1a034f3594952d782e49f24"
+          "sha256": "d4d63ec1b0c94685de1e408420989e53ae9a4d8040be28eba094e7bbb0af4a92"
         },
         {
           "path": "transport/codex-wave92-t.v1.json",
@@ -5267,7 +5267,7 @@
             "official_fact": 8,
             "community_experience": 0
           },
-          "sha256": "0654d67a6195f9a122fe714eb15844a6959a7c2e83fe6cc323115e945dc6fed1"
+          "sha256": "17746508f6c89dbb7e879a3e0fec7a01dfae02ddd01b6b56c520b5ec38143fe5"
         },
         {
           "path": "transport/codex-wave93-h.v1.json",
@@ -5279,7 +5279,7 @@
             "official_fact": 8,
             "community_experience": 0
           },
-          "sha256": "50eff69231af88bc4efde00da4266d64b6cb847e0293069dd55e89ecf81d72c4"
+          "sha256": "5f0eecb3ffcdfa44c0e38c240162738ee8d991fc68ab0109f80d61d13a6cdbea"
         },
         {
           "path": "transport/codex-wave93-s.v1.json",
@@ -5291,7 +5291,7 @@
             "official_fact": 8,
             "community_experience": 0
           },
-          "sha256": "12e757c38b338f6b81cdbecfa1b06ca8151b95e6f50e68ce97850d219f957d6f"
+          "sha256": "525e1b0ef64ee45dfdad0a0502012f699a7060e0ac926d8de243ed2ea7944730"
         },
         {
           "path": "transport/codex-wave93-t.v1.json",
@@ -5303,7 +5303,7 @@
             "official_fact": 8,
             "community_experience": 0
           },
-          "sha256": "333796c034c67d3242efe8956e9712c9d9dced4ff54757ae136cb4b244f1516d"
+          "sha256": "3d47c12b67dd339ac7383272d1a6c222bc2137d3b12ebc9d2c6809dc27469f68"
         },
         {
           "path": "transport/hsr-mega-stations-guide.v1.json",
@@ -5315,7 +5315,7 @@
             "official_fact": 12,
             "community_experience": 2
           },
-          "sha256": "9b3d29dfd17974642164eb08cca622c5b57a73060fe46512b69258c7b94ee357"
+          "sha256": "c2f29ee63fb68f6a8a09f5832a287976ab56eb06c977d0a708b0f2235622e447"
         },
         {
           "path": "transport/metro-didi-and-ferry.v1.json",
@@ -5327,7 +5327,7 @@
             "official_fact": 9,
             "community_experience": 3
           },
-          "sha256": "72e00a5bb3573bf76a95b1835d5013411d9b33340721ab171e731571f92e23ac"
+          "sha256": "bc3d13a296a708b4babf14a80a44bebe49e908cdddb7a3f81c3e6d2e564f359d"
         }
       ]
     },
@@ -5351,7 +5351,7 @@
             "official_fact": 11,
             "community_experience": 1
           },
-          "sha256": "4502170c4a4e0314dde7288027a3453942f917516f35de6a357cb6bbab498725"
+          "sha256": "afdf4e0b38ddf841e11d7136364e425a80f6a0fc154f5f1c06be8fc279523730"
         },
         {
           "path": "winter-ski-and-outdoor/codex-cont-227-244.v1.json",
@@ -5363,7 +5363,7 @@
             "official_fact": 4,
             "community_experience": 0
           },
-          "sha256": "f3217ed9bf0fef46352e1bfdb89c6e91ddb38bfcd0620fc98e00558231e28e16"
+          "sha256": "ea515f033bc7bb6a3bad8fa77a2db9e52b71d73e0d4d8af7fbb7b22f1b89357a"
         },
         {
           "path": "winter-ski-and-outdoor/codex-ext-r2.v1.json",
@@ -5375,7 +5375,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "99db0d0324654d0162a7a16907628ccfd74cd5fb0cf25e31a1ba6aa53aebbcd6"
+          "sha256": "f9b2d908032a1c77398bacd751f0ed0c40d63737e7329ba3a6f687f9f2fe512b"
         },
         {
           "path": "winter-ski-and-outdoor/codex-wave10-a.v1.json",
@@ -5399,7 +5399,7 @@
             "official_fact": 13,
             "community_experience": 0
           },
-          "sha256": "3c8abc124b33b3750f3b4592e21f74b6ad67ff81516e570849bda2ba5b95dad0"
+          "sha256": "631b0300a91ba08d3c5ae779dccaa67ad245dd705d6bbb4493fca0820fa67f4f"
         },
         {
           "path": "winter-ski-and-outdoor/codex-wave17-a.v1.json",
@@ -5411,7 +5411,7 @@
             "official_fact": 13,
             "community_experience": 0
           },
-          "sha256": "441f97a540afb80321dab1bcd1874408f5df7800a46d564b817597a829c9d94d"
+          "sha256": "29a2c1e972787b28790fd2418ac83b536152056b0daa14de6eb9982c0904e81b"
         },
         {
           "path": "winter-ski-and-outdoor/codex-wave20-a.v1.json",
@@ -5423,7 +5423,7 @@
             "official_fact": 11,
             "community_experience": 0
           },
-          "sha256": "f2d23e283afb156fcf90934790572bfdd300bb0b1323688fa0cfe36405835dd2"
+          "sha256": "2a807401b421a71d4806bc746bc8aa5b9300d04675e904b890fecb6bac12fccf"
         },
         {
           "path": "winter-ski-and-outdoor/codex-wave233-t.v1.json",
@@ -5435,7 +5435,7 @@
             "official_fact": 2,
             "community_experience": 0
           },
-          "sha256": "5f92c8b25e19db652b7394dcb1c4f91b9d39f082fd2d70cec2067c883ec42da4"
+          "sha256": "a0ae480bec2cee0d76f727691400163b357def0d4bb040b06b97e0df7a903a7c"
         },
         {
           "path": "winter-ski-and-outdoor/codex-wave234-t.v1.json",
@@ -5447,7 +5447,7 @@
             "official_fact": 3,
             "community_experience": 0
           },
-          "sha256": "ee7552880348847f094882422f0b5d73f2e523155068c167871996a57940795c"
+          "sha256": "238debdf32bd0d0fd5a7f2a3a92b4fe121f8cd704c7e091552b67e9ab0b18335"
         },
         {
           "path": "winter-ski-and-outdoor/codex-wave235-t.v1.json",
@@ -5459,7 +5459,7 @@
             "official_fact": 3,
             "community_experience": 0
           },
-          "sha256": "b56505ea8cf50e1edb6c669d157bda772c7212a6e9881df6d370855c7b9ed9df"
+          "sha256": "c1620f33dec0f2d63a120290e9de995a0b23979ef82e4b18f4e945036ad4582b"
         },
         {
           "path": "winter-ski-and-outdoor/codex-wave34-a.v1.json",
@@ -5471,7 +5471,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "b6f83ff7c54ddd298a4080f99f2327a5b4dbd551354d54781df7004761e22f93"
+          "sha256": "7d606c62388d49fa3402da1e11c5cc125a0fe461d8b56a2368cf0d368799a93f"
         },
         {
           "path": "winter-ski-and-outdoor/codex-wave40-a.v1.json",
@@ -5483,7 +5483,7 @@
             "official_fact": 11,
             "community_experience": 0
           },
-          "sha256": "fb5d426d9d11c337432164011449d970d76ac46440da0d35f64f4a432ebf9afb"
+          "sha256": "71b846aace828ebabfc632934be64730786b9153fee910336461a3c8f41d4bbb"
         },
         {
           "path": "winter-ski-and-outdoor/high-altitude-permits-and-outdoor-safety.v1.json",
@@ -5495,7 +5495,7 @@
             "official_fact": 10,
             "community_experience": 1
           },
-          "sha256": "f688fdb20831c04937d04d43cf8035195fe5a5545b974b3ba5878f33710bd252"
+          "sha256": "b97f29f7dcbf2104d5a439de49d8ef3aa7d8b1f09efe3ee964401388ad81065d"
         },
         {
           "path": "winter-ski-and-outdoor/premier-ski-resorts-north-and-xinjiang.v1.json",
@@ -5507,7 +5507,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "4af58cc3c4b578aa46cb7b37a113cf93b38d84cf6eee275056662ba590ddc1db"
+          "sha256": "188d50b66e40dbf9b0ea2f99d3f607380af439aca1cc152c01f98dcf4ebeb098"
         },
         {
           "path": "winter-ski-and-outdoor/seasonal-calendar-and-gear-logistics.v1.json",
@@ -5519,7 +5519,7 @@
             "official_fact": 10,
             "community_experience": 1
           },
-          "sha256": "927ebf785d2fd38a9a674dcc1b0a71a0d802c3f8cdc993d45dafe2d03ac1e498"
+          "sha256": "8a72fa4fc0bd2c17122e1b956bf559e8cd1b4a63b81162f11768301b43d7dcce"
         }
       ]
     }

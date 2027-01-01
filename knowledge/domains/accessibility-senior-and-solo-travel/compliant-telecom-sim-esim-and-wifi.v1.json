@@ -19,7 +19,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-02-27",
       "update_cadence": "monthly",
       "title_zh": "中国移动/中国联通/中国电信机场国际到达厅短期实名旅游电话卡（7/15/30 天套餐）办理指南",
       "title_en": "China Mobile, China Unicom & China Telecom Airport Short-Term Tourist SIM Cards (7/15/30-Day Plans)",
@@ -109,14 +109,7 @@
         "all_airports_24h_carrier_counter_open",
         "live_2026_package_gb_tiers"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "telecom.sim.passport-realname-registration-and-cancellation",
@@ -206,7 +199,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-02-27",
       "update_cadence": "monthly",
       "title_zh": "境外母国持牌运营商正规国际漫游方案（如 AT&T / T-Mobile 等）合规使用与资费核查",
       "title_en": "Licensed Home-Carrier International Roaming in China (e.g., AT&T, T-Mobile) — Compliant Connectivity & Cost Controls",
@@ -273,14 +266,7 @@
       "needs_recheck_fields": [
         "vodafone_telstra_exact_2026_daily_rates"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "telecom.esim.compliant-international-travel-esim-plans",
@@ -293,7 +279,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-02-27",
       "update_cadence": "monthly",
       "title_zh": "境外持牌运营商合规中国大陆数据漫游 eSIM（如香港 CMHK / 3HK 等）及实名与激活边界",
       "title_en": "Licensed Overseas Carrier Roaming eSIMs for China (e.g., CMHK, 3HK) — Compliance, HK OFCA Rules & Activation Limits",
@@ -368,14 +354,7 @@
       "needs_recheck_fields": [
         "exact_2026_gb_pricing_hkd"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "telecom.esim.device-compatibility-and-mainland-iphone",
@@ -388,7 +367,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-02-27",
       "update_cadence": "monthly",
       "title_zh": "赴华手机 eSIM 硬件兼容性与网络锁核查（含中国大陆版 iPhone eSIM 机型最新官方边界）",
       "title_en": "Smartphone eSIM Compatibility & Carrier-Lock Check (Including Updated 2025–2026 China Mainland iPhone eSIM Rules)",
@@ -454,14 +433,7 @@
       "needs_recheck_fields": [
         "android_regional_esim_model_matrix_exhaustive"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-02-27",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "telecom.wifi.airport-and-rail-station-free-wifi-sms",
@@ -478,7 +450,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "中国主要国际机场与高铁站免费公共 Wi-Fi 实名认证：护照拍照/自助取号机与短信验证码痛点破解",
       "title_en": "Free Airport & High-Speed Rail Wi-Fi in China — Passport Photo Auth, Self-Service Kiosks & SMS Workarounds",
@@ -552,14 +524,7 @@
       "needs_recheck_fields": [
         "can_and_tfu_exact_2026_ssids"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "telecom.wifi.hotel-cafe-wifi-and-sms-otp-workarounds",
@@ -652,7 +617,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "+86 手机号 vs 境外手机号/邮箱在铁路 12306 注册、护照核验与乘车通知中的真实差异",
       "title_en": "+86 vs. Foreign Number / Email on China Railway 12306 — Registration, Verification & Ticket Alerts",
@@ -718,14 +683,7 @@
       "needs_recheck_fields": [
         "12306_direct_visa_mastercard_checkout_parity"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     },
     {
       "id": "telecom.number.plus86-vs-foreign-number-didi-and-ridehailing",
@@ -738,7 +696,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "滴滴独立App境外手机号注册与上车点核实",
       "title_en": "DiDi App Registration with an Overseas Phone Number",
@@ -794,10 +752,10 @@
       "ttl_tier": "semi_stable",
       "ttl_governance": {
         "tier": "semi_stable",
-        "policy_days": 150,
+        "policy_days": 90,
         "original_expires_on": "2027-03-29",
         "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+        "reason": "Operational baseline in accessibility_senior_solo (90d cadence-bounded TTL)"
       }
     },
     {
@@ -887,7 +845,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "+86 手机号 vs 境外手机号在支付宝/微信外卡绑卡与核心景区/博物馆预约中的真实差异",
       "title_en": "+86 vs. Foreign Phone Number for Alipay/WeChat Pay Foreign Cards & Major Museum/Attraction Reservations",
@@ -957,14 +915,7 @@
       "needs_recheck_fields": [
         "provincial_museums_accepting_email_only_pct"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "volatile_s1"
     },
     {
       "id": "telecom.community.dual-sim-best-practice-for-foreign-visitors",
@@ -1049,7 +1000,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-30",
-      "expires_on": "2027-05-29",
+      "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "外籍旅客赴华行前通信与基础应用核查清单",
       "title_en": "Pre-travel Connectivity and App Checklist for China",
@@ -1108,10 +1059,10 @@
       "ttl_tier": "semi_stable",
       "ttl_governance": {
         "tier": "semi_stable",
-        "policy_days": 150,
+        "policy_days": 90,
         "original_expires_on": "2027-03-29",
         "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
+        "reason": "Operational baseline in accessibility_senior_solo (90d cadence-bounded TTL)"
       }
     },
     {
@@ -1126,7 +1077,7 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-05-28",
+      "expires_on": "2027-03-29",
       "update_cadence": "quarterly",
       "title_zh": "北京（PEK/PKX）与上海（PVG）国际机场外籍入境「一站式综合服务中心」通信/支付/交通协同办理",
       "title_en": "Beijing (PEK/PKX) & Shanghai (PVG) Airport One-Stop Foreign Arrival Service Centers — SIM, Wi-Fi, Payment & Transit",
@@ -1195,14 +1146,7 @@
       "needs_recheck_fields": [
         "pvg_t1_and_pek_t2_exact_24h_staffing_hours"
       ],
-      "ttl_tier": "semi_stable",
-      "ttl_governance": {
-        "tier": "semi_stable",
-        "policy_days": 150,
-        "original_expires_on": "2027-03-29",
-        "adjusted_on": "2027-01-01",
-        "reason": "Operational baseline in accessibility_senior_solo (150d TTL)"
-      }
+      "ttl_tier": "semi_stable"
     }
   ]
 }
