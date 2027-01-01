@@ -1,3 +1,4 @@
+import Darwin
 import Foundation
 import Testing
 @testable import CJLioUser
@@ -16,16 +17,31 @@ import Testing
     private actor ControlledMediaTransport: LioCallLioTransportClient {
         var ticketResult: Result<LioCallLioSessionTicket, Error>
         var autoEmitConnected: Bool
+        var audioSendDelayMs: UInt64 = 0
         var sentControls: [LioCallLioControlSignal] = []
         var sentAudioChunks: [Data] = []
+        var sentTimeline: [String] = []
         var commitCount: Int = 0
         var interruptCount: Int = 0
         var disconnectReasons: [LioCallLioEndReason] = []
         private var continuation: AsyncStream<LioCallLioTransportEvent>.Continuation?
 
-        init(ticketResult: Result<LioCallLioSessionTicket, Error>, autoEmitConnected: Bool = false) {
+        init(
+            ticketResult: Result<LioCallLioSessionTicket, Error>,
+            autoEmitConnected: Bool = false,
+            audioSendDelayMs: UInt64 = 0
+        ) {
             self.ticketResult = ticketResult
             self.autoEmitConnected = autoEmitConnected
+            self.audioSendDelayMs = audioSendDelayMs
+        }
+
+        func setTicketResult(_ next: Result<LioCallLioSessionTicket, Error>) {
+            ticketResult = next
+        }
+
+        func setAutoEmitConnected(_ enabled: Bool) {
+            autoEmitConnected = enabled
         }
 
         func requestTicket(_ request: LioCallLioTicketRequest) async throws -> LioCallLioSessionTicket {
@@ -45,12 +61,13 @@ import Testing
             continuation?.yield(event)
         }
 
-        func emitServerJSON(_ object: [String: Any], ticket: LioCallLioSessionTicket) throws {
+        func emitServerJSON(_ object: [String: Any], ticket: LioCallLioSessionTicket, language: LioLanguage = .english) throws {
             let data = try JSONSerialization.data(withJSONObject: object)
             let events = LioCallLioLiveTransportClient.parseIncomingEvents(
                 data,
                 defaultTrack: ticket.track,
-                defaultSessionID: ticket.sessionID
+                defaultSessionID: ticket.sessionID,
+                language: language
             )
             for event in events {
                 continuation?.yield(event)
@@ -62,17 +79,23 @@ import Testing
         }
 
         func sendAudioPCM16(_ pcm16Data: Data) async {
+            if audioSendDelayMs > 0 {
+                try? await Task.sleep(for: .milliseconds(Int(audioSendDelayMs)))
+            }
             sentAudioChunks.append(pcm16Data)
+            sentTimeline.append("append:\(pcm16Data.count)")
             sentControls.append(.audioAppend(pcm16Base64: LioCallLioPCM16Codec.encodeBase64(pcm16Data)))
         }
 
         func commitAudio() async {
             commitCount += 1
+            sentTimeline.append("commit")
             sentControls.append(.audioCommit)
         }
 
         func interruptAudio() async {
             interruptCount += 1
+            sentTimeline.append("interrupt")
             sentControls.append(.audioInterrupt)
         }
 
@@ -82,9 +105,29 @@ import Testing
             continuation = nil
         }
 
-        func stats() -> (audioChunks: Int, commits: Int, interrupts: Int, controls: [LioCallLioControlSignal]) {
-            (sentAudioChunks.count, commitCount, interruptCount, sentControls)
+        func stats() -> (
+            audioChunks: Int,
+            commits: Int,
+            interrupts: Int,
+            controls: [LioCallLioControlSignal],
+            timeline: [String],
+            disconnects: [LioCallLioEndReason]
+        ) {
+            (sentAudioChunks.count, commitCount, interruptCount, sentControls, sentTimeline, disconnectReasons)
         }
+    }
+
+    private actor SpyLiveActivityRuntime: LioCallLioLiveActivityRuntime {
+        var starts: Int = 0
+        var ends: Int = 0
+
+        func start(snapshot: LioCallLioLiveActivitySnapshot) async -> Bool {
+            starts += 1
+            return true
+        }
+        func update(snapshot: LioCallLioLiveActivitySnapshot) async {}
+        func end() async { ends += 1 }
+        func counts() -> (starts: Int, ends: Int) { (starts, ends) }
     }
 
     private final class MockTicketURLProtocol: URLProtocol, @unchecked Sendable {
@@ -813,5 +856,431 @@ import Testing
                 #expect(!LioCallLioCompliance.containsForbiddenCopy(msg))
             }
         }
+    }
+
+    // MARK: - 6. Review Regressions (P0-1, P0-2, P1-1..P1-4, P2-1..P2-3)
+
+    @Test @MainActor func p0_1_deniedMicrophoneAndAudioEngineFailureNeverConnectOrBill() async throws {
+        // 1. Denied microphone permission fails BEFORE requesting ticket, 0s billed, SOS still open!
+        let ticket = Self.makeValidCloudTicket(remainingSeconds: 120)
+        let deniedHardware = LioCallLioNoopAudioHardwareController()
+        deniedHardware.simulatedMicrophonePermissionGranted = false
+        let deniedTransport = ControlledMediaTransport(ticketResult: .success(ticket), autoEmitConnected: true)
+        let deniedEngine = LioCallLioEngine(
+            initialWallet: LioCallLioWalletSnapshot(freeSeconds: 120),
+            transport: deniedTransport,
+            audioHardware: deniedHardware,
+            enableLiveTimer: false,
+            registerWithCoordinator: false
+        )
+
+        await deniedEngine.startCall(language: .chinese)
+        #expect(deniedHardware.permissionRequestCount == 1)
+        #expect(deniedEngine.connectionState == .failed(.microphonePermissionDenied))
+        #expect(!deniedEngine.hasConnectedMediaSession)
+        #expect(!deniedHardware.isSessionActive)
+        #expect(deniedEngine.statusBannerMessage == LioCallLioMediaCopy.connectionFailedMicrophone.text(.chinese))
+        #expect(deniedEngine.isSOSAvailable)
+
+        await deniedEngine.advanceSecond(isSpeechDetected: true, ambientDBSPL: 55.0)
+        #expect(deniedEngine.elapsedSeconds == 0)
+        #expect(deniedEngine.wallet.totalRemainingSeconds == 120)
+        #expect(await deniedEngine.endCall(reason: .userHangup) == nil)
+
+        // 2. AVAudioEngine start failure MUST fail closed (never stay `.connected`, disconnects transport & ends Live Activity)!
+        let brokenHardware = LioCallLioNoopAudioHardwareController()
+        brokenHardware.simulatedAudioEngineStartSucceeds = false
+        let brokenTransport = ControlledMediaTransport(ticketResult: .success(ticket), autoEmitConnected: true)
+        let spyLA = SpyLiveActivityRuntime()
+        let brokenEngine = LioCallLioEngine(
+            initialWallet: LioCallLioWalletSnapshot(freeSeconds: 120),
+            transport: brokenTransport,
+            audioHardware: brokenHardware,
+            liveActivity: LioCallLioLiveActivityController(runtime: spyLA, isFeatureEnabled: { true }),
+            enableLiveTimer: false,
+            registerWithCoordinator: false
+        )
+
+        await brokenEngine.startCall(language: .english)
+        try await Task.sleep(for: .milliseconds(25))
+        #expect(brokenEngine.connectionState == .failed(.networkFailed))
+        #expect(!brokenEngine.hasConnectedMediaSession)
+        #expect(!brokenHardware.isSessionActive)
+        #expect(!(await brokenTransport.stats()).disconnects.isEmpty)
+        #expect((await spyLA.counts()).ends >= 1)
+
+        await brokenEngine.advanceSecond(isSpeechDetected: true, ambientDBSPL: 55.0)
+        #expect(brokenEngine.elapsedSeconds == 0)
+        #expect(brokenEngine.wallet.totalRemainingSeconds == 120)
+    }
+
+    @Test @MainActor func p0_2_mutedHardwareGateZeroLeakAndStrictSerialFIFOUplinkBeforeCommit() async throws {
+        let ticket = Self.makeValidCloudTicket(remainingSeconds: 300)
+        // Deliberate async send delay on audio chunks to prove serial FIFO prevents `audio.commit` from racing ahead!
+        let transport = ControlledMediaTransport(
+            ticketResult: .success(ticket),
+            autoEmitConnected: true,
+            audioSendDelayMs: 12
+        )
+        let hardware = LioCallLioNoopAudioHardwareController()
+        let engine = LioCallLioEngine(
+            initialWallet: LioCallLioWalletSnapshot(freeSeconds: 300),
+            transport: transport,
+            audioHardware: hardware,
+            enableLiveTimer: false,
+            registerWithCoordinator: false
+        )
+
+        await engine.startCall(language: .english)
+        #expect(hardware.isUplinkCaptureEnabled == true)
+
+        // 1. Mute closes hardware capture gate and clears any partial buffered bytes -> ZERO muted leak on unmute!
+        hardware.simulateUplinkPCM16(Data(repeating: 0xAA, count: 600)) // partial < 1280
+        #expect(hardware.uplinkBufferedBytes == 600)
+        engine.toggleMute()
+        #expect(hardware.isUplinkCaptureEnabled == false)
+        #expect(hardware.uplinkBufferedBytes == 0)
+
+        // Feeding audio while muted MUST drop at hardware gate with 0 bytes buffered!
+        hardware.simulateUplinkPCM16(Data(repeating: 0xBB, count: 1_280))
+        hardware.simulateUplinkPCM16(Data(repeating: 0xCC, count: 500))
+        #expect(hardware.uplinkBufferedBytes == 0)
+        #expect(engine.uplinkChunksSentCount == 0)
+        engine.toggleMute()
+
+        // 2. Switch to PTT: pressing opens gate, releasing drains remainder and sends `append -> append -> commit` strictly in FIFO order!
+        engine.setPickupMode(.holdToTalk)
+        #expect(hardware.isUplinkCaptureEnabled == false)
+        hardware.simulateUplinkPCM16(Data(repeating: 0xDD, count: 900))
+        #expect(hardware.uplinkBufferedBytes == 0)
+
+        engine.setHoldToTalkPressed(true)
+        #expect(hardware.isUplinkCaptureEnabled == true)
+        hardware.simulateUplinkPCM16(Data(repeating: 0x01, count: 1_280))
+        hardware.simulateUplinkPCM16(Data(repeating: 0x02, count: 1_280))
+        hardware.simulateUplinkPCM16(Data(repeating: 0x03, count: 440))
+        engine.setHoldToTalkPressed(false)
+        #expect(hardware.isUplinkCaptureEnabled == false)
+        #expect(hardware.uplinkBufferedBytes == 0)
+
+        for _ in 0..<50 {
+            if (await transport.stats()).commits >= 1 { break }
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        let stats = await transport.stats()
+        #expect(stats.timeline == ["append:1280", "append:1280", "append:440", "commit"])
+
+        _ = await engine.endCall(reason: .userHangup)
+    }
+
+    @Test @MainActor func p1_1_insufficientBalanceZerosWalletAndRetrySyncsServerRemainingSeconds() async throws {
+        // 1. Default wallet (300s) receiving 402 / insufficientBalance MUST zero to 00:00 (never leave 05:00!)
+        let transport = ControlledMediaTransport(
+            ticketResult: .failure(LioCallLioTransportError.insufficientBalance),
+            autoEmitConnected: true
+        )
+        let hardware = LioCallLioNoopAudioHardwareController()
+        let engine = LioCallLioEngine(
+            transport: transport,
+            audioHardware: hardware,
+            enableLiveTimer: false,
+            registerWithCoordinator: false
+        )
+
+        await engine.startCall(language: .english)
+        #expect(engine.connectionState == .failed(.insufficientBalance))
+        #expect(engine.billingState == .exhausted)
+        #expect(engine.wallet.totalRemainingSeconds == 0)
+        #expect(engine.formattedRemainingMinutes == "00:00")
+
+        // 2. Retrying after server tops up syncs the REAL server `remaining_seconds` (145s, not stale 300s!)
+        await transport.setTicketResult(.success(Self.makeValidCloudTicket(remainingSeconds: 145)))
+        await engine.retryConnection()
+        #expect(engine.connectionState == .connected)
+        #expect(engine.wallet.totalRemainingSeconds == 145)
+        #expect(engine.formattedRemainingMinutes == "02:25")
+
+        _ = await engine.endCall(reason: .userHangup)
+    }
+
+    @Test @MainActor func p1_2_handsFreeDebouncedBargeInImmediateStandbyWakeAndAnonymousDownlinkIsolation() async throws {
+        let ticket = Self.makeValidCloudTicket(remainingSeconds: 300)
+        let transport = ControlledMediaTransport(ticketResult: .success(ticket), autoEmitConnected: true)
+        let hardware = LioCallLioNoopAudioHardwareController()
+        let engine = LioCallLioEngine(
+            initialWallet: LioCallLioWalletSnapshot(freeSeconds: 300),
+            transport: transport,
+            audioHardware: hardware,
+            enableLiveTimer: false,
+            registerWithCoordinator: false
+        )
+
+        await engine.startCall(language: .english)
+
+        // 1. Immediate standby wake on hands-free speech (zero 1s timer lag!)
+        await engine.handleTransportEvent(.standbyEntered(halfRate: true))
+        #expect(engine.billingState == .halfRateStandby)
+        #expect(hardware.isUplinkCaptureEnabled == false)
+        hardware.simulateLiveAudioMetrics(isSpeechDetected: true, ambientDBSPL: 60.0)
+        #expect(engine.billingState == .active)
+        #expect(!engine.showsStandbyBanner)
+        #expect(hardware.isUplinkCaptureEnabled == true)
+
+        // 2. Play anonymous (`response_id == nil`) downlink audio -> Lio is speaking
+        let audioBytes = Data(repeating: 0x55, count: 1_920)
+        let b64 = LioCallLioPCM16Codec.encodeBase64(audioBytes)
+        try await transport.emitServerJSON(["type": "audio.delta", "pcm16_b64": b64, "sample_rate": 24_000], ticket: ticket)
+        try await Task.sleep(for: .milliseconds(20))
+        #expect(engine.avatarState == .speaking)
+        #expect(hardware.acceptedDownlinkChunks.count == 1)
+
+        // Soft ambient speech (60 dB) or 2 high spikes MUST NOT interrupt Lio (debounce + SNR protection!)
+        hardware.simulateLiveAudioMetrics(isSpeechDetected: true, ambientDBSPL: 60.0)
+        hardware.simulateLiveAudioMetrics(isSpeechDetected: true, ambientDBSPL: 74.0)
+        hardware.simulateLiveAudioMetrics(isSpeechDetected: true, ambientDBSPL: 75.0)
+        #expect(engine.avatarState == .speaking)
+        #expect(hardware.interruptCount == 0)
+
+        // 3rd consecutive high-SNR near-field speech frame triggers clean barge-in!
+        hardware.simulateLiveAudioMetrics(isSpeechDetected: true, ambientDBSPL: 76.0)
+        try await Task.sleep(for: .milliseconds(25))
+        #expect(engine.avatarState == .listening)
+        #expect(hardware.interruptCount == 1)
+        #expect((await transport.stats()).interrupts == 1)
+
+        // Late anonymous (`response_id == nil`) stale chunk MUST be dropped after local barge-in!
+        try await transport.emitServerJSON(["type": "audio.delta", "pcm16_b64": b64, "sample_rate": 24_000], ticket: ticket)
+        try await Task.sleep(for: .milliseconds(20))
+        #expect(hardware.acceptedDownlinkChunks.count == 1)
+        #expect(hardware.downlinkQueue.droppedStaleFramesCount == 1)
+
+        // Once server signals next turn (`avatar.state == .speaking` or `audio.clear`), anonymous audio plays again!
+        await engine.handleTransportEvent(.avatarStateChanged(.speaking))
+        try await transport.emitServerJSON(["type": "audio.delta", "pcm16_b64": b64, "sample_rate": 24_000], ticket: ticket)
+        try await Task.sleep(for: .milliseconds(20))
+        #expect(hardware.acceptedDownlinkChunks.count == 2)
+
+        _ = await engine.endCall(reason: .userHangup)
+    }
+
+    @Test func p1_3_eightLanguageBookingAndTripDraftLocalizationAndRecheckOverridesReleaseWindow() throws {
+        // 1. `zh` booking_rule_card with `not_required`, Tuesday closure, public holidays open -> ZERO English weekdays!
+        let zhBooking = try #require(LioCallLioLiveTransportClient.parseVisualCard([
+            "block_kind": "booking_rule_card",
+            "rule_id": "shanghai.shanghai-museum-east",
+            "venue_name": "上海博物馆东馆",
+            "requirement": "not_required",
+            "closed_weekdays": ["tuesday"],
+            "open_on_public_holidays": true,
+            "official_only": true,
+            "recheck_required": false,
+        ], language: .chinese))
+        if case let .attractionTicket(_, _, releaseWindow, officialNote, _) = zhBooking {
+            #expect(releaseWindow.contains("常规入馆免预约"))
+            #expect(releaseWindow.contains("周二"))
+            #expect(!releaseWindow.localizedCaseInsensitiveContains("tuesday"))
+            #expect(releaseWindow.contains("法定节假日照常开放"))
+            #expect(officialNote.contains("特展项目仅支持官方渠道预约"))
+        } else {
+            Issue.record("Expected attractionTicket for zh")
+        }
+
+        // 2. `fr` booking_rule_card & trip_draft_card localized in French!
+        let frBooking = try #require(LioCallLioLiveTransportClient.parseVisualCard([
+            "block_kind": "booking_rule_card",
+            "rule_id": "beijing.palace-museum",
+            "venue_name": "Cité interdite",
+            "requirement": "required",
+            "window_days": 7,
+            "release_time": "20:00",
+            "closed_weekdays": ["monday"],
+            "open_on_public_holidays": true,
+            "official_only": true,
+        ], language: .french))
+        if case let .attractionTicket(_, _, releaseWindow, officialNote, _) = frBooking {
+            #expect(releaseWindow.contains("7 jours"))
+            #expect(releaseWindow.contains("lundi"))
+            #expect(!releaseWindow.localizedCaseInsensitiveContains("monday"))
+            #expect(releaseWindow.contains("jours fériés"))
+            #expect(officialNote.contains("Réservation officielle"))
+        } else {
+            Issue.record("Expected attractionTicket for fr")
+        }
+
+        let frDraft = try #require(LioCallLioLiveTransportClient.parseVisualCard([
+            "block_kind": "trip_draft_card",
+            "draft_id": "draft_fr_1",
+            "action": "add_stop",
+            "day_index": 3,
+            "title": "Temple du Ciel",
+            "time_slot": "afternoon",
+        ], language: .french))
+        if case let .tripDraft(_, _, summary, changes, _) = frDraft {
+            #expect(summary.contains("Jour 3"))
+            #expect(summary.contains("Après-midi"))
+            #expect(changes.first?.contains("Ajouter une étape") == true)
+        } else {
+            Issue.record("Expected tripDraft for fr")
+        }
+
+        // 3. `recheck_required: true` MUST override an explicit stale `release_window` string!
+        let staleOverride = try #require(LioCallLioLiveTransportClient.parseVisualCard([
+            "block_kind": "booking_rule_card",
+            "rule_id": "beijing.palace-museum",
+            "venue_name": "故宫博物院",
+            "release_window": "Opens 7 days ahead at 20:00",
+            "recheck_required": true,
+        ], language: .chinese))
+        if case let .attractionTicket(_, _, releaseWindow, _, _) = staleOverride {
+            #expect(!releaseWindow.contains("20:00"))
+            #expect(releaseWindow == LioCallLioMediaCopy.bookingCheckOfficialLatest.text(.chinese))
+        } else {
+            Issue.record("Expected stale attractionTicket")
+        }
+    }
+
+    @Test func p2_1_and_p2_2_subprotocolTokenValidationAndCrossTurnShowCardIDs() throws {
+        // P2-1: Reject illegal HTTP token characters in Sec-WebSocket-Protocol (`ticket` / `wsSubprotocol`).
+        for badToken in ["bad token", "bad\r\ntoken", "bad,token", "bad=token", "bad\"token", "令牌"] {
+            #expect(!LioCallLioSessionTicket.isValidWebSocketSubprotocolToken(badToken))
+            let ticket = LioCallLioSessionTicket(
+                sessionID: "vs_1",
+                track: .qwenAudio4Live,
+                providerRegion: "dashscope_cn",
+                wsURL: URL(string: "wss://api.go2china.space/api-ws/v1/live"),
+                ephemeralToken: badToken,
+                remainingSeconds: 60
+            )
+            #expect(!ticket.isCompliantAndSafe)
+        }
+        #expect(LioCallLioSessionTicket.isValidWebSocketSubprotocolToken("tkt_valid-token.123"))
+
+        // P2-2: Two consecutive showcards without `id` MUST receive distinct content-hashed IDs and avoid repeating Chinese title!
+        let taxiCard = try #require(LioCallLioLiveTransportClient.parseVisualCard([
+            "block_kind": "showcard",
+            "card_type": "taxi_driver",
+            "title": "您好，请送我去「天坛公园」",
+            "zh_large_text": "您好，请送我去「天坛公园」。谢谢！",
+        ], index: 0))
+        let phraseCard = try #require(LioCallLioLiveTransportClient.parseVisualCard([
+            "block_kind": "showcard",
+            "card_type": "taxi_driver",
+            "title": "您好，请送我去「颐和园」",
+            "zh_large_text": "您好，请送我去「颐和园」。谢谢！",
+        ], index: 0))
+        #expect(taxiCard.id != phraseCard.id)
+        if case let .showCard(_, _, _, _, meaning, _) = taxiCard {
+            #expect(meaning.isEmpty)
+        } else {
+            Issue.record("Expected showCard")
+        }
+    }
+
+    @Test func p2_3_realMediaReadyWatchdogTimesOutWithoutConnected() async throws {
+        // Bind a real loopback TCP listener that accepts & holds the socket silent without sending `media.ready`
+        // so the real `mediaReadyTimeout` watchdog deterministically fires `.connectionFailed(.mediaReadyTimeout)`!
+        let listenFD = socket(AF_INET, SOCK_STREAM, 0)
+        #expect(listenFD >= 0)
+        defer { close(listenFD) }
+        var yes: Int32 = 1
+        setsockopt(listenFD, SOL_SOCKET, SO_REUSEADDR, &yes, socklen_t(MemoryLayout<Int32>.size))
+
+        var addr = sockaddr_in()
+        addr.sin_len = UInt8(MemoryLayout<sockaddr_in>.size)
+        addr.sin_family = sa_family_t(AF_INET)
+        addr.sin_port = 0
+        addr.sin_addr = in_addr(s_addr: inet_addr("127.0.0.1"))
+        let bindRes = withUnsafePointer(to: &addr) {
+            $0.withMemoryRebound(to: sockaddr.self, capacity: 1) {
+                bind(listenFD, $0, socklen_t(MemoryLayout<sockaddr_in>.size))
+            }
+        }
+        #expect(bindRes == 0)
+        #expect(listen(listenFD, 4) == 0)
+
+        var boundAddr = sockaddr_in()
+        var addrLen = socklen_t(MemoryLayout<sockaddr_in>.size)
+        _ = withUnsafeMutablePointer(to: &boundAddr) {
+            $0.withMemoryRebound(to: sockaddr.self, capacity: 1) {
+                getsockname(listenFD, $0, &addrLen)
+            }
+        }
+        let port = Int(UInt16(bigEndian: boundAddr.sin_port))
+        #expect(port > 0)
+
+        let acceptedBox = LockedFD()
+        let acceptQueue = DispatchQueue(label: "calllio.test.watchdog.accept")
+        acceptQueue.async {
+            let clientFD = accept(listenFD, nil, nil)
+            if clientFD >= 0 {
+                acceptedBox.set(clientFD)
+            }
+        }
+        defer { acceptedBox.closeIfOpen() }
+
+        let client = LioCallLioLiveTransportClient(
+            baseEndpoint: URL(string: "http://127.0.0.1:\(port)"),
+            bearerProvider: { "tok" },
+            session: URLSession(configuration: .ephemeral),
+            mediaReadyTimeoutSeconds: 0.12
+        )
+        let ticket = LioCallLioSessionTicket(
+            sessionID: "vs_timeout_test",
+            track: .qwenAudio4Live,
+            providerRegion: "dashscope_cn",
+            wsURL: URL(string: "ws://127.0.0.1:\(port)/api-ws/v1/live"),
+            ephemeralToken: "tkt_watchdog_01",
+            remainingSeconds: 60
+        )
+        let stream = try await client.connect(ticket: ticket)
+        var events: [LioCallLioTransportEvent] = []
+        for await event in stream {
+            events.append(event)
+        }
+        #expect(!events.contains(where: { if case .connected = $0 { return true }; return false }))
+        #expect(events == [.connectionFailed(.mediaReadyTimeout)])
+    }
+
+    private final class LockedFD: @unchecked Sendable {
+        private let lock = NSLock()
+        private var fd: Int32 = -1
+        func set(_ newFD: Int32) {
+            lock.lock()
+            fd = newFD
+            lock.unlock()
+        }
+        func closeIfOpen() {
+            lock.lock()
+            let cur = fd
+            fd = -1
+            lock.unlock()
+            if cur >= 0 { close(cur) }
+        }
+    }
+
+    @Test @MainActor func p1_4_sessionErrorClosesTransportAndEndsLiveActivity() async throws {
+        let ticket = Self.makeValidCloudTicket(remainingSeconds: 300)
+        let transport = ControlledMediaTransport(ticketResult: .success(ticket), autoEmitConnected: false)
+        let hardware = LioCallLioNoopAudioHardwareController()
+        let spyLA = SpyLiveActivityRuntime()
+        let engine = LioCallLioEngine(
+            initialWallet: LioCallLioWalletSnapshot(freeSeconds: 300),
+            transport: transport,
+            audioHardware: hardware,
+            liveActivity: LioCallLioLiveActivityController(runtime: spyLA, isFeatureEnabled: { true }),
+            enableLiveTimer: false,
+            registerWithCoordinator: false
+        )
+
+        await engine.startCall(language: .english)
+        try await transport.emitServerJSON(["type": "session.error", "code": "service_unavailable"], ticket: ticket)
+        for _ in 0..<50 {
+            if engine.connectionState == .failed(.serviceUnavailable) { break }
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        try await Task.sleep(for: .milliseconds(25))
+        #expect(engine.connectionState == .failed(.serviceUnavailable))
+        #expect(!(await transport.stats()).disconnects.isEmpty)
+        #expect((await spyLA.counts()).ends >= 1)
     }
 }

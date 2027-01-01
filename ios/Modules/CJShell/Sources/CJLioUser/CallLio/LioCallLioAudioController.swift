@@ -292,6 +292,7 @@ public struct LioCallLioDownlinkAudioQueue: Equatable, Sendable {
     public private(set) var queuedBytes: Int = 0
     public private(set) var droppedStaleFramesCount: Int = 0
     public private(set) var droppedOverflowFramesCount: Int = 0
+    public private(set) var suppressAnonymousUntilNewResponse: Bool = false
     private var cancelledResponseOrder: [String] = []
     private var cancelledResponseSet: Set<String> = []
 
@@ -301,12 +302,19 @@ public struct LioCallLioDownlinkAudioQueue: Equatable, Sendable {
 
     public mutating func enqueue(byteCount: Int, responseID: String?) -> EnqueueDecision {
         guard byteCount > 0 else { return .accepted(generation: generation) }
-        if let rid = responseID, !rid.isEmpty, cancelledResponseSet.contains(rid) {
+        if let rid = responseID, !rid.isEmpty {
+            if cancelledResponseSet.contains(rid) {
+                droppedStaleFramesCount += 1
+                return .droppedStaleResponse(responseID: rid)
+            }
+            // A fresh non-cancelled response_id starts a new utterance and lifts anonymous suppression.
+            suppressAnonymousUntilNewResponse = false
+            if activeResponseID != rid {
+                activeResponseID = rid
+            }
+        } else if suppressAnonymousUntilNewResponse {
             droppedStaleFramesCount += 1
-            return .droppedStaleResponse(responseID: rid)
-        }
-        if let rid = responseID, !rid.isEmpty, activeResponseID != rid {
-            activeResponseID = rid
+            return .droppedStaleResponse(responseID: "")
         }
         guard queuedBytes + byteCount <= maxBufferedBytes else {
             droppedOverflowFramesCount += 1
@@ -321,10 +329,21 @@ public struct LioCallLioDownlinkAudioQueue: Equatable, Sendable {
         queuedBytes = max(0, queuedBytes - max(0, byteCount))
     }
 
+    /// Re-enables playback of anonymous (`response_id == nil`) downlink frames once a new server turn begins.
+    public mutating func allowAnonymousResponse() {
+        suppressAnonymousUntilNewResponse = false
+    }
+
     @discardableResult
-    public mutating func clear(responseID: String? = nil) -> UInt64 {
+    public mutating func clear(responseID: String? = nil, suppressAnonymous: Bool = false) -> UInt64 {
         generation &+= 1
         queuedBytes = 0
+        if suppressAnonymous {
+            suppressAnonymousUntilNewResponse = true
+        } else if responseID == nil {
+            // Server-initiated global audio.clear completes old turn; upcoming anonymous frames belong to next turn.
+            suppressAnonymousUntilNewResponse = false
+        }
         if let rid = responseID, !rid.isEmpty {
             recordCancelledResponseID(rid)
             if activeResponseID == rid {
@@ -343,6 +362,7 @@ public struct LioCallLioDownlinkAudioQueue: Equatable, Sendable {
         queuedBytes = 0
         droppedStaleFramesCount = 0
         droppedOverflowFramesCount = 0
+        suppressAnonymousUntilNewResponse = false
         cancelledResponseOrder.removeAll()
         cancelledResponseSet.removeAll()
     }
@@ -372,12 +392,19 @@ public protocol LioCallLioAudioHardwareControlling: AnyObject {
     var onUplinkPCM16Chunk: (@MainActor (Data) -> Void)? { get set }
     /// True when Apple hardware Voice Processing AEC (`setVoiceProcessingEnabled(true)`) is active.
     var isVoiceProcessingAECEnabled: Bool { get }
+    /// Checks microphone permission and requests it if undetermined; returns `false` when denied (P0-1).
+    func ensureMicrophonePermission() async -> Bool
     func activateVoiceSession(initialRoute: LioCallLioAudioRoute)
+    /// Activates AVAudioSession + full-duplex AVAudioEngine; returns `false` if audio engine startup fails (P0-1).
+    func activateVoiceSessionResult(initialRoute: LioCallLioAudioRoute) -> Bool
+    /// Atomic hardware-level uplink capture gate (P0-2): when `false`, mic tap drops frames & resets chunker.
+    func setUplinkCaptureEnabled(_ enabled: Bool)
     func applyAudioRoute(_ route: LioCallLioAudioRoute)
     func setProximityMonitoringEnabled(_ enabled: Bool)
     func enqueueDownlinkPCM16(_ pcm16Data: Data, sampleRate: Int, responseID: String?)
     @discardableResult
-    func interruptDownlinkPlayback(responseID: String?) -> TimeInterval
+    func interruptDownlinkPlayback(responseID: String?, suppressAnonymous: Bool) -> TimeInterval
+    func allowAnonymousDownlinkPlayback()
     func drainUplinkChunkRemainder() -> Data?
     func speakMandarinPhrase(_ chineseText: String)
     func stopMandarinSpeech()
@@ -392,9 +419,16 @@ public extension LioCallLioAudioHardwareControlling {
         set {}
     }
     var isVoiceProcessingAECEnabled: Bool { false }
+    func ensureMicrophonePermission() async -> Bool { true }
+    func activateVoiceSessionResult(initialRoute: LioCallLioAudioRoute) -> Bool {
+        activateVoiceSession(initialRoute: initialRoute)
+        return true
+    }
+    func setUplinkCaptureEnabled(_ enabled: Bool) {}
     func enqueueDownlinkPCM16(_ pcm16Data: Data, sampleRate: Int, responseID: String?) {}
     @discardableResult
-    func interruptDownlinkPlayback(responseID: String?) -> TimeInterval { 0 }
+    func interruptDownlinkPlayback(responseID: String?, suppressAnonymous: Bool = false) -> TimeInterval { 0 }
+    func allowAnonymousDownlinkPlayback() {}
     func drainUplinkChunkRemainder() -> Data? { nil }
     func speakOfflineTrack3Caption(_ text: String, language: LioLanguage, isCloudTrackActive: Bool) {}
 }
@@ -412,6 +446,10 @@ public final class LioCallLioNoopAudioHardwareController: LioCallLioAudioHardwar
     public var onProximityNearEarChanged: (@MainActor (Bool) -> Void)?
     public var onLiveAudioMetrics: (@MainActor (_ isSpeechDetected: Bool, _ ambientDBSPL: Double) -> Void)?
     public var onUplinkPCM16Chunk: (@MainActor (Data) -> Void)?
+    public var simulatedMicrophonePermissionGranted: Bool = true
+    public var simulatedAudioEngineStartSucceeds: Bool = true
+    public private(set) var permissionRequestCount: Int = 0
+    public private(set) var isUplinkCaptureEnabled: Bool = false
     public private(set) var isVoiceProcessingAECEnabled = false
     public private(set) var isSessionActive = false
     public private(set) var currentRoute: LioCallLioAudioRoute = .speaker
@@ -429,11 +467,33 @@ public final class LioCallLioNoopAudioHardwareController: LioCallLioAudioHardwar
         self.downlinkQueue = LioCallLioDownlinkAudioQueue(maxBufferedBytes: maxDownlinkBufferBytes)
     }
 
+    public func ensureMicrophonePermission() async -> Bool {
+        permissionRequestCount += 1
+        return simulatedMicrophonePermissionGranted
+    }
+
     public func activateVoiceSession(initialRoute: LioCallLioAudioRoute) {
+        _ = activateVoiceSessionResult(initialRoute: initialRoute)
+    }
+
+    public func activateVoiceSessionResult(initialRoute: LioCallLioAudioRoute) -> Bool {
+        guard simulatedMicrophonePermissionGranted, simulatedAudioEngineStartSucceeds else {
+            isSessionActive = false
+            isVoiceProcessingAECEnabled = false
+            return false
+        }
         isSessionActive = true
         isVoiceProcessingAECEnabled = true
         currentRoute = initialRoute
         setProximityMonitoringEnabled(true)
+        return true
+    }
+
+    public func setUplinkCaptureEnabled(_ enabled: Bool) {
+        isUplinkCaptureEnabled = enabled
+        if !enabled {
+            uplinkChunker.reset()
+        }
     }
 
     public func applyAudioRoute(_ route: LioCallLioAudioRoute) {
@@ -460,17 +520,25 @@ public final class LioCallLioNoopAudioHardwareController: LioCallLioAudioHardwar
     }
 
     @discardableResult
-    public func interruptDownlinkPlayback(responseID: String?) -> TimeInterval {
+    public func interruptDownlinkPlayback(responseID: String?, suppressAnonymous: Bool = false) -> TimeInterval {
         let start = Date()
-        _ = downlinkQueue.clear(responseID: responseID)
+        _ = downlinkQueue.clear(responseID: responseID, suppressAnonymous: suppressAnonymous)
         interruptCount += 1
         let elapsed = max(0, Date().timeIntervalSince(start))
         lastInterruptLatencySeconds = elapsed
         return elapsed
     }
 
+    public func allowAnonymousDownlinkPlayback() {
+        downlinkQueue.allowAnonymousResponse()
+    }
+
     public func drainUplinkChunkRemainder() -> Data? {
         uplinkChunker.drainRemainder()
+    }
+
+    public var uplinkBufferedBytes: Int {
+        uplinkChunker.bufferedBytes
     }
 
     public func speakMandarinPhrase(_ chineseText: String) {
@@ -489,6 +557,7 @@ public final class LioCallLioNoopAudioHardwareController: LioCallLioAudioHardwar
     public func deactivateVoiceSession() {
         isSessionActive = false
         isVoiceProcessingAECEnabled = false
+        isUplinkCaptureEnabled = false
         uplinkChunker.reset()
         downlinkQueue.resetAll()
         setProximityMonitoringEnabled(false)
@@ -503,12 +572,21 @@ public final class LioCallLioNoopAudioHardwareController: LioCallLioAudioHardwar
     }
 
     public func simulateUplinkPCM16(_ pcm16Data: Data) {
+        // P0-2: Hardware-level capture gate drops frames & resets buffer when disabled (muted/standby/PTT-released).
+        guard isUplinkCaptureEnabled else {
+            uplinkChunker.reset()
+            return
+        }
         for chunk in uplinkChunker.append(pcm16Data) {
             onUplinkPCM16Chunk?(chunk)
         }
     }
 
     public func simulateUplinkFloat32(_ samples: [Float], sampleRate: Double) {
+        guard isUplinkCaptureEnabled else {
+            uplinkChunker.reset()
+            return
+        }
         let pcm16 = LioCallLioPCM16Codec.resampleFloat32ToPCM16LE(
             samples: samples,
             inputSampleRate: sampleRate,
@@ -530,29 +608,44 @@ public final class LioCallLioNoopAudioHardwareController: LioCallLioAudioHardwar
 /// - Strictly in-memory: NEVER writes raw microphone audio to disk.
 @MainActor
 public final class LioCallLioIOSAudioHardwareController: LioCallLioAudioHardwareControlling {
+    private struct UplinkTapState: Sendable {
+        var captureEnabled: Bool = false
+        var chunker = LioCallLioUplinkPCM16Chunker()
+    }
+
     public var onProximityNearEarChanged: (@MainActor (Bool) -> Void)?
     public var onLiveAudioMetrics: (@MainActor (_ isSpeechDetected: Bool, _ ambientDBSPL: Double) -> Void)?
     public var onUplinkPCM16Chunk: (@MainActor (Data) -> Void)?
     public private(set) var isVoiceProcessingAECEnabled: Bool = false
 
     private nonisolated(unsafe) var proximityObserver: NSObjectProtocol?
+    private nonisolated(unsafe) var interruptionObserver: NSObjectProtocol?
+    private nonisolated(unsafe) var engineConfigObserver: NSObjectProtocol?
     private nonisolated(unsafe) var ownsActiveAudioSession = false
     private nonisolated(unsafe) let speechSynthesizer = AVSpeechSynthesizer()
     private nonisolated(unsafe) var audioEngine: AVAudioEngine?
     private nonisolated(unsafe) var playerNode: AVAudioPlayerNode?
+    private var activeRouteForRecovery: LioCallLioAudioRoute = .speaker
+    private var isAudioInterrupted: Bool = false
     private nonisolated(unsafe) let playbackFormat = AVAudioFormat(
         commonFormat: .pcmFormatFloat32,
         sampleRate: LioCallLioPCM16Codec.defaultDownlinkSampleRate,
         channels: 1,
         interleaved: false
     )
-    private let uplinkChunkerLock = OSAllocatedUnfairLock(initialState: LioCallLioUplinkPCM16Chunker())
+    private let uplinkTapStateLock = OSAllocatedUnfairLock(initialState: UplinkTapState())
     private let downlinkQueueLock = OSAllocatedUnfairLock(initialState: LioCallLioDownlinkAudioQueue())
 
     public init() {}
 
     deinit {
         if let observer = proximityObserver {
+            NotificationCenter.default.removeObserver(observer)
+        }
+        if let observer = interruptionObserver {
+            NotificationCenter.default.removeObserver(observer)
+        }
+        if let observer = engineConfigObserver {
             NotificationCenter.default.removeObserver(observer)
         }
         playerNode?.stop()
@@ -571,7 +664,33 @@ public final class LioCallLioIOSAudioHardwareController: LioCallLioAudioHardware
         }
     }
 
+    public func ensureMicrophonePermission() async -> Bool {
+        switch AVAudioApplication.shared.recordPermission {
+        case .granted:
+            return true
+        case .denied:
+            return false
+        case .undetermined:
+            return await withCheckedContinuation { continuation in
+                AVAudioApplication.requestRecordPermission { granted in
+                    continuation.resume(returning: granted)
+                }
+            }
+        @unknown default:
+            return false
+        }
+    }
+
     public func activateVoiceSession(initialRoute: LioCallLioAudioRoute) {
+        _ = activateVoiceSessionResult(initialRoute: initialRoute)
+    }
+
+    public func activateVoiceSessionResult(initialRoute: LioCallLioAudioRoute) -> Bool {
+        guard AVAudioApplication.shared.recordPermission == .granted else {
+            return false
+        }
+        activeRouteForRecovery = initialRoute
+        isAudioInterrupted = false
         let session = AVAudioSession.sharedInstance()
         do {
             #if compiler(>=6.2)
@@ -586,21 +705,36 @@ public final class LioCallLioIOSAudioHardwareController: LioCallLioAudioHardware
             ownsActiveAudioSession = true
         } catch {
             ownsActiveAudioSession = false
+            return false
         }
         applyAudioRoute(initialRoute)
         setProximityMonitoringEnabled(true)
-        startFullDuplexEngineIfPermitted()
+        installAudioSessionObservers()
+        guard startFullDuplexEngineIfPermitted() else {
+            deactivateVoiceSession()
+            return false
+        }
+        return true
+    }
+
+    public func setUplinkCaptureEnabled(_ enabled: Bool) {
+        uplinkTapStateLock.withLock { state in
+            state.captureEnabled = enabled
+            if !enabled {
+                state.chunker.reset()
+            }
+        }
     }
 
     /// Constructs a strictly `nonisolated` CoreAudio tap block outside `@MainActor` isolation so Swift 6
     /// emits zero `swift_task_isCurrentExecutor(MainActor)` assertions on `AURemoteIO::IOThread` (R2-P0).
-    /// Uses non-blocking `withLockIfAvailable` + `CLOCK_UPTIME_RAW` (~200 ms throttle) for metering
-    /// and `AVAudioConverter` -> `16kHz mono PCM16 (Int16 LE)` 40ms uplink chunking strictly in memory.
+    /// Uses strictly non-blocking `withLockIfAvailable` + `CLOCK_UPTIME_RAW` (~200 ms throttle) to prevent
+    /// priority inversion (P1-4) and drops uplink frames with zero buffering when capture gate is closed (P0-2).
     private nonisolated static func makeMeteringTapBlock(
         onMetrics: @escaping @Sendable (Bool, Double) -> Void,
         converter: AVAudioConverter? = nil,
         targetFormat: AVAudioFormat? = nil,
-        chunkerLock: OSAllocatedUnfairLock<LioCallLioUplinkPCM16Chunker>? = nil,
+        tapStateLock: OSAllocatedUnfairLock<UplinkTapState>? = nil,
         onUplinkChunk: (@Sendable (Data) -> Void)? = nil
     ) -> AVAudioNodeTapBlock {
         let lastDispatchNanos = OSAllocatedUnfairLock<UInt64>(initialState: 0)
@@ -631,8 +765,18 @@ public final class LioCallLioIOSAudioHardwareController: LioCallLioAudioHardware
                 onMetrics(isSpeech, estimatedSPL)
             }
 
-            // 2. Real-time resample to 16kHz mono PCM16 (Int16 LE) 40ms uplink chunks.
-            guard let chunkerLock, let onUplinkChunk else { return }
+            // 2. Atomic hardware uplink gate (P0-2) + strictly non-blocking lock (P1-4):
+            //    When muted/standby/PTT-released, skip conversion & emit zero MainActor wakeups.
+            guard let tapStateLock, let onUplinkChunk else { return }
+            let captureEnabled = tapStateLock.withLockIfAvailable { state -> Bool in
+                if !state.captureEnabled {
+                    state.chunker.reset()
+                    return false
+                }
+                return true
+            } ?? false
+            guard captureEnabled else { return }
+
             var pcm16Bytes: Data?
             if let converter, let targetFormat {
                 let ratio = targetFormat.sampleRate / max(1.0, buffer.format.sampleRate)
@@ -666,9 +810,13 @@ public final class LioCallLioIOSAudioHardwareController: LioCallLioAudioHardware
                 )
             }
             guard let pcm16Bytes, !pcm16Bytes.isEmpty else { return }
-            let chunks = chunkerLock.withLock { chunker in
-                chunker.append(pcm16Bytes)
-            }
+            let chunks = tapStateLock.withLockIfAvailable { state -> [Data] in
+                guard state.captureEnabled else {
+                    state.chunker.reset()
+                    return []
+                }
+                return state.chunker.append(pcm16Bytes)
+            } ?? []
             for chunk in chunks {
                 onUplinkChunk(chunk)
             }
@@ -698,8 +846,12 @@ public final class LioCallLioIOSAudioHardwareController: LioCallLioAudioHardware
     /// Starts the unified full-duplex `AVAudioEngine` with Apple hardware AEC (`setVoiceProcessingEnabled(true)`),
     /// a shared `AVAudioPlayerNode` for low-latency downlink PCM16 playback, and a strictly in-memory
     /// `AVAudioConverter` tap streaming `16kHz mono PCM16 (Int16 LE)` uplink frames.
-    private func startFullDuplexEngineIfPermitted() {
-        stopFullDuplexEngine()
+    @discardableResult
+    private func startFullDuplexEngineIfPermitted() -> Bool {
+        stopFullDuplexEngine(resetCaptureGate: false)
+        guard AVAudioApplication.shared.recordPermission == .granted else {
+            return false
+        }
         let engine = AVAudioEngine()
         let inputNode = engine.inputNode
 
@@ -720,28 +872,28 @@ public final class LioCallLioIOSAudioHardwareController: LioCallLioAudioHardware
             engine.connect(player, to: engine.mainMixerNode, format: nil)
         }
 
-        // Install uplink mic tap only when record permission is already granted; zero disk persistence.
-        let canCaptureMic = AVAudioApplication.shared.recordPermission == .granted
-        if canCaptureMic {
-            let format = inputNode.outputFormat(forBus: 0)
-            if format.sampleRate > 0, format.channelCount > 0 {
-                let targetFormat = AVAudioFormat(
-                    commonFormat: .pcmFormatInt16,
-                    sampleRate: LioCallLioPCM16Codec.uplinkSampleRate,
-                    channels: 1,
-                    interleaved: true
-                )
-                let converter = targetFormat.flatMap { AVAudioConverter(from: format, to: $0) }
-                let tapBlock = Self.makeMeteringTapBlock(
-                    onMetrics: Self.makeMainActorMetricsBridge(owner: self),
-                    converter: converter,
-                    targetFormat: targetFormat,
-                    chunkerLock: uplinkChunkerLock,
-                    onUplinkChunk: Self.makeMainActorUplinkBridge(owner: self)
-                )
-                inputNode.installTap(onBus: 0, bufferSize: 1024, format: format, block: tapBlock)
-            }
+        let format = inputNode.outputFormat(forBus: 0)
+        guard format.sampleRate > 0, format.channelCount > 0 else {
+            player.stop()
+            engine.stop()
+            return false
         }
+
+        let targetFormat = AVAudioFormat(
+            commonFormat: .pcmFormatInt16,
+            sampleRate: LioCallLioPCM16Codec.uplinkSampleRate,
+            channels: 1,
+            interleaved: true
+        )
+        let converter = targetFormat.flatMap { AVAudioConverter(from: format, to: $0) }
+        let tapBlock = Self.makeMeteringTapBlock(
+            onMetrics: Self.makeMainActorMetricsBridge(owner: self),
+            converter: converter,
+            targetFormat: targetFormat,
+            tapStateLock: uplinkTapStateLock,
+            onUplinkChunk: Self.makeMainActorUplinkBridge(owner: self)
+        )
+        inputNode.installTap(onBus: 0, bufferSize: 1024, format: format, block: tapBlock)
 
         do {
             engine.prepare()
@@ -749,6 +901,7 @@ public final class LioCallLioIOSAudioHardwareController: LioCallLioAudioHardware
             player.play()
             self.audioEngine = engine
             self.playerNode = player
+            return true
         } catch {
             inputNode.removeTap(onBus: 0)
             player.stop()
@@ -756,11 +909,17 @@ public final class LioCallLioIOSAudioHardwareController: LioCallLioAudioHardware
             self.playerNode = nil
             self.audioEngine = nil
             self.isVoiceProcessingAECEnabled = false
+            return false
         }
     }
 
-    private func stopFullDuplexEngine() {
-        uplinkChunkerLock.withLock { $0.reset() }
+    private func stopFullDuplexEngine(resetCaptureGate: Bool = true) {
+        uplinkTapStateLock.withLock { state in
+            if resetCaptureGate {
+                state.captureEnabled = false
+            }
+            state.chunker.reset()
+        }
         downlinkQueueLock.withLock { $0.resetAll() }
         if let player = playerNode {
             player.stop()
@@ -773,6 +932,67 @@ public final class LioCallLioIOSAudioHardwareController: LioCallLioAudioHardware
             audioEngine = nil
         }
         isVoiceProcessingAECEnabled = false
+    }
+
+    private func installAudioSessionObservers() {
+        if interruptionObserver == nil {
+            interruptionObserver = NotificationCenter.default.addObserver(
+                forName: AVAudioSession.interruptionNotification,
+                object: AVAudioSession.sharedInstance(),
+                queue: .main
+            ) { [weak self] notification in
+                let rawType = (notification.userInfo?[AVAudioSessionInterruptionTypeKey] as? NSNumber)?.uintValue
+                Task { @MainActor [weak self] in
+                    self?.handleAudioSessionInterruption(rawType: rawType)
+                }
+            }
+        }
+        if engineConfigObserver == nil {
+            engineConfigObserver = NotificationCenter.default.addObserver(
+                forName: .AVAudioEngineConfigurationChange,
+                object: nil,
+                queue: .main
+            ) { [weak self] _ in
+                Task { @MainActor [weak self] in
+                    self?.handleAudioEngineConfigurationChange()
+                }
+            }
+        }
+    }
+
+    private func removeAudioSessionObservers() {
+        if let observer = interruptionObserver {
+            NotificationCenter.default.removeObserver(observer)
+            interruptionObserver = nil
+        }
+        if let observer = engineConfigObserver {
+            NotificationCenter.default.removeObserver(observer)
+            engineConfigObserver = nil
+        }
+    }
+
+    private func handleAudioSessionInterruption(rawType: UInt?) {
+        guard ownsActiveAudioSession, let rawType,
+              let type = AVAudioSession.InterruptionType(rawValue: rawType) else { return }
+        switch type {
+        case .began:
+            isAudioInterrupted = true
+            playerNode?.pause()
+            audioEngine?.pause()
+        case .ended:
+            isAudioInterrupted = false
+            try? AVAudioSession.sharedInstance().setActive(true)
+            applyAudioRoute(activeRouteForRecovery)
+            _ = startFullDuplexEngineIfPermitted()
+        @unknown default:
+            break
+        }
+    }
+
+    private func handleAudioEngineConfigurationChange() {
+        guard ownsActiveAudioSession, !isAudioInterrupted else { return }
+        applyAudioRoute(activeRouteForRecovery)
+        _ = startFullDuplexEngineIfPermitted()
     }
 
     public func enqueueDownlinkPCM16(_ pcm16Data: Data, sampleRate: Int, responseID: String?) {
@@ -822,9 +1042,9 @@ public final class LioCallLioIOSAudioHardwareController: LioCallLioAudioHardware
     }
 
     @discardableResult
-    public func interruptDownlinkPlayback(responseID: String?) -> TimeInterval {
+    public func interruptDownlinkPlayback(responseID: String?, suppressAnonymous: Bool = false) -> TimeInterval {
         let startNanos = clock_gettime_nsec_np(CLOCK_UPTIME_RAW)
-        _ = downlinkQueueLock.withLock { $0.clear(responseID: responseID) }
+        _ = downlinkQueueLock.withLock { $0.clear(responseID: responseID, suppressAnonymous: suppressAnonymous) }
         if let player = playerNode {
             player.stop()
             player.reset()
@@ -836,11 +1056,16 @@ public final class LioCallLioIOSAudioHardwareController: LioCallLioAudioHardware
         return Double(endNanos &- startNanos) / 1_000_000_000.0
     }
 
+    public func allowAnonymousDownlinkPlayback() {
+        downlinkQueueLock.withLock { $0.allowAnonymousResponse() }
+    }
+
     public func drainUplinkChunkRemainder() -> Data? {
-        uplinkChunkerLock.withLock { $0.drainRemainder() }
+        uplinkTapStateLock.withLock { $0.chunker.drainRemainder() }
     }
 
     public func applyAudioRoute(_ route: LioCallLioAudioRoute) {
+        activeRouteForRecovery = route
         let session = AVAudioSession.sharedInstance()
         switch route {
         case .speaker:
@@ -883,7 +1108,7 @@ public final class LioCallLioIOSAudioHardwareController: LioCallLioAudioHardware
     public func speakMandarinPhrase(_ chineseText: String) {
         let trimmed = chineseText.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return }
-        _ = interruptDownlinkPlayback(responseID: nil)
+        _ = interruptDownlinkPlayback(responseID: nil, suppressAnonymous: false)
         speechSynthesizer.stopSpeaking(at: .immediate)
         let utterance = AVSpeechUtterance(string: trimmed)
         utterance.voice = AVSpeechSynthesisVoice(language: "zh-CN")
@@ -909,7 +1134,9 @@ public final class LioCallLioIOSAudioHardwareController: LioCallLioAudioHardware
     }
 
     public func deactivateVoiceSession() {
-        stopFullDuplexEngine()
+        removeAudioSessionObservers()
+        isAudioInterrupted = false
+        stopFullDuplexEngine(resetCaptureGate: true)
         stopMandarinSpeech()
         setProximityMonitoringEnabled(false)
         if ownsActiveAudioSession {

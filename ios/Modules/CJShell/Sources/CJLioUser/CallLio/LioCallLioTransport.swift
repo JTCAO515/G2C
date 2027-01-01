@@ -61,8 +61,14 @@ public struct LioCallLioSessionTicket: Equatable, Sendable {
     /// 5. AIGC GB45438 provenance metadata must be compliant.
     public var isCompliantAndSafe: Bool {
         guard LioVoiceLensFeature.isProviderAllowed(providerRegion),
-              provenance.isCompliantGB45438 else {
+              provenance.isCompliantGB45438,
+              Self.isValidWebSocketSubprotocolToken(wsSubprotocol) else {
             return false
+        }
+        if !ephemeralToken.isEmpty {
+            guard Self.isValidWebSocketSubprotocolToken(ephemeralToken) else {
+                return false
+            }
         }
         if let wsURL {
             guard Self.isSecureTransportURL(wsURL, allowedSecureSchemes: ["wss"], allowedLoopbackSchemes: ["ws"]) else {
@@ -75,6 +81,28 @@ public struct LioCallLioSessionTicket: Equatable, Sendable {
                 allowedSecureSchemes: ["https", "wss"],
                 allowedLoopbackSchemes: ["http", "ws"]
             ) else {
+                return false
+            }
+        }
+        return true
+    }
+
+    /// RFC 6455 / RFC 9110 HTTP `token` validation for `Sec-WebSocket-Protocol` values (P2-1):
+    /// rejects whitespace, CR/LF, commas, `=`, quotes, slashes, control chars, and non-ASCII characters.
+    public static func isValidWebSocketSubprotocolToken(_ value: String) -> Bool {
+        guard !value.isEmpty else { return false }
+        let forbidden: Set<UInt32> = [
+            0x22, // "
+            0x28, 0x29, // ( )
+            0x2C, // ,
+            0x2F, // /
+            0x3A, 0x3B, 0x3C, 0x3D, 0x3E, 0x3F, 0x40, // : ; < = > ? @
+            0x5B, 0x5C, 0x5D, // [ \ ]
+            0x7B, 0x7D, // { }
+        ]
+        for scalar in value.unicodeScalars {
+            let v = scalar.value
+            if v <= 0x20 || v >= 0x7F || forbidden.contains(v) {
                 return false
             }
         }
@@ -298,6 +326,7 @@ public actor LioCallLioLiveTransportClient: LioCallLioTransportClient {
     private var mediaReadyWatchdogTask: Task<Void, Never>?
     private var eventContinuation: AsyncStream<LioCallLioTransportEvent>.Continuation?
     private var mediaReadyConfirmed: Bool = false
+    private var activeLanguage: LioLanguage = .english
 
     public init(
         baseEndpoint: URL? = nil,
@@ -325,6 +354,7 @@ public actor LioCallLioLiveTransportClient: LioCallLioTransportClient {
     }
 
     public func requestTicket(_ request: LioCallLioTicketRequest) async throws -> LioCallLioSessionTicket {
+        activeLanguage = request.language
         guard let baseEndpoint,
               let scheme = baseEndpoint.scheme?.lowercased(),
               scheme == "https" || (scheme == "http" && baseEndpoint.host == "127.0.0.1") else {
@@ -565,13 +595,26 @@ public actor LioCallLioLiveTransportClient: LioCallLioTransportClient {
                 let events = Self.parseIncomingEvents(
                     data,
                     defaultTrack: ticket.track,
-                    defaultSessionID: ticket.sessionID
+                    defaultSessionID: ticket.sessionID,
+                    language: activeLanguage
                 )
                 for event in events {
                     if case .connected = event {
                         mediaReadyConfirmed = true
                         mediaReadyWatchdogTask?.cancel()
                         mediaReadyWatchdogTask = nil
+                    }
+                    if case .connectionFailed = event {
+                        mediaReadyWatchdogTask?.cancel()
+                        mediaReadyWatchdogTask = nil
+                        continuation.yield(event)
+                        task.cancel(with: .normalClosure, reason: nil)
+                        if webSocketTask === task {
+                            webSocketTask = nil
+                        }
+                        continuation.finish()
+                        eventContinuation = nil
+                        return
                     }
                     continuation.yield(event)
                 }
@@ -591,15 +634,16 @@ public actor LioCallLioLiveTransportClient: LioCallLioTransportClient {
 
     /// Parses inbound JSON events from `/api-ws/v1/live` (or WebRTC DataChannel) safely & fail-closed.
     /// Returns the primary event for legacy single-event callers while `parseIncomingEvents` returns the full sequence.
-    public static func parseIncomingJSON(_ data: Data) -> LioCallLioTransportEvent? {
-        parseIncomingEvents(data).first
+    public static func parseIncomingJSON(_ data: Data, language: LioLanguage = .english) -> LioCallLioTransportEvent? {
+        parseIncomingEvents(data, language: language).first
     }
 
     /// Parses an inbound JSON frame into 0..N ordered transport events (e.g. `tool.result` + mandatory `safety_notices`).
     public static func parseIncomingEvents(
         _ data: Data,
         defaultTrack: LioCallLioTrack = .qwenAudio4Live,
-        defaultSessionID: String = ""
+        defaultSessionID: String = "",
+        language: LioLanguage = .english
     ) -> [LioCallLioTransportEvent] {
         guard let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
               let type = obj["type"] as? String else {
@@ -652,16 +696,17 @@ public actor LioCallLioLiveTransportClient: LioCallLioTransportClient {
             let safetyNotices = parseStringList(obj["safety_notices"])
             var cards: [LioCallLioVisualCard] = []
             for (index, block) in rawBlocks.enumerated() {
-                if let card = parseVisualCard(block, index: index, extraSafetyNotices: safetyNotices) {
+                if let card = parseVisualCard(block, index: index, extraSafetyNotices: safetyNotices, language: language) {
                     cards.append(card)
                 }
             }
             // RT-07: Never lose mandatory `safety_notices` even when `visual_blocks` is empty.
             if cards.isEmpty && !safetyNotices.isEmpty {
+                let hash = stableFNV1aHex(safetyNotices.joined(separator: "|"))
                 cards.append(
                     .safetyNotice(
-                        id: "safety-notice-\(safetyNotices.count)",
-                        title: LioCallLioMediaCopy.cardSafetyNoticeTag.en,
+                        id: "safety-notice-\(hash)",
+                        title: LioCallLioMediaCopy.cardSafetyNoticeTag.text(language),
                         notices: safetyNotices
                     )
                 )
@@ -704,34 +749,35 @@ public actor LioCallLioLiveTransportClient: LioCallLioTransportClient {
 
     /// Unified RT-07 + RT-26 parser covering all 5 backend visual card families plus legacy shapes and zero-drop fallback:
     /// 1. `kb_knowledge_card` / `kb_source_card` / `official_knowledge`
-    /// 2. `booking_rule_card` / `attraction_ticket` (respects `requirement`: `not_required`/`booking_or_on_site`/`required`, `recheck_required`, `open_on_public_holidays`)
+    /// 2. `booking_rule_card` / `attraction_ticket` (8-language localized `requirement`, weekdays, holidays & stale priority)
     /// 3. `place_info_card`
     /// 4. `showcard` / `allergy_safety_card` / `show_card`
-    /// 5. `trip_draft_card` / `trip_draft` (strictly `.pendingConfirmation`)
+    /// 5. `trip_draft_card` / `trip_draft` (strictly `.pendingConfirmation`, 8-language localized summary/changes)
     /// 6. Any unrecognized card with readable text degrades to `.safetyNotice` instead of being dropped.
     public static func parseVisualCard(
         _ dict: [String: Any],
         index: Int = 0,
-        extraSafetyNotices: [String] = []
+        extraSafetyNotices: [String] = [],
+        language: LioLanguage = .english
     ) -> LioCallLioVisualCard? {
         let rawKind = ((dict["block_kind"] as? String) ?? (dict["kind"] as? String) ?? "")
             .trimmingCharacters(in: .whitespacesAndNewlines)
             .lowercased()
         guard !rawKind.isEmpty else {
-            return makeFallbackSafetyCardIfReadable(dict, index: index, extraSafetyNotices: extraSafetyNotices)
+            return makeFallbackSafetyCardIfReadable(dict, index: index, extraSafetyNotices: extraSafetyNotices, language: language)
         }
 
         switch rawKind {
         case "official_knowledge", "kb_knowledge_card", "kb_source_card":
-            let id = nonEmptyString(dict["id"])
-                ?? nonEmptyString(dict["entry_id"])
-                ?? "kb-card-\(index)"
             let title = nonEmptyString(dict["title"]) ?? nonEmptyString(dict["domain"]) ?? ""
             var summary = nonEmptyString(dict["summary"]) ?? ""
             let steps = parseStringList(dict["actionable_steps"])
             if summary.isEmpty && !steps.isEmpty {
                 summary = steps.joined(separator: " · ")
             }
+            let id = nonEmptyString(dict["id"])
+                ?? nonEmptyString(dict["entry_id"])
+                ?? "kb-card-\(stableFNV1aHex("\(title)|\(summary)|\(index)"))"
             let source = nonEmptyString(dict["source_label"])
                 ?? nonEmptyString(dict["source_tier"])
                 ?? nonEmptyString(dict["evidence_level"])
@@ -745,25 +791,27 @@ public actor LioCallLioLiveTransportClient: LioCallLioTransportClient {
             return .officialKnowledge(id: id, title: title, summary: summary, sourceLabel: source, officialURL: safeURL)
 
         case "attraction_ticket", "booking_rule_card":
-            let id = nonEmptyString(dict["id"])
-                ?? nonEmptyString(dict["rule_id"])
-                ?? "booking-rule-\(index)"
             let venue = nonEmptyString(dict["venue_name"])
                 ?? nonEmptyString(dict["title"])
                 ?? ""
+            let id = nonEmptyString(dict["id"])
+                ?? nonEmptyString(dict["rule_id"])
+                ?? "booking-rule-\(stableFNV1aHex("\(venue)|\(index)"))"
             let officialOnly = (dict["official_only"] as? Bool) ?? false
             let recheckRequired = (dict["recheck_required"] as? Bool) ?? false
             let requirement = (nonEmptyString(dict["requirement"]) ?? "").lowercased()
             let releaseWindow = buildBookingReleaseWindow(
                 dict: dict,
                 requirement: requirement,
-                recheckRequired: recheckRequired
+                recheckRequired: recheckRequired,
+                language: language
             )
             let officialNote = buildBookingOfficialNote(
                 dict: dict,
                 requirement: requirement,
                 officialOnly: officialOnly,
-                recheckRequired: recheckRequired
+                recheckRequired: recheckRequired,
+                language: language
             )
             let safeURL = resolveFirstSafeURL(
                 single: dict["official_url"],
@@ -779,11 +827,13 @@ public actor LioCallLioLiveTransportClient: LioCallLioTransportClient {
             )
 
         case "place_info_card":
-            let placeID = nonEmptyString(dict["place_id"]) ?? nonEmptyString(dict["id"]) ?? "place-\(index)"
-            let id = nonEmptyString(dict["id"]) ?? placeID
             let nameZH = nonEmptyString(dict["name_zh"]) ?? ""
             let nameEN = nonEmptyString(dict["name_en"]) ?? ""
             let title = nonEmptyString(dict["title"]) ?? (nameEN.isEmpty ? nameZH : nameEN)
+            let placeID = nonEmptyString(dict["place_id"])
+                ?? nonEmptyString(dict["id"])
+                ?? "place-\(stableFNV1aHex("\(title)|\(nameZH)|\(index)"))"
+            let id = nonEmptyString(dict["id"]) ?? placeID
             let city = nonEmptyString(dict["city"]) ?? ""
             let addressZH = nonEmptyString(dict["address_zh"]) ?? ""
             let addressEN = nonEmptyString(dict["address_en"]) ?? ""
@@ -823,9 +873,6 @@ public actor LioCallLioLiveTransportClient: LioCallLioTransportClient {
                 default: return .general
                 }
             }()
-            let id = nonEmptyString(dict["id"])
-                ?? nonEmptyString(dict["card_id"])
-                ?? "showcard-\(category.rawValue)-\(index)"
             let zh = nonEmptyString(dict["chinese_main"])
                 ?? nonEmptyString(dict["zh_large_text"])
                 ?? nonEmptyString(dict["title"])
@@ -834,11 +881,21 @@ public actor LioCallLioLiveTransportClient: LioCallLioTransportClient {
                 ?? nonEmptyString(dict["address_zh"])
                 ?? ""
             let allergenCodes = parseStringList(dict["allergen_codes"])
+            let fallbackTitle: String = {
+                guard let t = nonEmptyString(dict["title"]) else { return "" }
+                // P2-2: Avoid repeating Chinese `zh_large_text` (or its prefix) as `localizedMeaning`.
+                if t == zh || zh.hasPrefix(t) { return "" }
+                return t
+            }()
             let meaning = nonEmptyString(dict["localized_meaning"])
                 ?? nonEmptyString(dict["subtitle"])
                 ?? (!allergenCodes.isEmpty
                     ? allergenCodes.map { $0.replacingOccurrences(of: "allergy:", with: "") }.joined(separator: ", ")
-                    : (nonEmptyString(dict["title"]) ?? ""))
+                    : fallbackTitle)
+            // P2-2: Content-hashed ID prevents cross-turn showcards without `id` from colliding at index 0.
+            let id = nonEmptyString(dict["id"])
+                ?? nonEmptyString(dict["card_id"])
+                ?? "showcard-\(category.rawValue)-\(stableFNV1aHex("\(zh)|\(detail)|\(meaning)"))"
             var cautionParts: [String] = []
             if let note = nonEmptyString(dict["caution_note"]) {
                 cautionParts.append(note)
@@ -862,11 +919,11 @@ public actor LioCallLioLiveTransportClient: LioCallLioTransportClient {
             )
 
         case "trip_draft", "trip_draft_card":
+            let title = nonEmptyString(dict["title"]) ?? ""
             let draftID = nonEmptyString(dict["draft_id"])
                 ?? nonEmptyString(dict["id"])
-                ?? "draft-\(index)"
+                ?? "draft-\(stableFNV1aHex("\(title)|\(index)"))"
             let id = nonEmptyString(dict["id"]) ?? draftID
-            let title = nonEmptyString(dict["title"]) ?? ""
             let dayIndex = parseNonNegativeInt(dict["day_index"])
             let timeSlot = nonEmptyString(dict["time_slot"])
             let action = nonEmptyString(dict["action"])
@@ -878,10 +935,10 @@ public actor LioCallLioLiveTransportClient: LioCallLioTransportClient {
                 }
                 var parts: [String] = []
                 if let dayIndex, dayIndex > 0 {
-                    parts.append("Day \(dayIndex)")
+                    parts.append(LioCallLioMediaCopy.tripDraftDayLabel(dayIndex, language: language))
                 }
-                if let timeSlot, timeSlot != "flexible" {
-                    parts.append(timeSlot.capitalized)
+                if let timeSlot, let localizedSlot = LioCallLioMediaCopy.tripDraftTimeSlotLabel(timeSlot, language: language) {
+                    parts.append(localizedSlot)
                 }
                 if !title.isEmpty {
                     parts.append(title)
@@ -894,13 +951,13 @@ public actor LioCallLioLiveTransportClient: LioCallLioTransportClient {
                 var synthesized: [String] = []
                 var headlineParts: [String] = []
                 if let action {
-                    headlineParts.append(action.replacingOccurrences(of: "_", with: " ").capitalized)
+                    headlineParts.append(LioCallLioMediaCopy.tripDraftActionLabel(action, language: language))
                 }
                 if let dayIndex, dayIndex > 0 {
-                    headlineParts.append("Day \(dayIndex)")
+                    headlineParts.append(LioCallLioMediaCopy.tripDraftDayLabel(dayIndex, language: language))
                 }
-                if let timeSlot, timeSlot != "flexible" {
-                    headlineParts.append(timeSlot)
+                if let timeSlot, let localizedSlot = LioCallLioMediaCopy.tripDraftTimeSlotLabel(timeSlot, language: language) {
+                    headlineParts.append(localizedSlot)
                 }
                 if !title.isEmpty {
                     headlineParts.append(title)
@@ -917,57 +974,66 @@ public actor LioCallLioLiveTransportClient: LioCallLioTransportClient {
             return .tripDraft(id: id, draftID: draftID, summary: summary, changes: changes, status: .pendingConfirmation)
 
         default:
-            return makeFallbackSafetyCardIfReadable(dict, index: index, extraSafetyNotices: extraSafetyNotices)
+            return makeFallbackSafetyCardIfReadable(dict, index: index, extraSafetyNotices: extraSafetyNotices, language: language)
         }
     }
 
     private static func buildBookingReleaseWindow(
         dict: [String: Any],
         requirement: String,
-        recheckRequired: Bool
+        recheckRequired: Bool,
+        language: LioLanguage
     ) -> String {
+        // P1-3 / RT-04: Stale `recheck_required` MUST take precedence over any `release_window` string!
+        if recheckRequired {
+            return LioCallLioMediaCopy.bookingCheckOfficialLatest.text(language)
+        }
         if let explicit = nonEmptyString(dict["release_window"]) {
             return explicit
-        }
-        if recheckRequired {
-            return LioCallLioMediaCopy.bookingCheckOfficialLatest.en
         }
         var parts: [String] = []
         switch requirement {
         case "not_required":
-            parts.append(LioCallLioMediaCopy.bookingNoAdvanceRequired.en)
+            parts.append(LioCallLioMediaCopy.bookingNoAdvanceRequired.text(language))
         case "booking_or_on_site":
-            parts.append(LioCallLioMediaCopy.bookingOrOnSite.en)
+            parts.append(LioCallLioMediaCopy.bookingOrOnSite.text(language))
             if let windowDays = parseNonNegativeInt(dict["window_days"]), windowDays > 0 {
-                if let releaseTime = nonEmptyString(dict["release_time"]) {
-                    parts.append("\(windowDays)d ahead at \(releaseTime)")
-                } else {
-                    parts.append("\(windowDays)d ahead")
-                }
+                parts.append(
+                    LioCallLioMediaCopy.bookingOpensAhead(
+                        days: windowDays,
+                        releaseTime: nonEmptyString(dict["release_time"]),
+                        language: language
+                    )
+                )
             }
         default:
             if let windowDays = parseNonNegativeInt(dict["window_days"]), windowDays > 0 {
-                if let releaseTime = nonEmptyString(dict["release_time"]) {
-                    parts.append("Opens \(windowDays) days ahead at \(releaseTime)")
-                } else {
-                    parts.append("Opens \(windowDays) days ahead")
-                }
+                parts.append(
+                    LioCallLioMediaCopy.bookingOpensAhead(
+                        days: windowDays,
+                        releaseTime: nonEmptyString(dict["release_time"]),
+                        language: language
+                    )
+                )
             } else if let releaseTime = nonEmptyString(dict["release_time"]) {
-                parts.append("Releases at \(releaseTime)")
+                parts.append(LioCallLioMediaCopy.bookingReleasesAt(releaseTime, language: language))
             } else {
-                parts.append(LioCallLioMediaCopy.bookingCheckOfficialLatest.en)
+                parts.append(LioCallLioMediaCopy.bookingCheckOfficialLatest.text(language))
             }
         }
         let closedWeekdays = parseStringList(dict["closed_weekdays"])
         if !closedWeekdays.isEmpty {
-            let formattedDays = closedWeekdays.map(\.capitalized).joined(separator: ", ")
+            let formattedDays = closedWeekdays
+                .map { LioCallLioMediaCopy.bookingWeekday($0, language: language) }
+                .joined(separator: ", ")
+            let closedText = "\(LioCallLioMediaCopy.bookingClosedPrefix.text(language)): \(formattedDays)"
             if (dict["open_on_public_holidays"] as? Bool) == true {
-                parts.append("Closed \(formattedDays) (\(LioCallLioMediaCopy.bookingOpenOnHolidays.en))")
+                parts.append("\(closedText) (\(LioCallLioMediaCopy.bookingOpenOnHolidays.text(language)))")
             } else {
-                parts.append("Closed \(formattedDays)")
+                parts.append(closedText)
             }
         } else if (dict["open_on_public_holidays"] as? Bool) == true {
-            parts.append(LioCallLioMediaCopy.bookingOpenOnHolidays.en)
+            parts.append(LioCallLioMediaCopy.bookingOpenOnHolidays.text(language))
         }
         return parts.joined(separator: " · ")
     }
@@ -976,7 +1042,8 @@ public actor LioCallLioLiveTransportClient: LioCallLioTransportClient {
         dict: [String: Any],
         requirement: String,
         officialOnly: Bool,
-        recheckRequired: Bool
+        recheckRequired: Bool,
+        language: LioLanguage
     ) -> String {
         if let explicit = nonEmptyString(dict["official_only_note"]) {
             return explicit
@@ -987,9 +1054,9 @@ public actor LioCallLioLiveTransportClient: LioCallLioTransportClient {
         }
         if officialOnly {
             if requirement == "not_required" {
-                parts.append("Special exhibitions via official channel only · 0% commission")
+                parts.append(LioCallLioMediaCopy.bookingSpecialExhibitionsOfficialNote.text(language))
             } else {
-                parts.append("Official-only booking · 0% commission")
+                parts.append(LioCallLioMediaCopy.bookingOfficialOnlyNote.text(language))
             }
         }
         if !recheckRequired {
@@ -1004,11 +1071,12 @@ public actor LioCallLioLiveTransportClient: LioCallLioTransportClient {
     private static func makeFallbackSafetyCardIfReadable(
         _ dict: [String: Any],
         index: Int,
-        extraSafetyNotices: [String]
+        extraSafetyNotices: [String],
+        language: LioLanguage
     ) -> LioCallLioVisualCard? {
         let title = nonEmptyString(dict["title"])
             ?? nonEmptyString(dict["venue_name"])
-            ?? LioCallLioMediaCopy.cardSafetyNoticeTag.en
+            ?? LioCallLioMediaCopy.cardSafetyNoticeTag.text(language)
         var lines: [String] = []
         for key in ["summary", "zh_large_text", "chinese_main", "localized_meaning", "allergen_warning", "caution_note", "text", "message"] {
             if let value = nonEmptyString(dict[key]), !lines.contains(value) {
@@ -1024,8 +1092,17 @@ public actor LioCallLioLiveTransportClient: LioCallLioTransportClient {
             ?? nonEmptyString(dict["rule_id"])
             ?? nonEmptyString(dict["place_id"])
             ?? nonEmptyString(dict["draft_id"])
-            ?? "fallback-card-\(index)"
+            ?? "fallback-card-\(stableFNV1aHex("\(title)|\(lines.joined(separator: "|"))|\(index)"))"
         return .safetyNotice(id: id, title: title, notices: lines)
+    }
+
+    private static func stableFNV1aHex(_ input: String) -> String {
+        var hash: UInt64 = 0xcbf29ce484222325
+        for byte in input.utf8 {
+            hash ^= UInt64(byte)
+            hash = hash &* 0x100000001b3
+        }
+        return String(hash, radix: 16)
     }
 
     private static func nonEmptyString(_ raw: Any?) -> String? {

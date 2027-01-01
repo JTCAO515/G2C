@@ -768,13 +768,22 @@ public struct LioCallLioStageView: View {
             .accessibilityIdentifier("lio.calllio.drawer.handle")
 
             ScrollView {
+                let embeddedSafetyLines: Set<String> = Set(
+                    engine.activeCards.flatMap { card -> [String] in
+                        if case .safetyNotice(_, _, let notices) = card {
+                            return notices
+                        }
+                        return []
+                    }
+                )
+                let unrenderedDrawerSafetyNotices = engine.activeSafetyNotices.filter { !embeddedSafetyLines.contains($0) }
                 VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
-                    if !engine.activeSafetyNotices.isEmpty {
+                    if !unrenderedDrawerSafetyNotices.isEmpty {
                         VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
                             Label(LioCallLioMediaCopy.cardSafetyNoticeTag.text(language), systemImage: "exclamationmark.shield.fill")
                                 .font(.caption.weight(.bold))
                                 .foregroundStyle(LioTheme.vermilion)
-                            ForEach(engine.activeSafetyNotices, id: \.self) { notice in
+                            ForEach(unrenderedDrawerSafetyNotices, id: \.self) { notice in
                                 Text(verbatim: notice)
                                     .font(.footnote)
                                     .foregroundStyle(LioTheme.ink)
@@ -998,10 +1007,12 @@ public struct LioCallLioStageView: View {
                         .foregroundStyle(LioTheme.inkSecondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                Text(verbatim: meaning)
-                    .font(.subheadline)
-                    .foregroundStyle(LioTheme.ink)
-                    .fixedSize(horizontal: false, vertical: true)
+                if !meaning.isEmpty {
+                    Text(verbatim: meaning)
+                        .font(.subheadline)
+                        .foregroundStyle(LioTheme.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
                 if let caution, !caution.isEmpty {
                     Text(verbatim: caution)
                         .font(.caption.weight(category == .allergy ? .semibold : .regular))
@@ -1053,7 +1064,7 @@ public struct LioCallLioStageView: View {
                 Label(LioCallLioMediaCopy.cardSafetyNoticeTag.text(language), systemImage: "exclamationmark.shield.fill")
                     .font(.caption.weight(.bold))
                     .foregroundStyle(LioTheme.vermilion)
-                if !title.isEmpty && title != LioCallLioMediaCopy.cardSafetyNoticeTag.en {
+                if !title.isEmpty && !LioCallLioMediaCopy.cardSafetyNoticeTag.allValues.contains(title) {
                     Text(verbatim: title)
                         .font(.headline)
                         .foregroundStyle(LioTheme.ink)

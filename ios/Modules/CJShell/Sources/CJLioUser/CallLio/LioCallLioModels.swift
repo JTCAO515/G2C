@@ -762,6 +762,188 @@ public enum LioCallLioMediaCopy {
         de: "Öffnungszeiten"
     )
 
+    public static let bookingOfficialOnlyNote = LioCallLioText(
+        en: "Official-only booking · 0% commission",
+        zh: "仅支持官方渠道预约 · 零返佣",
+        fr: "Réservation officielle uniquement · 0 % commission",
+        ja: "公式チャネル限定予約・手数料ゼロ",
+        ru: "Только официальная бронь · 0% комиссии",
+        es: "Reserva solo por canal oficial · 0 % comisión",
+        ko: "공식 채널 전용 예약 · 수수료 0%",
+        de: "Buchung nur über offiziellen Kanal · 0 % Provision"
+    )
+
+    public static let bookingSpecialExhibitionsOfficialNote = LioCallLioText(
+        en: "Special exhibitions via official channel only · 0% commission",
+        zh: "特展项目仅支持官方渠道预约 · 零返佣",
+        fr: "Expositions temporaires via le canal officiel · 0 % commission",
+        ja: "特別展は公式チャネル限定予約・手数料ゼロ",
+        ru: "Спецвыставки только через официальный канал · 0% комиссии",
+        es: "Exposiciones especiales solo en canal oficial · 0 % comisión",
+        ko: "특별전은 공식 채널 전용 예약 · 수수료 0%",
+        de: "Sonderausstellungen nur über den offiziellen Kanal · 0 % Provision"
+    )
+
+    public static let bookingClosedPrefix = LioCallLioText(
+        en: "Closed",
+        zh: "闭馆日",
+        fr: "Fermé",
+        ja: "休館日",
+        ru: "Выходной",
+        es: "Cerrado",
+        ko: "휴관일",
+        de: "Geschlossen"
+    )
+
+    private static let weekdayMonday = LioCallLioText(
+        en: "Monday", zh: "周一", fr: "lundi", ja: "月曜",
+        ru: "понедельник", es: "lunes", ko: "월요일", de: "Montag"
+    )
+    private static let weekdayTuesday = LioCallLioText(
+        en: "Tuesday", zh: "周二", fr: "mardi", ja: "火曜",
+        ru: "вторник", es: "martes", ko: "화요일", de: "Dienstag"
+    )
+    private static let weekdayWednesday = LioCallLioText(
+        en: "Wednesday", zh: "周三", fr: "mercredi", ja: "水曜",
+        ru: "среда", es: "miércoles", ko: "수요일", de: "Mittwoch"
+    )
+    private static let weekdayThursday = LioCallLioText(
+        en: "Thursday", zh: "周四", fr: "jeudi", ja: "木曜",
+        ru: "четверг", es: "jueves", ko: "목요일", de: "Donnerstag"
+    )
+    private static let weekdayFriday = LioCallLioText(
+        en: "Friday", zh: "周五", fr: "vendredi", ja: "金曜",
+        ru: "пятница", es: "viernes", ko: "금요일", de: "Freitag"
+    )
+    private static let weekdaySaturday = LioCallLioText(
+        en: "Saturday", zh: "周六", fr: "samedi", ja: "土曜",
+        ru: "суббота", es: "sábado", ko: "토요일", de: "Samstag"
+    )
+    private static let weekdaySunday = LioCallLioText(
+        en: "Sunday", zh: "周日", fr: "dimanche", ja: "日曜",
+        ru: "воскресенье", es: "domingo", ko: "일요일", de: "Sonntag"
+    )
+
+    private static let slotMorning = LioCallLioText(
+        en: "Morning", zh: "上午", fr: "Matin", ja: "午前",
+        ru: "Утро", es: "Mañana", ko: "오전", de: "Vormittag"
+    )
+    private static let slotAfternoon = LioCallLioText(
+        en: "Afternoon", zh: "下午", fr: "Après-midi", ja: "午後",
+        ru: "День", es: "Tarde", ko: "오후", de: "Nachmittag"
+    )
+    private static let slotEvening = LioCallLioText(
+        en: "Evening", zh: "晚间", fr: "Soirée", ja: "夜",
+        ru: "Вечер", es: "Noche", ko: "저녁", de: "Abend"
+    )
+
+    private static let actionAddStop = LioCallLioText(
+        en: "Add stop", zh: "新增行程点", fr: "Ajouter une étape", ja: "スポット追加",
+        ru: "Добавить точку", es: "Añadir parada", ko: "일정 추가", de: "Stopp hinzufügen"
+    )
+    private static let actionMoveStop = LioCallLioText(
+        en: "Move stop", zh: "调整行程点", fr: "Déplacer une étape", ja: "スポット移動",
+        ru: "Перенести точку", es: "Mover parada", ko: "일정 이동", de: "Stopp verschieben"
+    )
+    private static let actionRemoveStop = LioCallLioText(
+        en: "Remove stop", zh: "移除行程点", fr: "Retirer une étape", ja: "スポット削除",
+        ru: "Убрать точку", es: "Quitar parada", ko: "일정 제거", de: "Stopp entfernen"
+    )
+    private static let actionSwapDay = LioCallLioText(
+        en: "Swap day", zh: "对调日程", fr: "Échanger de jour", ja: "日程を入替",
+        ru: "Поменять день", es: "Cambiar de día", ko: "날짜 변경", de: "Tag tauschen"
+    )
+    private static let actionUpdateTime = LioCallLioText(
+        en: "Update time", zh: "调整时间", fr: "Modifier l’horaire", ja: "時間を変更",
+        ru: "Изменить время", es: "Cambiar horario", ko: "시간 변경", de: "Zeit anpassen"
+    )
+
+    public static func bookingWeekday(_ raw: String, language: LioLanguage) -> String {
+        switch raw.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() {
+        case "monday", "mon": weekdayMonday.text(language)
+        case "tuesday", "tue": weekdayTuesday.text(language)
+        case "wednesday", "wed": weekdayWednesday.text(language)
+        case "thursday", "thu": weekdayThursday.text(language)
+        case "friday", "fri": weekdayFriday.text(language)
+        case "saturday", "sat": weekdaySaturday.text(language)
+        case "sunday", "sun": weekdaySunday.text(language)
+        default: raw
+        }
+    }
+
+    public static func bookingOpensAhead(days: Int, releaseTime: String?, language: LioLanguage) -> String {
+        let d = max(1, days)
+        if let time = releaseTime, !time.isEmpty {
+            return language.pick(
+                en: "Opens \(d) days ahead at \(time)",
+                zh: "提前 \(d) 天 \(time) 放票",
+                fr: "Ouverture \(d) jours à l’avance à \(time)",
+                ja: "\(d)日前の \(time) に発売",
+                ru: "Открывается за \(d) дн. в \(time)",
+                es: "Abre \(d) días antes a las \(time)",
+                ko: "\(d)일 전 \(time) 예매 오픈",
+                de: "Öffnet \(d) Tage vorher um \(time)"
+            )
+        }
+        return language.pick(
+            en: "Opens \(d) days ahead",
+            zh: "提前 \(d) 天放票",
+            fr: "Ouverture \(d) jours à l’avance",
+            ja: "\(d)日前に発売",
+            ru: "Открывается за \(d) дн.",
+            es: "Abre \(d) días antes",
+            ko: "\(d)일 전 예매 오픈",
+            de: "Öffnet \(d) Tage vorher"
+        )
+    }
+
+    public static func bookingReleasesAt(_ releaseTime: String, language: LioLanguage) -> String {
+        language.pick(
+            en: "Releases at \(releaseTime)",
+            zh: "每日 \(releaseTime) 放票",
+            fr: "Mise en vente à \(releaseTime)",
+            ja: "毎日 \(releaseTime) 発売",
+            ru: "Выпуск билетов в \(releaseTime)",
+            es: "Salida a las \(releaseTime)",
+            ko: "매일 \(releaseTime) 예매 오픈",
+            de: "Freigabe um \(releaseTime)"
+        )
+    }
+
+    public static func tripDraftDayLabel(_ day: Int, language: LioLanguage) -> String {
+        let d = max(1, day)
+        return language.pick(
+            en: "Day \(d)",
+            zh: "第 \(d) 天",
+            fr: "Jour \(d)",
+            ja: "\(d)日目",
+            ru: "День \(d)",
+            es: "Día \(d)",
+            ko: "\(d)일차",
+            de: "Tag \(d)"
+        )
+    }
+
+    public static func tripDraftTimeSlotLabel(_ slot: String, language: LioLanguage) -> String? {
+        switch slot.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() {
+        case "morning": slotMorning.text(language)
+        case "afternoon": slotAfternoon.text(language)
+        case "evening": slotEvening.text(language)
+        default: nil
+        }
+    }
+
+    public static func tripDraftActionLabel(_ action: String, language: LioLanguage) -> String {
+        switch action.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() {
+        case "add_stop": actionAddStop.text(language)
+        case "move_stop": actionMoveStop.text(language)
+        case "remove_stop": actionRemoveStop.text(language)
+        case "swap_day": actionSwapDay.text(language)
+        case "update_time": actionUpdateTime.text(language)
+        default: action.replacingOccurrences(of: "_", with: " ")
+        }
+    }
+
     public static func failureMessage(_ reason: LioCallLioConnectionFailureReason, language: LioLanguage) -> String {
         switch reason {
         case .unauthenticated:
@@ -796,5 +978,23 @@ public enum LioCallLioMediaCopy {
         bookingOpenOnHolidays,
         nearestMetroPrefix,
         openingHoursPrefix,
+        bookingOfficialOnlyNote,
+        bookingSpecialExhibitionsOfficialNote,
+        bookingClosedPrefix,
+        weekdayMonday,
+        weekdayTuesday,
+        weekdayWednesday,
+        weekdayThursday,
+        weekdayFriday,
+        weekdaySaturday,
+        weekdaySunday,
+        slotMorning,
+        slotAfternoon,
+        slotEvening,
+        actionAddStop,
+        actionMoveStop,
+        actionRemoveStop,
+        actionSwapDay,
+        actionUpdateTime,
     ]
 }

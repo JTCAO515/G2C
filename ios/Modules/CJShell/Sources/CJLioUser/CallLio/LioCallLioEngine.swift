@@ -142,6 +142,17 @@ public final class LioCallLioEngine {
 
     // MARK: - Internal Dependencies & Concurrency Guards
 
+    private enum UplinkOutboundCommand: Sendable {
+        case audioChunk(Data)
+        case commit
+        case interrupt
+    }
+
+    /// High-confidence near-field barge-in thresholds (P1-2): avoids residual echo or street noise cutting Lio every 200ms.
+    public static let handsFreeBargeInMinDBSPL: Double = 68.0
+    public static let handsFreeBargeInMinSNRDB: Double = 12.0
+    public static let handsFreeBargeInRequiredFrames: Int = 3
+
     private let transport: any LioCallLioTransportClient
     private let audioHardware: any LioCallLioAudioHardwareControlling
     private let liveActivity: LioCallLioLiveActivityController
@@ -150,10 +161,14 @@ public final class LioCallLioEngine {
     private var onResumeAudioGuide: (@MainActor () -> Void)?
     /// Monotonic generation token fencing async `startCall()` handshakes against concurrent `endCall()` (P1-2).
     private var sessionGeneration: UInt64 = 0
+    /// Preserves whether the current call was started with an explicit test `walletOverride` (P1-1).
+    private var hasExplicitWalletOverrideForCurrentCall: Bool = false
     /// Latest live microphone speech/SPL metrics fed into hands-free duplex 1s timer (P1-4).
     private var latestLiveSpeechDetected: Bool = false
     private var latestLiveSpeechTimestamp: Date = .distantPast
     private var latestLiveAmbientDBSPL: Double = 42.0
+    private var ambientNoiseFloorDBSPL: Double = 45.0
+    private var consecutiveBargeInFrames: Int = 0
     @ObservationIgnored nonisolated(unsafe) private weak var observedVoicePackStore: LioTripPassStore?
     @ObservationIgnored nonisolated(unsafe) private var voicePackObserverToken: UUID?
     private var creditedTopUpTransactionIDs: Set<String> = []
@@ -161,6 +176,8 @@ public final class LioCallLioEngine {
     private var configuredBearerProvider: (@Sendable () async -> String?)?
     @ObservationIgnored nonisolated(unsafe) private var streamTask: Task<Void, Never>?
     @ObservationIgnored nonisolated(unsafe) private var timerTask: Task<Void, Never>?
+    @ObservationIgnored nonisolated(unsafe) private var uplinkSendTask: Task<Void, Never>?
+    @ObservationIgnored nonisolated(unsafe) private var uplinkContinuation: AsyncStream<UplinkOutboundCommand>.Continuation?
     private let enableLiveTimer: Bool
     private let registerWithCoordinator: Bool
 
@@ -203,6 +220,8 @@ public final class LioCallLioEngine {
     deinit {
         streamTask?.cancel()
         timerTask?.cancel()
+        uplinkContinuation?.finish()
+        uplinkSendTask?.cancel()
         if let token = voicePackObserverToken, let store = observedVoicePackStore {
             Task { @MainActor in
                 store.removeVoicePackCreditedObserver(token)
@@ -256,11 +275,39 @@ public final class LioCallLioEngine {
             latestLiveSpeechDetected = true
             latestLiveSpeechTimestamp = clock()
             audioLevel = min(1.0, max(0.30, (clampedSPL - 35.0) / 55.0))
+
+            // P1-2: Immediately exit half-rate standby when hands-free user speaks (zero 1s timer lag).
+            if pickupMode == .handsFreeDuplex && isCallActive && hasConnectedMediaSession {
+                acousticMonitor.resetSpeechActivity()
+                if billingState == .halfRateStandby {
+                    billingState = isBillingPausedForToolOrReconnect ? .pausedForToolOrReconnect : .active
+                    showsStandbyBanner = false
+                    syncUplinkCaptureGate()
+                    Task { await transport.sendControl(.resumeFromStandby) }
+                }
+            }
+
+            // P1-2: Debounced high-confidence near-field barge-in (prevents residual echo / ambient spikes cutting Lio).
             if pickupMode == .handsFreeDuplex && avatarState == .speaking && connectionState.isConnected {
-                interruptAssistantPlayback()
+                let bargeInFloor = max(Self.handsFreeBargeInMinDBSPL, ambientNoiseFloorDBSPL + Self.handsFreeBargeInMinSNRDB)
+                if clampedSPL >= bargeInFloor {
+                    consecutiveBargeInFrames += 1
+                    if consecutiveBargeInFrames >= Self.handsFreeBargeInRequiredFrames {
+                        consecutiveBargeInFrames = 0
+                        interruptAssistantPlayback()
+                    }
+                } else {
+                    consecutiveBargeInFrames = 0
+                }
+            } else {
+                consecutiveBargeInFrames = 0
             }
         } else {
             latestLiveSpeechDetected = false
+            consecutiveBargeInFrames = 0
+            if avatarState != .speaking {
+                ambientNoiseFloorDBSPL = ambientNoiseFloorDBSPL * 0.85 + clampedSPL * 0.15
+            }
         }
     }
 
@@ -281,21 +328,49 @@ public final class LioCallLioEngine {
         return true
     }
 
-    /// Streams a captured `16kHz mono PCM16 (Int16 LE)` chunk to the cloud WebSocket when gated open.
-    public func handleCapturedUplinkPCM16(_ pcm16Data: Data) {
-        guard !pcm16Data.isEmpty, canTransmitCloudUplinkAudio else { return }
-        uplinkChunksSentCount += 1
+    private func syncUplinkCaptureGate() {
+        audioHardware.setUplinkCaptureEnabled(canTransmitCloudUplinkAudio)
+    }
+
+    private func startSerialUplinkSender() {
+        stopSerialUplinkSender()
+        let (stream, continuation) = AsyncStream<UplinkOutboundCommand>.makeStream()
+        self.uplinkContinuation = continuation
         let transportRef = transport
-        let generation = sessionGeneration
-        Task { @MainActor [weak self] in
-            guard let self, self.sessionGeneration == generation, self.canTransmitCloudUplinkAudio else { return }
-            await transportRef.sendAudioPCM16(pcm16Data)
+        self.uplinkSendTask = Task {
+            for await command in stream {
+                guard !Task.isCancelled else { return }
+                switch command {
+                case .audioChunk(let pcm16Data):
+                    await transportRef.sendAudioPCM16(pcm16Data)
+                case .commit:
+                    await transportRef.commitAudio()
+                case .interrupt:
+                    await transportRef.interruptAudio()
+                }
+            }
         }
     }
 
-    /// Local barge-in: immediately flushes `AVAudioPlayerNode` (`< 50ms`) and emits `{"type": "audio.interrupt"}`.
+    private func stopSerialUplinkSender() {
+        uplinkContinuation?.finish()
+        uplinkContinuation = nil
+        uplinkSendTask?.cancel()
+        uplinkSendTask = nil
+    }
+
+    /// Enqueues a captured `16kHz mono PCM16 (Int16 LE)` chunk onto the single serial FIFO sender (P0-2).
+    public func handleCapturedUplinkPCM16(_ pcm16Data: Data) {
+        guard !pcm16Data.isEmpty, canTransmitCloudUplinkAudio else { return }
+        uplinkChunksSentCount += 1
+        uplinkContinuation?.yield(.audioChunk(pcm16Data))
+    }
+
+    /// Local barge-in: immediately flushes `AVAudioPlayerNode` (`< 50ms`, suppressing stale anonymous frames)
+    /// and enqueues `{"type": "audio.interrupt"}` in order on the serial uplink queue.
     public func interruptAssistantPlayback() {
-        let clearSeconds = audioHardware.interruptDownlinkPlayback(responseID: nil)
+        consecutiveBargeInFrames = 0
+        let clearSeconds = audioHardware.interruptDownlinkPlayback(responseID: nil, suppressAnonymous: true)
         lastInterruptClearLatencyMs = clearSeconds * 1000.0
         if avatarState == .speaking {
             avatarState = hasPendingTripDraft ? .awaitingConfirmation : .listening
@@ -303,10 +378,7 @@ public final class LioCallLioEngine {
         guard isCallActive, connectionState.isConnected, hasConnectedMediaSession, !track.isZeroCostOnDevice else {
             return
         }
-        let transportRef = transport
-        Task {
-            await transportRef.interruptAudio()
-        }
+        uplinkContinuation?.yield(.interrupt)
     }
 
     /// True when hardware Voice Processing AEC is currently enabled on the active audio engine.
@@ -361,6 +433,7 @@ public final class LioCallLioEngine {
         cancelBackgroundTasks()
 
         self.language = language
+        self.hasExplicitWalletOverrideForCurrentCall = (walletOverride != nil)
         if let walletOverride {
             self.wallet = walletOverride
         }
@@ -391,7 +464,10 @@ public final class LioCallLioEngine {
         self.audioLevel = 0.15
         self.latestLiveSpeechDetected = false
         self.latestLiveSpeechTimestamp = .distantPast
+        self.ambientNoiseFloorDBSPL = 45.0
+        self.consecutiveBargeInFrames = 0
         self.acousticMonitor.resetAll()
+        audioHardware.setUplinkCaptureEnabled(false)
 
         if wallet.isExhausted {
             self.connectionState = .failed(.insufficientBalance)
@@ -406,14 +482,14 @@ public final class LioCallLioEngine {
 
         await establishActiveMediaSession(
             generation: myGeneration,
-            hasExplicitWalletOverride: walletOverride != nil
+            hasExplicitWalletOverride: hasExplicitWalletOverrideForCurrentCall
         )
     }
 
     /// Retries cloud ticket & media-ready connection after a previous connection failure.
     public func retryConnection() async {
         guard isCallActive, !hasConnectedMediaSession else { return }
-        if wallet.isExhausted {
+        if wallet.isExhausted && hasExplicitWalletOverrideForCurrentCall {
             connectionState = .failed(.insufficientBalance)
             billingState = .exhausted
             statusBannerMessage = LioCallLioCopy.balanceExhaustedNotice.text(language)
@@ -422,7 +498,10 @@ public final class LioCallLioEngine {
         sessionGeneration &+= 1
         let gen = sessionGeneration
         cancelBackgroundTasks()
-        await establishActiveMediaSession(generation: gen, hasExplicitWalletOverride: true)
+        await establishActiveMediaSession(
+            generation: gen,
+            hasExplicitWalletOverride: hasExplicitWalletOverrideForCurrentCall
+        )
     }
 
     private func establishActiveMediaSession(
@@ -430,14 +509,25 @@ public final class LioCallLioEngine {
         hasExplicitWalletOverride: Bool
     ) async {
         // RT-06 IRON LAW: Stay strictly in `.connecting` with `hasConnectedMediaSession == false`
-        // until an explicit server media-ready ACK is received. Never start billing prematurely!
+        // until microphone permission is granted AND an explicit server media-ready ACK is received.
         self.connectionState = .connecting
         self.hasConnectedMediaSession = false
         self.stage = .fullStage
         self.avatarState = .listening
         self.billingState = .pausedForToolOrReconnect
         self.statusBannerMessage = LioCallLioMediaCopy.connectingMediaStatus.text(language)
+        audioHardware.setUplinkCaptureEnabled(false)
         audioHardware.setProximityMonitoringEnabled(false)
+
+        // P0-1: Check/request microphone permission BEFORE requesting a billable cloud ticket!
+        let micGranted = await audioHardware.ensureMicrophonePermission()
+        guard sessionGeneration == myGeneration, isCallActive else {
+            return
+        }
+        guard micGranted else {
+            applyConnectionFailure(.microphonePermissionDenied)
+            return
+        }
 
         let req = LioCallLioTicketRequest(
             language: language,
@@ -474,7 +564,6 @@ public final class LioCallLioEngine {
                 self.wallet.syncServerTotalRemainingSeconds(ticket.remainingSeconds)
                 if !ticket.track.isZeroCostOnDevice && self.wallet.isExhausted {
                     applyConnectionFailure(.insufficientBalance)
-                    self.billingState = .exhausted
                     return
                 }
             }
@@ -520,11 +609,27 @@ public final class LioCallLioEngine {
     private func applyConnectionFailure(_ reason: LioCallLioConnectionFailureReason) {
         hasConnectedMediaSession = false
         connectionState = .failed(reason)
-        billingState = (reason == .insufficientBalance) ? .exhausted : .pausedForToolOrReconnect
+        if reason == .insufficientBalance {
+            // P1-1: Never retain stale default 300s balance after server 402 / insufficient_balance!
+            wallet.syncServerTotalRemainingSeconds(0)
+            billingState = .exhausted
+        } else {
+            billingState = .pausedForToolOrReconnect
+        }
         statusBannerMessage = LioCallLioMediaCopy.failureMessage(reason, language: language)
         audioLevel = 0.0
+        consecutiveBargeInFrames = 0
         cancelBackgroundTasks()
+        audioHardware.setUplinkCaptureEnabled(false)
         audioHardware.deactivateVoiceSession()
+        // P1-4: Close underlying WebSocket & end any active Live Activity so nothing leaks on failure!
+        let transportRef = transport
+        let liveActivityRef = liveActivity
+        let disconnectReason: LioCallLioEndReason = (reason == .insufficientBalance) ? .balanceExhausted : .error
+        Task {
+            await transportRef.disconnect(reason: disconnectReason)
+            await liveActivityRef.end()
+        }
     }
 
     /// Ends the call cleanly, emits strictly 1 collapsible summary card (ONLY if a media session actually connected — P1-3),
@@ -706,7 +811,9 @@ public final class LioCallLioEngine {
         if isMuted {
             isHoldToTalkPressed = false
             latestLiveSpeechDetected = false
+            consecutiveBargeInFrames = 0
         }
+        syncUplinkCaptureGate()
         let muted = isMuted
         Task { await transport.sendControl(.setMuted(muted)) }
         Task { await syncLiveActivity() }
@@ -748,6 +855,7 @@ public final class LioCallLioEngine {
         } else {
             isHoldToTalkPressed = false
         }
+        syncUplinkCaptureGate()
         Task { await transport.sendControl(.setPickupMode(mode)) }
     }
 
@@ -763,11 +871,12 @@ public final class LioCallLioEngine {
     public func setHoldToTalkPressed(_ pressed: Bool) {
         guard pickupMode == .holdToTalk, !isMuted else {
             isHoldToTalkPressed = false
+            syncUplinkCaptureGate()
             return
         }
         let wasPressed = isHoldToTalkPressed
-        isHoldToTalkPressed = pressed
         if pressed {
+            isHoldToTalkPressed = true
             acousticMonitor.resetSpeechActivity()
             if billingState == .halfRateStandby {
                 billingState = .active
@@ -777,19 +886,23 @@ public final class LioCallLioEngine {
             if avatarState == .speaking {
                 interruptAssistantPlayback()
             }
+            syncUplinkCaptureGate()
             avatarState = .listening
             audioLevel = 0.72
         } else {
+            // P0-2: Drain remainder BEFORE closing hardware gate (which resets chunker), then enqueue both
+            // remainder + audio.commit strictly in FIFO order onto the single serial uplink queue!
+            let shouldCommit = wasPressed && connectionState.isConnected && hasConnectedMediaSession && !track.isZeroCostOnDevice
+            let remainder = shouldCommit ? audioHardware.drainUplinkChunkRemainder() : nil
+            isHoldToTalkPressed = false
+            syncUplinkCaptureGate()
             audioLevel = 0.15
-            if wasPressed && connectionState.isConnected && hasConnectedMediaSession && !track.isZeroCostOnDevice {
-                let remainder = audioHardware.drainUplinkChunkRemainder()
-                let transportRef = transport
-                Task {
-                    if let remainder, !remainder.isEmpty {
-                        await transportRef.sendAudioPCM16(remainder)
-                    }
-                    await transportRef.commitAudio()
+            if shouldCommit {
+                if let remainder, !remainder.isEmpty {
+                    uplinkChunksSentCount += 1
+                    uplinkContinuation?.yield(.audioChunk(remainder))
                 }
+                uplinkContinuation?.yield(.commit)
             }
         }
     }
@@ -889,10 +1002,12 @@ public final class LioCallLioEngine {
         if acoustic.exitedStandby {
             showsStandbyBanner = false
             billingState = isBillingPausedForToolOrReconnect ? .pausedForToolOrReconnect : .active
+            syncUplinkCaptureGate()
             await transport.sendControl(.resumeFromStandby)
         } else if acoustic.enteredHalfRateStandby30s {
             showsStandbyBanner = true
             billingState = .halfRateStandby
+            syncUplinkCaptureGate()
             await transport.sendControl(.enterStandby(reason: "silence_30s"))
         }
 
@@ -939,6 +1054,15 @@ public final class LioCallLioEngine {
         switch event {
         case .connected(let connectedTrack, let sid):
             let wasAlreadyConnected = hasConnectedMediaSession
+            if !wasAlreadyConnected {
+                // P0-1: Audio hardware / AVAudioEngine MUST start successfully before transitioning to `.connected`!
+                let started = audioHardware.activateVoiceSessionResult(initialRoute: audioRoute)
+                guard started else {
+                    applyConnectionFailure(.networkFailed)
+                    return
+                }
+                startSerialUplinkSender()
+            }
             track = connectedTrack
             sessionID = sid
             isReconnecting = false
@@ -948,8 +1072,8 @@ public final class LioCallLioEngine {
             if !isWaitingOnTool {
                 billingState = acousticMonitor.inHalfRateStandby ? .halfRateStandby : .active
             }
+            syncUplinkCaptureGate()
             if !wasAlreadyConnected {
-                audioHardware.activateVoiceSession(initialRoute: audioRoute)
                 syncProximitySensorState()
                 startLiveSecondTimerIfEnabled()
             }
@@ -961,7 +1085,7 @@ public final class LioCallLioEngine {
             audioLevel = 0.68
             return
         case .audioClear(let responseID):
-            let clearSeconds = audioHardware.interruptDownlinkPlayback(responseID: responseID)
+            let clearSeconds = audioHardware.interruptDownlinkPlayback(responseID: responseID, suppressAnonymous: false)
             lastInterruptClearLatencyMs = clearSeconds * 1000.0
             if avatarState == .speaking {
                 avatarState = hasPendingTripDraft ? .awaitingConfirmation : .listening
@@ -1003,8 +1127,10 @@ public final class LioCallLioEngine {
                 showsStandbyBanner = false
                 if billingState == .halfRateStandby {
                     billingState = .active
+                    syncUplinkCaptureGate()
                 }
             } else {
+                audioHardware.allowAnonymousDownlinkPlayback()
                 avatarState = hasPendingTripDraft ? .awaitingConfirmation : .speaking
                 // Zero double-speaking: AVSpeechSynthesizer is strictly restricted to Track 3 offline fallback.
                 if isFinal && track.isZeroCostOnDevice {
@@ -1016,6 +1142,9 @@ public final class LioCallLioEngine {
                 }
             }
         case .avatarStateChanged(let next):
+            if next == .speaking {
+                audioHardware.allowAnonymousDownlinkPlayback()
+            }
             avatarState = next
         case .toolCallStarted:
             isWaitingOnTool = true
@@ -1024,6 +1153,7 @@ public final class LioCallLioEngine {
         case .toolCallCompleted(let spokenSummary, let cards):
             isWaitingOnTool = false
             billingState = isReconnecting ? .pausedForToolOrReconnect : (acousticMonitor.inHalfRateStandby ? .halfRateStandby : .active)
+            syncUplinkCaptureGate()
             if !spokenSummary.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                 transcriptLines.append(
                     LioCallLioCaptionLine(
@@ -1041,25 +1171,30 @@ public final class LioCallLioEngine {
         case .standbyEntered:
             showsStandbyBanner = true
             billingState = .halfRateStandby
+            syncUplinkCaptureGate()
         case .standbyResumed:
             showsStandbyBanner = false
             billingState = isBillingPausedForToolOrReconnect ? .pausedForToolOrReconnect : .active
+            syncUplinkCaptureGate()
         case .networkQualityChanged(let isWeak):
             isWeakNetwork = isWeak
         case .reconnecting:
             isReconnecting = true
             connectionState = .reconnecting
             billingState = .pausedForToolOrReconnect
+            syncUplinkCaptureGate()
         case .reconnected:
             isReconnecting = false
             connectionState = hasConnectedMediaSession ? .connected : .connecting
             if !isWaitingOnTool {
                 billingState = acousticMonitor.inHalfRateStandby ? .halfRateStandby : .active
             }
+            syncUplinkCaptureGate()
         case .balanceUpdated(let remainingSeconds):
             wallet.syncServerTotalRemainingSeconds(remainingSeconds)
             if wallet.isExhausted {
                 billingState = .exhausted
+                syncUplinkCaptureGate()
                 _ = await endCall(reason: .balanceExhausted)
             }
         case .connectionFailed(let reason):
@@ -1109,6 +1244,7 @@ public final class LioCallLioEngine {
         streamTask = nil
         timerTask?.cancel()
         timerTask = nil
+        stopSerialUplinkSender()
     }
 
     private func syncLiveActivity() async {
